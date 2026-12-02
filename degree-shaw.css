@@ -1,0 +1,83 @@
+html[data-college=shaw] {
+  --club:#583981;--club-dark:#332345;--club-accent:#603a83;--club-bright:#dec5f4;
+  --club-canvas:#f8f6fa;--club-mist:#f0eaf5;--ink:#302335;--muted:#615369;
+  --line:#d7ccdf;--teal:#603a83;--accent:#603a83;--pale:#f0eaf5;
+}
+html[data-college=shaw] body{background:var(--club-canvas);color:var(--ink)}
+html[data-college=shaw] .degree-header{background:#fffdff;border-color:#ded5e5}
+html[data-college=shaw] .degree-brand{color:#45295a}
+html[data-college=shaw] .degree-tools :is(button,a){color:#422d53}
+.shaw-degree{
+  --sd-dark:#352147;--sd-plum:#4b2f66;--sd-paper:#fdfaff;--sd-lilac:#e7d8f3;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  align-items:center;column-gap:clamp(12px,3.5vw,62px);padding:clamp(21px,2.55vw,42px) clamp(23px,3.4vw,55px);
+  color:#fffcff;border:1px solid #504061;border-radius:24px;
+  background:linear-gradient(113deg,#332141 0%,#462657 62%,#654178 100%);
+}
+.shaw-degree::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(ellipse at 102% -70%,transparent 0 30px,#d7bfe717 31px,transparent 32px 55px);clip-path:polygon(53% 0,100% 0,100% 100%,82% 100%)}
+.sd-intro{position:relative;min-width:0;padding:4px 0}
+.sd-college{display:flex;align-items:center;gap:10px;color:#f0dcff;font-size:1rem;font-weight:630;line-height:1.35;letter-spacing:.025em}
+.sd-college i{display:block;flex:none;width:20px;height:20px;background:#efd399;clip-path:polygon(50% 0,59% 29%,85% 14%,72% 40%,100% 50%,72% 59%,86% 86%,60% 72%,50% 100%,40% 72%,14% 86%,28% 60%,0 50%,28% 40%,14% 14%,40% 28%)}
+.shaw-degree .sd-intro h1{max-width:16ch;margin:14px 0 8px;color:#fff;font:680 clamp(2.2rem,4.55vw,4.65rem)/1.12 "Baskervville",Baskerville,Georgia,"Songti SC",STSong,SimSun,serif;letter-spacing:-.048em;text-wrap:balance}
+.sd-person{margin:0;color:#f3e8fa;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.sd-actions{margin-top:22px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.shaw-degree .sd-actions button{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 17px;line-height:1.35;font-family:inherit;font-size:.97rem;font-weight:650}
+.sd-record{gap:7px}
+.sd-record span{font-weight:550;line-height:1;font-size:1.18rem}
+.shaw-degree :is(button,summary,a):focus-visible{outline:3px solid #e9ba69;outline-offset:3px}
+.sd-postcard{position:relative;min-width:0;align-self:stretch;display:flex;flex-direction:column;padding:6px 6px 0;background:#fffafa;color:#372941;border:1px solid #fff;border-radius:12px;box-shadow:4px 4px 0 #dacbde,7px 7px 0 #21132b29}
+.sd-photo-face,.sd-credit-face{position:relative;min-width:0;min-height:clamp(152px,12.5vw,198px);flex:1;border-radius:7px 7px 2px 2px}
+.sd-photo-face[hidden],.sd-credit-face[hidden]{display:none!important}
+.sd-photo{position:absolute;inset:0;background-color:#dcd7e6;background-image:var(--shaw-cover,url('shaw-campus.webp'));background-size:cover;background-position:center 63%;border-radius:inherit}
+.sd-fofo-stamp{pointer-events:none;position:absolute;bottom:-1px;left:4%;width:clamp(86px,9vw,134px)}
+.sd-fofo-stamp img{display:block;height:auto;width:100%;filter:drop-shadow(1px 1px 2px #311a4970)}
+.sd-photo-face .shaw-cover-tools{inset-block-start:7px;inset-inline-end:7px}
+.sd-photo-face .shaw-cover-tools>summary{background:#fffdff;color:#3c2851;border:1px solid #c6b6d0;min-height:34px;font-weight:600;font-size:.875rem}
+.sd-photo-face .shaw-cover-options{border-color:#b9a9c5}
+.shaw-degree .sd-flip,.shaw-degree .sd-flip:hover:not(:disabled){
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;width:100%;padding:6px 9px;line-height:1.35;text-align:start;
+  background:#fffafa;color:#412b55;border:0;border-radius:0 0 9px 9px;box-shadow:none;
+}
+.sd-flip-legend{min-width:0;overflow-wrap:anywhere;font:650 .98rem/1.2 "Baskervville",Baskerville,Georgia,"Songti SC",STSong,serif}
+.sd-flip-label{display:inline-flex;align-items:center;gap:7px;flex:none;font-weight:650;font-size:.875rem;color:#573378}
+.sd-flip-label::before{content:"";display:block;width:15px;height:10px;border:1.5px solid currentColor;border-radius:2px;transform:rotate(-10deg);box-shadow:2px 2px 0 #ddcde7}
+.sd-flip:hover .sd-flip-label{text-decoration:underline;text-underline-offset:3px}
+.sd-credit-face{display:grid;align-content:center;gap:5px;background:#f2eaf8;padding:12px clamp(12px,1.55vw,24px);border:1px solid #d8c8e6}
+.sd-credit-face::after{content:"";position:absolute;right:12px;top:12px;width:24px;height:24px;border:1px dashed #b9a1c8;border-radius:50%;pointer-events:none}
+.sd-credit-label{font-size:.95rem;font-weight:650;color:#4b345d}
+.sd-credit-number{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0;line-height:1}
+.sd-credit-number strong{color:#402151;font:700 clamp(2rem,3.4vw,3.2rem)/1 "DM Sans","PingFang SC",system-ui,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.sd-credit-number span,.sd-credit-note{font-size:.925rem;color:#574362;line-height:1.35}
+.sd-credit-note{margin:1px 0 0}.sd-credit-face progress{width:100%;height:7px;accent-color:#694182;border:0;border-radius:99px;background:#d6c9de}
+.sd-credit-face progress::-webkit-progress-bar{border-radius:99px;background:#d6c9de}
+.sd-credit-face progress::-webkit-progress-value{border-radius:99px;background:#694182}
+@media(prefers-reduced-motion:no-preference){.sd-postcard[data-side=credits] .sd-credit-face,.sd-postcard[data-side=photo] .sd-photo-face{animation:sd-turn .28s ease-out;transform-origin:left center}@keyframes sd-turn{from{opacity:.68;transform:perspective(700px) rotateY(-9deg)}to{opacity:1;transform:none}}}
+/* Keep the audit itself readable even where earlier college palettes used pale form and status text. */
+html[data-college=shaw] #workspace .card,html[data-college=shaw] .gr-modal{background:#fff;border-color:#d6cadd;color:#302335}
+html[data-college=shaw] #workspace .card :is(h2,h3),html[data-college=shaw] .gr-modal h2{color:#372442;line-height:1.35}
+html[data-college=shaw] .gr-overview{border-top:3px solid #714b91}
+html[data-college=shaw] .gr-overview p,html[data-college=shaw] .gr-source,html[data-college=shaw] .gr-course small,html[data-college=shaw] .gr-lectures small{font-size:.94rem;line-height:1.5}
+html[data-college=shaw] :is(.gr-course,.gr-lectures) button,html[data-college=shaw] .gr-tools button,html[data-college=shaw] .gr-break nav button{font-size:.95rem;min-height:40px}
+html[data-college=shaw] .gr-tag{color:#513366;background:#f0e8f4;border-color:#c8b6d3;font-size:.875rem}
+html[data-college=shaw] .gr-tag.ok{color:#214d3a;background:#e8f2eb;border-color:#bbd6c6}
+html[data-college=shaw] .gr-preview{background:#f6f0fa;color:#3f294e;border-color:#cdb9d9}
+html[data-college=shaw] .gr-modal :is(input,select,textarea){font-size:1rem;color:#302335;border-color:#a697af}
+html[data-college=shaw] .gr-modal input::placeholder{color:#6b5c73}
+@media(max-width:780px){
+  .shaw-degree{column-gap:17px;padding:23px;grid-template-columns:minmax(0,1fr) minmax(0,.94fr)}
+  .shaw-degree .sd-intro h1{font-size:clamp(2.1rem,5.7vw,3.2rem)}.sd-college,.sd-person{font-size:.96rem}
+  .sd-flip-legend{font-size:.9rem}.sd-flip-label{font-size:.82rem}
+}
+@media(max-width:610px){
+  .shaw-degree{grid-template-columns:1fr;gap:18px;padding:18px;border-radius:17px}
+  .sd-intro{padding:0}.sd-person{font-size:.95rem}
+  .shaw-degree .sd-intro h1{max-width:none;margin:9px 0 4px;line-height:1.12;font-size:clamp(2.1rem,7.5vw,2.65rem)}
+  .sd-actions{margin-top:12px;gap:9px}.shaw-degree .sd-actions button{min-height:42px;padding-inline:12px}
+  .sd-photo-face,.sd-credit-face{min-height:112px}.sd-fofo-stamp{width:85px}
+  .sd-postcard{border-radius:9px;padding:4px 4px 0;box-shadow:3px 3px 0 #d3c0de}
+  .sd-photo{background-position:center 59%}.sd-photo-face .shaw-cover-tools>summary{font-size:.8rem}
+  .sd-credit-face{padding:10px 14px;gap:3px}.sd-credit-number strong{font-size:1.85rem}
+}
+@media(forced-colors:active){.sd-fofo-stamp{display:none}.sd-postcard,.sd-credit-face{border:1px solid CanvasText}}
+
+.sd-postcard[data-side=photo] .sd-flip::after{content:"";position:absolute;inset:0;z-index:2;border-radius:12px}

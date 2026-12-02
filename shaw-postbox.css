@@ -1,0 +1,127 @@
+/* A full sheet of postcard stock, with the keepsake box at its centre. */
+html:has(.degree-main:is([data-shaw-box="closed"], [data-shaw-box="opening"])) {
+  overflow: hidden;
+}
+body:has(.degree-main:is([data-shaw-box="closed"], [data-shaw-box="opening"])) :is(.degree-header, #skip-ledger) {
+  visibility: hidden;
+}
+.degree-main:is([data-shaw-box="closed"], [data-shaw-box="opening"]) :is(.shaw-degree, #workspace, .degree-credits) {
+  display: none;
+}
+.spb-entry {
+  --spb-pad: clamp(24px, 6.2vw, 112px);
+  --spb-size: min(86vw, 92svh, 620px);
+  position: fixed;
+  inset: 0;
+  z-index: 16;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dbd0df;
+  color: #695970;
+  background:
+    radial-gradient(ellipse at 78% 42%, #e8dff08a 0, transparent 52%),
+    radial-gradient(ellipse at 12% 80%, #f8e9dc55, transparent 42%), #fdfaf8;
+}
+.spb-entry[hidden] { display: none; }
+.spb-entry::before,
+.spb-entry::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.spb-entry::before {
+  inset: clamp(9px, 1.15vw, 20px);
+  border: 1px solid #dcd1dd;
+  border-radius: 2px;
+  background: linear-gradient(105deg, transparent 38%, #fff7 65%, transparent 85%);
+}
+.spb-entry::after {
+  inset-inline: var(--spb-pad);
+  top: clamp(15px, 2.15vw, 33px);
+  height: 3px;
+  opacity: .66;
+  background: repeating-linear-gradient(125deg, #78658f 0 8px, transparent 8px 18px, #bc8994 18px 26px, transparent 26px 38px);
+}
+
+html[data-college="shaw"] .spb-model {
+  position: relative;
+  display: block;
+  width: var(--spb-size);
+  height: calc(var(--spb-size) * .67);
+  padding: 0;
+  border: 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+html[data-college="shaw"] .spb-model:active { cursor: grabbing; }
+html[data-college="shaw"] .spb-model::before { content: none; }
+.spb-object { position: absolute; display: block; inset: 0; pointer-events: none; }
+.spb-rest {
+  position: absolute;
+  z-index: -1;
+  inset: 70% 24% auto;
+  height: 12%;
+  pointer-events: none;
+  --shaw-cloud-opacity: .34;
+}
+#spb-instructions {
+  position: absolute;
+  top: calc(50% + var(--spb-size) * .27 + clamp(14px, 3svh, 30px));
+  inset-inline: clamp(16px, 5vw, 80px);
+  margin: 0;
+  color: #695970;
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+#shaw-degree-title[data-spb-pointer]:focus { outline: none; }
+#shaw-degree-title:focus-visible { outline: 2px solid #f6d598; outline-offset: 3px; }
+html[data-college="shaw"] .spb-replay {
+  margin-inline-start: auto;
+  min-height: 38px;
+  padding: 5px 13px;
+  font-size: .82rem;
+  letter-spacing: 0;
+  --shaw-cloud-texture: var(--shaw-lilac);
+  --shaw-cloud-inset: -1px -3px;
+}
+
+[data-shaw-box="opening"] #spb-instructions {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+[data-shaw-box="flying"] #spb-instructions { opacity: 0; }
+[data-shaw-box="flying"] .spb-entry {
+  pointer-events: none;
+  animation: spb-file-away .65s .15s ease-in-out both;
+}
+@keyframes spb-file-away { to { opacity: 0; } }
+
+/* The returning cards land on the same tray that the next gesture opens. */
+[data-shaw-box="returning"] .spb-entry {
+  pointer-events: none;
+  opacity: var(--spb-receive, 0);
+}
+[data-shaw-box="returning"] :is(.shaw-degree, #workspace, .degree-credits) {
+  opacity: var(--spb-board, 1);
+  pointer-events: none;
+}
+[data-shaw-box="returning"] #spb-instructions { opacity: var(--spb-welcome, 0); }
+@media (prefers-reduced-motion: reduce) {
+  [data-shaw-box="opening"] #spb-instructions, [data-shaw-box="flying"] .spb-entry {
+    transition: none;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .spb-entry, .spb-entry::before { border-color: CanvasText; background: Canvas; }
+  #spb-instructions { color: CanvasText; }
+}

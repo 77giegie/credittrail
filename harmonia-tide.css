@@ -1,0 +1,19 @@
+html[data-college=harmonia] #workspace {
+  position:relative;
+  min-block-size:min(100dvh,var(--ha-sheet-depth,0px));
+}
+.ha-tide-stage {
+  position:absolute;z-index:4;pointer-events:none;overflow:hidden;contain:strict;
+  user-select:none;isolation:isolate;
+}
+.ha-tide-surf, .ha-tide-paper, .ha-tide-ink {position:absolute;inset:0;width:100%;height:100%}
+.ha-tide-surf {display:block;pointer-events:none}
+.ha-tide-stage[data-flow="left"] .ha-tide-surf {transform:scaleX(-1)}
+.ha-tide-paper {background:var(--ha-sheet,#fffdf7);mask:url(#ha-tide-reveal)}
+.ha-tide-ink {mask:url(#ha-tide-dissolve);overflow:hidden}
+.ha-tide-page {position:absolute;overflow:hidden;pointer-events:none}
+.ha-tide-print {position:absolute;display:grid;align-content:start;gap:1rem;margin:0}
+.ha-tide-defs {position:absolute;width:0;height:0;overflow:hidden}
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .ha-tide-stage {display:none}
+}

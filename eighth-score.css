@@ -1,0 +1,208 @@
+/* The piano selects a panel in this printed programme. The degree engine owns its content and forms. */
+html[data-college=eighth] #workspace{
+  --ep-paper:#fffcf3;--ep-cream:#f6f0e1;--ep-ink:#25211e;--ep-soft:#5c554b;--ep-wine:#843127;
+  --ep-brass:#bb995f;--ep-rule:#cfc1a6;--ep-serif:Baskerville,"Songti SC","STSong","Times New Roman",serif;
+  container:programme / inline-size;min-width:0;align-self:start;isolation:isolate;color:var(--ep-ink);
+}
+html[data-college=eighth] #workspace .gr-wrap{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative;min-width:0;
+  padding:clamp(18px,3.5cqi,39px) clamp(15px,4.4cqi,47px) clamp(18px,3.4cqi,34px);
+  background:linear-gradient(120deg,#fffdf7,#fffcf2 61%,#fcf6e9);border:1px solid var(--ep-rule);border-top:4px double #857152;
+  border-radius:1px;box-shadow:0 2px 0 #efe6d5,0 3px 0 #c5b594,0 7px 18px #46351c0b;
+}
+html[data-college=eighth] #workspace .gr-panels{display:block;min-width:0}
+html[data-college=eighth] #workspace .gr-panels>.card{
+  background:transparent;color:var(--ep-ink);border:0;border-radius:0;box-shadow:none;margin:0;padding:0;min-width:0;
+}
+html[data-college=eighth] #workspace .gr-panels>.card+.card{margin-top:1.35rem;border-top:3px double var(--ep-rule);padding-top:1.25rem}
+html[data-college=eighth] #workspace .gr-panels h2{
+  margin:0;font:600 clamp(1.62rem,5.3cqi,2.9rem)/1.16 var(--ep-serif);color:var(--ep-ink);letter-spacing:-.034em;text-wrap:balance;overflow-wrap:anywhere;
+}
+html[data-college=eighth] #workspace .gr-panels>.card>h2{margin-bottom:.7rem}
+html[data-college=eighth] #workspace .gr-panels>.card>.row:first-child{gap:.55rem .85rem;align-items:center;margin-bottom:.7rem}
+html[data-college=eighth] #workspace .gr-panels>.card>.row:first-child>h2{flex:1 1 12rem}
+html[data-college=eighth] #workspace :is(.gr-panels h3,.gr-heading h3){color:var(--ep-ink);line-height:1.4}
+html[data-college=eighth] #workspace :is(.muted,.small,.empty,.gr-course small,.gr-lectures small){color:var(--ep-soft)}
+html[data-college=eighth] #workspace .hint,
+html[data-college=eighth] .gr-modal .hint{
+  margin:.65rem 0 .8rem;padding:.5rem .65rem;color:#4b4338;background:#f4eddf;border:0;border-left:2px solid #ad8553;border-radius:0;line-height:1.6;
+}
+html[data-college=eighth] #workspace .gr-source{color:#6e3826;text-underline-offset:.19em;text-decoration-thickness:1px;font-size:.89rem}
+html[data-college=eighth] #workspace .gr-break{margin:0 0 .75rem;padding:0 0 .55rem;border:0;border-bottom:1px solid var(--ep-rule);border-radius:0;background:transparent;justify-content:flex-end}
+html[data-college=eighth] #workspace .gr-break nav{display:none}
+html[data-college=eighth] #workspace .gr-break:not(:has(label)){display:none}
+html[data-college=eighth] #workspace .gr-break label{display:flex;align-items:center;justify-content:flex-end;gap:.35rem;width:auto;color:var(--ep-soft);font-size:.89rem}
+html[data-college=eighth] #workspace .gr-break select{color:var(--ep-ink);font-weight:600;background:#fffcf6;border:1px solid #a69575;border-radius:2px;padding:.36rem .4rem;min-height:36px}
+html[data-college=eighth] #workspace :is(button,summary,a,input,select):focus-visible,
+html[data-college=eighth] .gr-modal :is(button,summary,a,input,select):focus-visible,
+html[data-college=eighth] .college-sheet :is(button,summary,a,input,select):focus-visible{outline:3px solid #26657d;outline-offset:3px}
+html[data-college=eighth] #workspace button{color:var(--ep-ink);background:#fffcf4;border:1px solid #bbae91;border-radius:2px;line-height:1.35}
+html[data-college=eighth] #workspace button:hover:not(:disabled){background:#f5ead3;border-color:#937544}
+html[data-college=eighth] #workspace button.primary,
+html[data-college=eighth] .gr-modal button.primary{
+  border:1px solid #6d281f;border-radius:3px 1px 1px 3px;position:relative;
+  background:#843127;color:#fffbed;
+  padding:.57rem 1.45rem .57rem .86rem;min-height:42px;line-height:1.35;font-size:.94rem;font-weight:670;
+}
+html[data-college=eighth] #workspace button.primary::after,
+html[data-college=eighth] .gr-modal button.primary::after{content:"";position:absolute;inset:4px 8px 4px auto;border-right:1px dashed #e4b17d;pointer-events:none}
+html[data-college=eighth] #workspace button.primary:hover:not(:disabled),
+html[data-college=eighth] .gr-modal button.primary:hover:not(:disabled){background:#67251e;border-color:#582017}
+html[data-college=eighth] #workspace .gr-start>:is(.hint,p.muted){
+  max-width:52ch;background:transparent;border:0;padding:0;margin:.6rem 0 1.15rem;color:#534c40;font-size:1rem;line-height:1.65;
+}
+html[data-college=eighth] #workspace .gr-start>h2{max-width:25ch;margin:0}
+.e8-readiness{margin-top:clamp(22px,4cqi,39px);padding-top:1.1rem;border-top:3px double #c4ad83;display:grid;grid-template-columns:minmax(94px,.5fr) minmax(0,1.5fr);gap:1.2rem}
+html[data-college=eighth] #workspace .e8-readiness h3{margin:0;color:#614c33;font:650 1rem/1.5 var(--ep-serif)}
+.e8-readiness dl{padding:0;margin:0}
+.e8-readiness dl>div{display:grid;grid-template-columns:minmax(80px,.85fr) minmax(0,1.35fr);gap:.45rem .7rem;line-height:1.5;padding:.48rem 0;border-top:1px solid #d9cdb6}
+.e8-readiness dl>div:first-child{border-top:0;padding-top:0}
+.e8-readiness dt{color:var(--ep-ink);font-weight:650;font-size:.94rem}
+.e8-readiness dd{color:var(--ep-soft);font-size:.91rem;margin:0;overflow-wrap:anywhere}
+html[data-college=eighth] #workspace .gr-ledger-tools{border-top:3px double #baab8c;padding:.82rem 0 .7rem;margin-top:.95rem;gap:.65rem 1rem}
+html[data-college=eighth] #workspace .gr-ledger-stages{gap:3px}
+html[data-college=eighth] #workspace .gr-ledger-stages button{
+  min-height:36px;padding:.33rem .54rem;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:0;color:var(--ep-soft);
+  background:transparent;font-size:.9rem;white-space:normal;
+}
+html[data-college=eighth] #workspace .gr-ledger-stages button:hover{background:#f1e8d5}
+html[data-college=eighth] #workspace .gr-ledger-stages button[aria-pressed=true]{border-bottom-color:#843127;color:#702c22;background:#f2e7d6;font-weight:700}
+html[data-college=eighth] #workspace .gr-ledger-search{max-width:100%;flex-basis:13.5rem;gap:3px;color:var(--ep-soft)}
+html[data-college=eighth] #workspace .gr-ledger-search input{
+  min-height:39px;line-height:1.4;color:var(--ep-ink);background:#fffdf7;border:1px solid #ac9d80;border-radius:1px;padding:.43rem .63rem;
+}
+html[data-college=eighth] #workspace .gr-ledger-count{margin:.2rem 0 .5rem;color:var(--ep-soft);font-variant-numeric:tabular-nums}
+html[data-college=eighth] #workspace .gr-ledger-table{color:var(--ep-ink);font-variant-numeric:tabular-nums}
+html[data-college=eighth] #workspace .gr-ledger-table thead th{background:transparent;border-top:1px solid #ae9670;border-bottom:1px solid #ae9670;color:#5a4936;font-weight:670;line-height:1.45;padding:.42rem .4rem}
+html[data-college=eighth] #workspace .gr-ledger-table tbody tr>*{border-color:#d7cab4;padding:.68rem .4rem}
+html[data-college=eighth] #workspace .gr-ledger-table tbody th strong{font-size:1rem;letter-spacing:.012em}
+html[data-college=eighth] #workspace .gr-ledger-table tbody th span{color:var(--ep-soft)}
+html[data-college=eighth] #workspace .gr-ledger-status{background:transparent;color:#484139;border:1px solid #b5a17c;border-radius:1px;padding:.1rem .35rem;font-size:.83rem;white-space:normal}
+html[data-college=eighth] #workspace .gr-ledger-status[data-stage=done]{color:#284737;border-color:#92a58b}
+html[data-college=eighth] #workspace .gr-ledger-status[data-stage=taking]{color:#344e65;border-color:#98a9b6}
+html[data-college=eighth] #workspace .gr-ledger-status[data-stage=planned]{color:#6d4721;border-style:dashed}
+html[data-college=eighth] #workspace .gr-ledger-empty{border-top:1px dashed var(--ep-rule);padding:1.25rem 0 .4rem}
+html[data-college=eighth] #workspace :is(.gr-ledger-table button,[data-gr=lectureEdit]){
+  display:inline-flex;align-items:center;gap:6px;min-height:35px;padding:.3rem .35rem;background:transparent;
+  color:#723227;border-color:transparent;font-weight:650;text-decoration:underline;text-underline-offset:.22em;
+}
+html[data-college=eighth] #workspace :is(.gr-ledger-table button,[data-gr=lectureEdit])::before{
+  content:"";display:block;width:13px;height:5px;background:currentColor;clip-path:polygon(0 50%,24% 0,100% 0,100% 100%,24% 100%);transform:rotate(-42deg)
+}
+html[data-college=eighth] #workspace :is(.gr-ledger-table button,[data-gr=lectureEdit]):hover{background:#f1e7d4;border-color:#b79d75}
+html[data-college=eighth] #workspace .gr-group{border-top:1px solid var(--ep-rule)}
+html[data-college=eighth] #workspace .gr-group>summary{gap:.5rem;padding:.7rem 0;color:var(--ep-ink)}
+html[data-college=eighth] #workspace .gr-group>summary:before{color:#7a4633;font-weight:650}
+html[data-college=eighth] #workspace .gr-group[open]>summary{color:#763427}
+html[data-college=eighth] #workspace .gr-expand{border-left:1px solid #c4ac83;margin-left:5px;padding:.1rem 0 .6rem .8rem}
+html[data-college=eighth] #workspace .gr-group .gr-metrics{color:#5c554b}
+html[data-college=eighth] #workspace :is(.gr-tag,.gr-tag.ok){border-radius:1px;line-height:1.4;font-size:.84rem}
+html[data-college=eighth] #workspace .gr-tag{background:#efe7d7;color:#59452e}
+html[data-college=eighth] #workspace .gr-tag.ok{background:#e7ede1;color:#324e34}
+html[data-college=eighth] #workspace :is(.gr-course,.gr-heading,.gr-lectures li){border-color:#d7cbb8}
+html[data-college=eighth] #workspace .gr-course button{font-size:.87rem;min-height:34px}
+html[data-college=eighth] #workspace .gr-lectureline{margin:.85rem 0;gap:.7rem 1rem}
+html[data-college=eighth] #workspace .gr-lectureline>strong{font:600 clamp(1.4rem,4cqi,2.05rem)/1.2 var(--ep-serif);color:#683726}
+html[data-college=eighth] #workspace .gr-dots span{border-color:#ac9468;background:transparent;color:#655139}
+html[data-college=eighth] #workspace .gr-dots .filled{background:#743625;color:white;border-color:#743625}
+html[data-college=eighth] #workspace .gr-overview{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.66fr);gap:.35rem 1.1rem;align-items:start;position:relative;
+  margin:clamp(20px,3.4cqi,32px) 0 0;padding:clamp(13px,2.4cqi,23px);color:var(--ep-ink);background:#f5efdf;
+  border:1px solid #cfbe9d;border-top:2px dashed #b89b6c;border-inline-start:1px solid #cfbe9d;border-radius:1px;box-shadow:none;
+}
+html[data-college=eighth] #workspace .gr-overview>.row:first-child{grid-area:1/1/3/2;display:flex;align-items:flex-start;gap:.25rem .55rem}
+html[data-college=eighth] #workspace .gr-overview .gr-who{color:#6c513b;font-size:.85rem}
+html[data-college=eighth] #workspace .gr-overview h2{margin:.13rem 0;font:650 clamp(1.12rem,2.9cqi,1.48rem)/1.32 var(--ep-serif);color:var(--ep-ink)}
+html[data-college=eighth] #workspace .gr-overview h2 small{font:550 .86rem/1.4 system-ui,sans-serif;color:var(--ep-soft);margin:.18rem 0 0;display:block}
+html[data-college=eighth] #workspace .gr-overview p{margin:.12rem 0}
+html[data-college=eighth] #workspace .gr-total{grid-area:1/2;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:.16rem .3rem;color:#4c3527;text-align:right}
+html[data-college=eighth] #workspace .gr-total strong{font:600 clamp(1.85rem,4.6cqi,2.74rem)/1 var(--ep-serif);color:#752f23;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.045em}
+html[data-college=eighth] #workspace .gr-total span{font-size:.85rem}
+html[data-college=eighth] #workspace .gr-completed-count{grid-area:2/2;margin:0;text-align:right;color:var(--ep-soft);font-size:.86rem;font-weight:570}
+html[data-college=eighth] #workspace .e8-rule-fold{grid-column:1/-1;padding:.43rem 0 0;margin:.4rem 0 0;border-top:1px solid #caba9b}
+html[data-college=eighth] #workspace .e8-rule-fold>summary{font-size:.91rem;font-weight:650;color:#693726;min-height:34px;line-height:1.45;padding:.25rem 0;width:fit-content;max-width:100%}
+html[data-college=eighth] #workspace .e8-rule-fold>p{margin:.5rem 0 .65rem;max-width:78ch;line-height:1.55}
+html[data-college=eighth] #workspace .e8-rule-fold progress{height:7px;border-radius:1px;margin:.25rem 0 .4rem}
+html[data-college=eighth] #workspace .e8-rule-fold progress::-webkit-progress-bar{border-radius:1px;background:#d8cbb0}
+html[data-college=eighth] #workspace .e8-rule-fold progress::-webkit-progress-value{border-radius:1px;background:#854233}
+html[data-college=eighth] #workspace .gr-overview .gr-tools{grid-column:1/-1;display:flex;gap:.3rem .55rem;align-items:center;margin:0}
+html[data-college=eighth] #workspace .gr-overview .gr-tools button{min-height:34px;font-size:.85rem;padding:.35rem .55rem}
+html[data-college=eighth] #workspace .gr-overview .gr-tools button.primary{padding-right:1.4rem}
+html[data-college=eighth] #workspace .gr-finish{grid-column:1/-1;margin:.4rem 0;background:#e6ebdf;color:#294b37;border:1px solid #a9b197;border-radius:1px}
+html[data-college=eighth] .gr-modal,
+html[data-college=eighth] .college-sheet{border:1px solid #ab956c;border-top:4px double #896c44;background:#fffcf3;color:#28231f;border-radius:4px;box-shadow:0 10px 55px #2a211e38}
+html[data-college=eighth] :is(.gr-modal,.college-sheet)::backdrop{background:#211b1770}
+html[data-college=eighth] :is(.gr-modal-head,.college-sheet header) h2{font-family:Baskerville,"Songti SC","STSong",Georgia,serif;color:#442d22}
+html[data-college=eighth] .gr-modal-head{padding-bottom:.55rem;border-bottom:3px double #cdbea0}
+html[data-college=eighth] .gr-modal :is(input:not([type=checkbox]),select,textarea,.gr-picker,.gr-preview){border-color:#ae9f83;border-radius:2px}
+html[data-college=eighth] .gr-modal .gr-preview{background:#f4eddd;color:#3f3529;line-height:1.55}
+html[data-college=eighth] .gr-modal .gr-form{margin-top:.7rem}
+@container programme (min-width:651px){
+ html[data-college=eighth] #workspace .e8-rule-fold:not([open]){grid-area:3/1;padding:0;border:0;align-self:center;margin-top:.65rem}
+ html[data-college=eighth] #workspace .gr-overview:has(.e8-rule-fold:not([open])) .gr-tools{grid-area:3/2;justify-content:flex-end;margin-top:.65rem}
+}
+@container programme (max-width:650px){
+ html[data-college=eighth] #workspace .gr-ledger-tools{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:.5rem}
+ html[data-college=eighth] #workspace .gr-ledger-table,html[data-college=eighth] #workspace .gr-ledger-table tbody{display:block;width:100%}
+ html[data-college=eighth] #workspace .gr-ledger-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ html[data-college=eighth] #workspace .gr-ledger-table tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'course course edit' 'stage allocation credits';gap:.32rem .55rem;align-items:center;border-top:1px solid var(--ep-rule);padding:.66rem 0}
+ html[data-college=eighth] #workspace .gr-ledger-table tbody tr>*{width:auto;border:0;padding:0;min-width:0}
+ html[data-college=eighth] #workspace .gr-ledger-table tbody th{grid-area:course;text-align:left}
+ html[data-college=eighth] #workspace .gr-ledger-table td:nth-child(2){grid-area:stage}
+ html[data-college=eighth] #workspace .gr-ledger-allocation{grid-area:allocation;color:var(--ep-soft)}
+ html[data-college=eighth] #workspace .gr-ledger-units{grid-area:credits;text-align:right}
+ html[data-college=eighth] #workspace .gr-ledger-units span{display:inline;font-size:.83rem;font-weight:520}
+ html[data-college=eighth] #workspace .gr-ledger-table tr>td:last-child{grid-area:edit;width:auto}
+ .e8-readiness{grid-template-columns:minmax(0,1fr);gap:.55rem}
+}
+@container programme (max-width:425px){
+ html[data-college=eighth] #workspace .gr-wrap{padding:16px 12px}
+ html[data-college=eighth] #workspace .gr-panels h2{font-size:1.57rem}
+ html[data-college=eighth] #workspace .gr-panels>.card>.row:first-child{align-items:flex-start}
+ html[data-college=eighth] #workspace .gr-panels>.card>.row:first-child>h2{flex:1 1 8.2rem}
+ html[data-college=eighth] #workspace .gr-ledger-stages button{font-size:.86rem;padding:.28rem .35rem}
+ html[data-college=eighth] #workspace .gr-overview{padding:11px;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:.25rem .35rem}
+ html[data-college=eighth] #workspace .gr-overview>.row:first-child{display:block}
+ html[data-college=eighth] #workspace .gr-total strong{font-size:1.8rem}
+ html[data-college=eighth] #workspace .gr-total span{font-size:.8rem}
+ .e8-readiness dl>div{grid-template-columns:minmax(72px,.72fr) minmax(0,1.28fr)}
+}
+@media(forced-colors:active){
+ html[data-college=eighth] #workspace .gr-wrap,html[data-college=eighth] #workspace .gr-overview{box-shadow:none;border:1px solid CanvasText}
+ html[data-college=eighth] #workspace button.primary,html[data-college=eighth] .gr-modal button.primary{border:2px solid ButtonText}
+ html[data-college=eighth] #workspace .gr-ledger-stages button[aria-pressed=true]{border:2px solid Highlight}
+ html[data-college=eighth] #workspace :is(.gr-ledger-table button,[data-gr=lectureEdit])::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-college=eighth] #workspace .gr-finish.emerge,html[data-college=eighth] #workspace .gr-lectureline.emerge .filled{animation:none}
+}
+
+/* A ruled part and the instrument share a music stand. The moving note in the
+   credit summary reads the same fraction as the engine's numeric progress. */
+html[data-college=eighth] #workspace .gr-wrap{
+  border:1px solid #cbbd9f;border-top:2px solid #8d603d;background:#fffcf3;
+  padding-top:clamp(20px,3.2cqi,31px)
+}
+html[data-college=eighth] #workspace .gr-wrap::before{
+  content:"";display:block;flex:none;width:100%;height:13px;margin:0 0 clamp(15px,2.6cqi,25px);
+  background:linear-gradient(#84564a,#84564a) right top/3px 100% no-repeat,
+   linear-gradient(#aa8c66,#aa8c66) right 6px top/1px 100% no-repeat,
+   repeating-linear-gradient(to bottom,#ccbd9f 0 1px,transparent 1px 3px);
+}
+html[data-college=eighth] #workspace .gr-panels h2{color:#4c272c;letter-spacing:-.045em}
+html[data-college=eighth] #workspace .gr-overview{background:#f6efdf;border:1px solid #c6b795;border-left:3px solid #a4784e;border-top:1px solid #c6b795}
+.e8-credit-staff{
+  position:relative;grid-column:1/-1;margin:4px 6px 6px;height:21px;
+  background:linear-gradient(#98794a,#98794a) right/2px 100% no-repeat,
+    linear-gradient(#ae9060,#ae9060) right 4px top/1px 100% no-repeat,
+    repeating-linear-gradient(to bottom,#c8b895 0 1px,transparent 1px 5px)
+}
+.e8-credit-staff i{
+  position:absolute;left:calc(6px + (100% - 14px)*var(--e8-credit));top:9px;width:10px;height:7px;
+  transform:translateX(-50%) rotate(-18deg);background:#874448;border-radius:65%
+}
+.e8-credit-staff i::after{content:"";position:absolute;right:0;bottom:2px;height:12px;width:1.3px;background:inherit;transform-origin:bottom;transform:rotate(18deg)}
+@container programme (min-width:651px){
+ html[data-college=eighth] #workspace .e8-rule-fold:not([open]){grid-area:4/1}
+ html[data-college=eighth] #workspace .gr-overview:has(.e8-rule-fold:not([open])) .gr-tools{grid-area:4/2}
+}

@@ -1,0 +1,10 @@
+.e8-note-burst, .e8-note-burst[popover] {
+  position:fixed;inset:auto;z-index:1000;pointer-events:none;user-select:none;
+  display:block;margin:0;padding:0;border:0;background:none;width:auto;aspect-ratio:27/44;
+  overflow:visible;transform-origin:33% 84%;line-height:0;
+}
+.e8-note-burst svg {height:100%;width:auto;display:block;overflow:visible;filter:drop-shadow(0 1px 0 #fff6)}
+.e8-note-burst::backdrop {display:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) {
+  .e8-note-burst{display:none!important}
+}

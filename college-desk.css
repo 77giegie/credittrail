@@ -1,0 +1,16 @@
+.cd-desk{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);width:100%;isolation:isolate;overflow:hidden;box-sizing:border-box}
+.cd-desk *,.cd-desk *::before,.cd-desk *::after{box-sizing:border-box}
+.cd-desk .cd-intro{position:relative;min-width:0;align-self:stretch}
+.cd-desk .cd-college{margin:0 0 .9rem;font-size:.86rem;font-weight:720;letter-spacing:.075em}
+.cd-desk h1{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.045em;font-size:clamp(2.25rem,4.45vw,4rem)}
+.cd-desk .cd-detail{position:relative;max-width:34ch;margin:.85rem 0 0;font-size:1rem;line-height:1.65}
+.cd-desk button{font:inherit;cursor:pointer}
+.cd-desk button:disabled{cursor:default}
+.cd-desk :is(button,input):focus-visible{outline:3px solid #c46013;outline-offset:2px;z-index:2}
+.cd-desk [hidden]{display:none!important}
+@media(max-width:680px){
+  .cd-desk{grid-template-columns:minmax(0,1fr)}
+  .cd-desk h1{font-size:clamp(2.1rem,7vw,3.1rem)}
+  .cd-desk .cd-detail{max-width:48ch}
+}
+@media(prefers-reduced-motion:reduce){.cd-desk *{animation-duration:0s!important;transition-duration:0s!important}}

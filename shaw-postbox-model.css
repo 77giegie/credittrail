@@ -1,0 +1,17 @@
+.spb-model {display:block;width:100%;height:clamp(240px,33vw,385px)}
+.spbm-canvas {display:block;width:100%;height:100%;pointer-events:none}
+.spbm-still {
+  position:absolute;display:block;left:50%;top:50%;
+  width:min(80%,390px);aspect-ratio:1.72;
+  transform:translate(-50%,-50%) rotate(-7deg) skewX(-5deg);
+  border:5px double #d2b994;border-radius:3px;
+  background:#745780 url('shaw-fofo-hello.webp') 91% 50% / 35% auto no-repeat;
+  box-shadow:0 9px #5b4168,0 16px #4c3657,3px 20px 15px #47374c33;
+}
+.spbm-still::before {
+  content:"";position:absolute;left:19%;top:37%;width:20%;aspect-ratio:1.69;
+  border:1.5px solid #e5c79d;transform:rotate(-6deg);
+  background:
+    linear-gradient(37deg,transparent 48%,#e5c79d 49%,#e5c79d 51%,transparent 52%) left top/50% 64% no-repeat,
+    linear-gradient(-37deg,transparent 48%,#e5c79d 49%,#e5c79d 51%,transparent 52%) right top/50% 64% no-repeat;
+}

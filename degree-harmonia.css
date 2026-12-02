@@ -1,0 +1,164 @@
+html:not([data-college=harmonia]) .harmonia-sources {display:none}
+.college-poster[data-college=harmonia] {background:#f4e1b7 url("harmonia-breaker-small.webp") 76% 44% / cover no-repeat}
+
+.ha-logbook {min-width:0;border-block:1px solid #a89066;color:var(--club-dark)}
+.ha-logbook :is(h1,h2,p) {margin:0}
+.ha-cover {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  min-height:clamp(320px,31vw,460px);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  gap:24px;padding:clamp(24px,3.6vw,66px);background:#f2dfb7;
+}
+.ha-media {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size;
+  --ha-wave-play:paused;--ha-period:6.8s;
+}
+.ha-media[data-moving] {--ha-wave-play:running}
+.ha-print {
+  /* Bleed on all four sides keeps the moving foreground continuous at the trim. */
+  position:absolute;left:58%;top:64%;width:max(104cqw,156cqh);height:max(104cqh,55.12cqw);
+  transform:translate(-58%,-64%);
+}
+.ha-cover-art,.ha-print-plates,.ha-print-plates img,.ha-breaker-body,.ha-lip,.ha-spume,.ha-airborne {
+  position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;
+}
+.ha-cover-art {z-index:1}
+.ha-print-plates {visibility:hidden}
+.ha-media[data-layered] .ha-print-plates {visibility:visible}
+.ha-media[data-layered] .ha-cover-art {visibility:hidden;opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .ha-cover-art {transition:opacity .2s ease-out,visibility 0s linear .2s}
+}
+.ha-breaker-body {transform-origin:97% 83%}
+.ha-lip {transform-origin:56% 26%}
+.ha-print-swell {transform-origin:52% 100%}
+.ha-loose-foam {
+  fill:#fff2cd;stroke:#4a6f81;stroke-width:1;paint-order:stroke;
+  transform-box:view-box;transform-origin:0 0;opacity:0;
+}
+.ha-foam-thread {
+  fill:none;stroke-linecap:round;stroke-dashoffset:30;opacity:0;
+}
+.ha-media[data-layered] :is(.ha-breaker-body,.ha-lip,.ha-print-swell,.ha-loose-foam,.ha-foam-thread) {
+  animation-duration:var(--ha-period);animation-iteration-count:infinite;
+  animation-play-state:var(--ha-wave-play);animation-timing-function:ease-in-out;
+}
+.ha-media[data-layered] .ha-breaker-body {animation-name:ha-breaking-swell}
+.ha-media[data-layered] .ha-lip {animation-name:ha-curl-spill}
+.ha-media[data-layered] .ha-print-swell {animation-name:ha-near-water}
+.ha-media[data-layered] .ha-loose-foam {
+  animation-name:ha-windborne-foam;animation-timing-function:linear;
+  animation-delay:calc(var(--ha-period)*.34 + var(--release-delay));
+}
+.ha-media[data-layered] .ha-foam-thread {animation-name:ha-shedding-water}
+/* The wave builds from its foot, outruns its base, and releases. The lip
+   carries its own weight past the face before the lower swell catches up. */
+@keyframes ha-breaking-swell {
+  0%,100% {transform:none}
+  29% {transform:translate(.18%,-.2%) rotate(1deg) scale(1.008,1.036)}
+  46% {transform:translate(-.32%,-.12%) rotate(-.6deg) scale(1.022,1.023)}
+  62% {transform:translate(-.18%,.4%) rotate(-.85deg) scale(1.01,.984)}
+  80% {transform:translate(.1%,.18%) rotate(.12deg) scale(1,.992)}
+}
+@keyframes ha-curl-spill {
+  0%,100% {transform:none}
+  27% {transform:translate(.14%,-.22%) rotate(2.4deg)}
+  42% {transform:translate(-.52%,-.16%) rotate(1.1deg)}
+  58% {transform:translate(-.48%,.52%) rotate(-4deg)}
+  71% {transform:translate(-.14%,.23%) rotate(-1.8deg)}
+  86% {transform:rotate(.35deg)}
+}
+@keyframes ha-near-water {
+  0%,100% {transform:none}
+  25% {transform:translate(.82%,.46%) scale(1.012,.984)}
+  47% {transform:translate(.38%,.11%) scale(1.012,1.018)}
+  62% {transform:translate(-.55%,-.34%) scale(1.018,1.048)}
+  76% {transform:translate(-.83%,-.08%) scale(1.018,1.024)}
+}
+@keyframes ha-windborne-foam {
+  0% {opacity:0;transform:translate(0,0) rotate(22deg) scale(0)}
+  3% {opacity:.94;transform:translate(calc(var(--drift)*.23),calc(var(--lift)*.82)) rotate(32deg) scale(var(--size))}
+  7% {opacity:1;transform:translate(calc(var(--drift)*.47),var(--lift)) rotate(-6deg) scale(var(--size))}
+  13% {opacity:.91;transform:translate(calc(var(--drift)*.78),calc(var(--fall)*.22)) rotate(-24deg) scale(var(--size))}
+  20% {opacity:0;transform:translate(var(--drift),var(--fall)) rotate(-15deg) scale(calc(var(--size)*.66))}
+  21%,100% {opacity:0}
+}
+@keyframes ha-shedding-water {
+  0%,42%,64%,100% {opacity:0}
+  42% {stroke-dashoffset:30}
+  46% {opacity:.82}
+  58% {opacity:.62}
+  64% {stroke-dashoffset:-95}
+}
+.ha-cover-type {min-width:0;max-width:54%;color:#133747}
+.ha-college {
+  display:flex;align-items:center;gap:10px;
+  color:#1b4050;font:650 clamp(.77rem,.93vw,.92rem)/1.24 var(--ha-heading);
+  letter-spacing:.14em;
+}
+.ha-college img {height:clamp(31px,2.8vw,46px);width:auto;flex:none;object-fit:contain}
+html:lang(en) .ha-college {text-transform:uppercase;font:650 clamp(.66rem,.78vw,.79rem)/1.27 system-ui,sans-serif;letter-spacing:.12em}
+
+.ha-cover h1 {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .14em;
+  font:600 clamp(3.15rem,6.1vw,6.8rem)/1.05 var(--ha-heading);
+  letter-spacing:-.06em;color:#12354c;margin:clamp(13px,1.6vw,23px) 0 clamp(7px,.8vw,14px);
+}
+.ha-cover h1 span {display:block}
+.ha-cover h1 span:last-child {font-size:.64em;letter-spacing:.015em}
+html:lang(en) .ha-cover h1 {font-weight:500;line-height:.96}
+html:lang(en) .ha-cover h1 span:last-child {font-style:italic;font-size:.74em;letter-spacing:-.045em}
+.ha-motto {color:#283c45;font:550 clamp(.82rem,1vw,1.06rem)/1.45 var(--ha-heading);letter-spacing:.065em}
+html:lang(en) .ha-motto {font-style:italic;letter-spacing:0}
+.ha-cover-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ha-cover-return {
+  position:absolute;inset-block-start:clamp(12px,1.8vw,28px);inset-inline-end:clamp(12px,2.1vw,34px);
+}
+.ha-cover-return button.ha-return-shore {
+  --ha-breaker-ink:#fff4d8;--ha-breaker-foam:#a57b3c;
+  min-height:44px;font-size:.82rem;
+}
+.ha-cover-actions button {
+  --ha-breaker-ink:#fcf2d9;--ha-breaker-foam:#a78551;
+  display:inline-flex;align-items:center;justify-content:center;gap:.42em;
+  min-height:49px;padding:.68rem 1.58rem .35rem 1.1rem;
+  color:#173e51;font:680 .87rem/1.22 system-ui,sans-serif;
+  filter:drop-shadow(0 2px 3px #0b283e69);
+}
+.ha-cover-actions .ha-record {
+  --ha-breaker-ink:#133d54;--ha-breaker-foam:#edc383;
+  color:#fff6df;
+}
+.ha-cover-actions button:hover:not(:disabled) {--ha-breaker-ink:#ffdf9d;color:#122f43}
+.ha-cover-actions span {font-weight:550;font-size:1.08em}
+.ha-cover-actions button:focus-visible {outline:3px solid #ffe1a9;outline-offset:3px}
+
+
+/* Leave the two printed gulls their own patch of sky beside the title. */
+@media(min-width:741px) {
+  .ha-cover h1 {font-size:clamp(2.75rem,5.05vw,4.8rem)}
+  html:lang(en) .ha-cover h1 {font-size:clamp(2.6rem,4.55vw,4.3rem)}
+}
+@media(max-width:740px) {
+  .ha-cover {min-height:clamp(275px,48vw,340px);padding:clamp(18px,4vw,30px);gap:18px}
+  .ha-cover h1 {display:block;font-size:clamp(2.7rem,7.4vw,3.8rem);line-height:1;margin:13px 0 9px}
+  .ha-cover h1 span:last-child {font-size:.67em;line-height:1.1}
+  .ha-motto {font-size:.82rem}
+  .ha-college img {height:clamp(27px,4vw,33px)}
+  .ha-cover-actions {gap:6px}
+}
+@media(max-width:440px) {
+  .ha-cover {padding:18px 15px;min-height:282px}
+  .ha-cover-type {max-width:58%}
+  .ha-cover-actions button {min-height:45px;font-size:.78rem;padding:.62rem 1.38rem .32rem .82rem}
+  html:lang(en) .ha-motto {max-width:13.5em;font-size:.75rem}
+  html:lang(en) .ha-cover-type {text-shadow:0 1px 3px #ffebc6,0 0 6px #ffebc6}
+}
+@media(max-width:360px) {
+  .ha-cover-actions button {min-width:0;padding:.65rem 1rem .28rem .55rem;font-size:.73rem;line-height:1.18}
+}
+@media(forced-colors:active) {
+  .ha-cover {background:Canvas}
+  .ha-media {display:none}
+  .ha-cover-type,.ha-college,.ha-cover h1,.ha-motto {color:CanvasText}
+}

@@ -1,0 +1,238 @@
+/* Keep the hit area still as the cloth-bound volume turns on its axis. */
+.dp-cover:has(.dp-cover-scene) {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 41%, #fffbef 0%, transparent 60%), var(--club-canvas);
+}
+.dp-shell .dp-open:has(.dp-cover-scene),
+.dp-shell .dp-open:has(.dp-cover-scene):is(:hover:not(:disabled), :active) {
+  --dp-book-width: min(69vw, 47svh, 305px);
+  --dp-depth: clamp(8px, 2.55svh, 21px);
+  --dp-z: calc(var(--dp-depth) / 2);
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dp-ink);
+  overflow: visible;
+  transform: none;
+  transform-origin: center center;
+  -webkit-tap-highlight-color: transparent;
+}
+.dp-open:has(.dp-cover-scene)::before, .dp-open:has(.dp-cover-scene)::after { display: none; }
+.dp-cover-scene {
+  width: var(--dp-book-width);
+  aspect-ratio: .72;
+  perspective: 1150px;
+  perspective-origin: 50% 46%;
+  display: block;
+  position: relative;
+  pointer-events: none;
+}
+.dp-cover-scene::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  height: 18px;
+  inset: auto -6% -12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #463b2e50, #53473519 60%, transparent);
+}
+.dp-cover-volume {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transform: rotateX(-9deg) rotateY(-20deg) rotateZ(-2deg);
+}
+.dp-board {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.dp-board-front, .dp-board-back {
+  inset: 0;
+  border-radius: 3px 12px 12px 3px;
+  background:
+    linear-gradient(90deg, #06131b66, transparent 2%, #071a26b8 3.3%, #90a49d3d 4%, transparent 5.5%),
+    var(--dp-cloth);
+  border: 1px solid #102536;
+  box-shadow: inset 0 1px 0 #9fb6b473, inset -1px -1px 0 #0b1c2ccc;
+}
+.dp-board-front {
+  transform: translateZ(var(--dp-z));
+}
+.dp-board-front::before, .dp-board-back::before {
+  content: '';
+  position: absolute;
+  inset: 4.4% 5% 4.4% 7%;
+  border: 3px double #dbc68e8f;
+  border-radius: 1px 7px 7px 1px;
+  pointer-events: none;
+}
+.dp-board-back {
+  transform: rotateY(180deg) translateZ(var(--dp-z));
+  border-radius: 12px 3px 3px 12px;
+  background:
+    linear-gradient(270deg, #06131b66, transparent 2%, #071a26b8 3.3%, #90a49d3d 4%, transparent 5.5%),
+    var(--dp-cloth);
+}
+.dp-board-back::before { inset: 4.4% 7% 4.4% 5%; border-color: #b8b69a60; border-radius: 7px 1px 1px 7px; }
+.dp-board-back::after {
+  content: '';
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  left: 36%;
+  top: 57%;
+  border: 3px double #bfad7c;
+  border-radius: 50%;
+  background: url('diligentia-emblem.webp') center / 72% no-repeat;
+  filter: grayscale(1) sepia(.8);
+  opacity: .43;
+}
+.dp-board-front .dp-cover-emblem {
+  position: absolute;
+  left: 51%;
+  top: 44%;
+  width: 36%;
+  height: auto;
+  margin: 0;
+  padding: 2%;
+  transform: translate(-50%, -50%);
+  border: 3px double #dbc68e;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px #071d2b99;
+}
+/* A small gold passport mark balances the seal on the unlettered cover. */
+.dp-board-front::after {
+  content: '';
+  position: absolute;
+  left: 51%;
+  bottom: 14%;
+  width: 12%;
+  aspect-ratio: 1.66;
+  transform: translateX(-50%);
+  border: 1.5px solid #dcc48d;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle closest-side, transparent 50%, #dcc48d 54% 69%, transparent 74%) center / 100% 100% no-repeat,
+    linear-gradient(90deg, #dcc48d 28%, transparent 28% 72%, #dcc48d 72%) center / 100% 1px no-repeat;
+}
+.dp-board-spine, .dp-board-fore { width: var(--dp-depth); }
+.dp-board-spine {
+  left: 0;
+  top: 0;
+  height: 100%;
+  transform: translateX(-50%) rotateY(-90deg);
+  border-radius: 2px;
+  background:
+    linear-gradient(0deg, transparent 0 8%, #d8bb78 8.2% 8.5%, transparent 8.6% 10%, #a99769 10.3% 10.5%, transparent 10.7% 89%, #a99769 89.2% 89.45%, transparent 89.6% 91%, #d8bb78 91.2% 91.5%, transparent 91.6%),
+    linear-gradient(90deg, #0e2232, transparent 28%, #72909459 49%, transparent 72%, #0b1b2b), var(--dp-cloth);
+}
+.dp-board-fore, .dp-board-head, .dp-board-tail {
+  --dp-page-stack: repeating-linear-gradient(var(--dp-edge-axis), #c8b894 0 .8px, #f1e7cb 1px 2px, #f9efd9 2px 2.8px, #d1c3a3 3px 3.6px);
+  background: var(--dp-page-stack);
+}
+.dp-board-fore {
+  --dp-edge-axis: 90deg;
+  top: 1.1%;
+  bottom: 1.1%;
+  right: 2px;
+  transform: translateX(50%) rotateY(90deg);
+  border-inline: 2px solid #1b3547;
+  box-shadow: inset 0 0 3px #66584077;
+}
+.dp-board-head, .dp-board-tail {
+  --dp-edge-axis: 0deg;
+  height: var(--dp-depth);
+  left: 0;
+  right: 2px;
+  border-block: 2px solid #1d394b;
+}
+.dp-board-head { top: 2px; transform: translateY(-50%) rotateX(90deg); }
+.dp-board-tail { bottom: 2px; transform: translateY(50%) rotateX(-90deg); filter: brightness(.92); }
+.dp-shell .dp-open:has(.dp-cover-scene):focus-visible { outline: 3px solid #34789c; outline-offset: 8px; }
+@keyframes dp-volume-turn {
+  0% { transform: rotateX(-9deg) rotateY(-20deg) rotateZ(-2deg); }
+  25% { transform: rotateX(5deg) rotateY(70deg) rotateZ(-1.5deg); }
+  50% { transform: rotateX(8deg) rotateY(160deg) rotateZ(1.5deg); }
+  75% { transform: rotateX(-7deg) rotateY(250deg) rotateZ(-.5deg); }
+  100% { transform: rotateX(-9deg) rotateY(340deg) rotateZ(-2deg); }
+}
+@keyframes dp-cover-shadow {
+  0%, 50%, 100% { transform: scaleX(.92); opacity: .86; }
+  25%, 75% { transform: scaleX(.38); opacity: .68; }
+}
+/* The cover turns from −20° to 340°. Its front is edge-on at 90°
+   and 270°; show exactly one printed board on both sides of each crossing. */
+@keyframes dp-board-facing {
+  0%, 80.556%, 100% { --dp-front-face:visible; --dp-back-face:hidden; }
+  30.556% { --dp-front-face:hidden; --dp-back-face:visible; }
+}
+.dp-open .dp-board-front { visibility:var(--dp-front-face,visible); }
+.dp-open .dp-board-back { visibility:var(--dp-back-face,hidden); }
+@media (prefers-reduced-motion: no-preference) {
+  .dp-cover-volume { animation: dp-volume-turn 32s linear infinite, dp-board-facing 32s steps(1,end) infinite; }
+  .dp-cover-scene::before { animation: dp-cover-shadow 32s linear infinite; }
+  .dp-open:is(:focus-visible, :active) .dp-cover-volume, .dp-open:is(:focus-visible, :active) .dp-cover-scene::before { animation-play-state: paused; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dp-open:hover .dp-cover-volume, .dp-open:hover .dp-cover-scene::before { animation-play-state: paused; }
+}
+@media (forced-colors: active) {
+  .dp-cover-volume { animation: none; transform: none; }
+  .dp-board, .dp-cover-scene::before { display: none; }
+  .dp-board-front { display: block; border: 2px solid CanvasText; }
+  .dp-shell .dp-open:has(.dp-cover-scene):focus-visible { outline-color: Highlight; }
+}
+
+.dp-shell.cd-diligentia[data-binding] {
+  background:transparent;border-color:transparent;box-shadow:none;
+}
+.dp-shell[data-binding]::before {
+  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+  border:1px solid #10273a;border-radius:inherit;background:var(--dp-cloth);
+  opacity:var(--dp-case,0);box-shadow:0 6px 15px -7px #302c2080;
+}
+.dp-shell[data-binding]::after {
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 41%, #fffbef 0%, transparent 60%);
+  opacity:calc(1 - var(--dp-case,0));
+}
+.dp-shell[data-binding] .dp-spread {perspective:none;box-shadow:none;}
+.dp-shell[data-binding] :is(.dp-left,.dp-visa,.dp-binding-model,.dp-board-front) {will-change:transform;}
+.dp-shell[data-binding] .dp-visa {transform-origin:left top;}
+.dp-shell[data-binding] .dp-left {
+  transform-origin:right top;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.dp-shell[data-binding] :is(.dp-left,.dp-visa)::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,#584429,transparent 80%);opacity:var(--dp-paper-shadow,0);
+}
+.dp-shell[data-binding] .dp-stack {opacity:var(--dp-case,0);}
+.dp-binding-model {
+  position:absolute;left:0;top:0;z-index:5;pointer-events:none;
+  transform-origin:0 0;--dp-z:calc(var(--dp-depth) / 2);text-align:center;
+}
+.dp-binding-model .dp-cover-scene {width:100%;height:100%;aspect-ratio:auto;}
+.dp-binding-model .dp-cover-volume,.dp-binding-model .dp-cover-scene::before {animation:none;}
+.dp-binding-model .dp-board:not(.dp-board-front) {opacity:var(--dp-edges,1);}
+.dp-binding-model .dp-cover-scene::before {opacity:var(--dp-edges,1);}
+.degree-main[data-passport-binding] #workspace {opacity:var(--dp-ledger-reveal,0);}
+@media(max-width:620px){
+  .dp-shell[data-binding] .dp-left {transform-origin:center bottom;}
+}

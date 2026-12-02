@@ -1,0 +1,19 @@
+/* A click leaves a short-lived splash at the point of contact, even inside a modal. */
+.ha-surf-splash {
+  position:fixed;z-index:2147483630;display:block;width:132px;height:132px;
+  transform:translate(-50%,-61%);pointer-events:none;user-select:none;
+}
+.ha-surf-splash canvas {display:block;width:100%;height:100%;pointer-events:none}
+.ha-surf-imprint::before,.ha-surf-imprint::after {
+  content:"";position:absolute;left:50%;top:61%;width:24px;height:9px;
+  border:1.5px solid #227f97;border-top-color:#d5fbf4;border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-10deg);
+}
+.ha-surf-imprint::after {width:38px;height:13px;opacity:.72}
+.ha-foam-fallback {
+  background:linear-gradient(90deg,transparent,#257e9680 34%,#328fa2cf 66%,#b2e3df 87%,#f5f9ed 95%,transparent 99%)
+    calc(var(--ha-foam-x) - var(--ha-foam-band)) 0 / var(--ha-foam-band) 100% no-repeat;
+}
+@media(forced-colors:active){
+  .ha-surf-imprint::before,.ha-surf-imprint::after{border-color:Highlight}
+}

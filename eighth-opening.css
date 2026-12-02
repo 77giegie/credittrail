@@ -1,0 +1,67 @@
+html[data-eighth-arrival]{overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable}
+.e8-overture {
+  position:fixed;inset:0;z-index:89;isolation:isolate;overflow:hidden;color:#f9e9c9;
+  font-family:"Baskerville","Songti SC","STSong",Georgia,serif;--e8-stage-red:#481e24;
+}
+.e8-overture-wash,.e8-overture-staff,.e8-overture-flight {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.e8-overture-wash {
+  background:
+    radial-gradient(ellipse at 53% 39%,#a75a422d 0%,#823e3319 36%,transparent 68%),
+    radial-gradient(ellipse at 50% 52%,#7e403a 1%,#57282c 49%,#481e24 78%,#30191e 100%);
+}
+.e8-overture-staff {color:#ddad75;opacity:.24}
+.e8-overture-staff path {vector-effect:non-scaling-stroke;stroke-width:.7}
+.e8-overture-caption{position:absolute;z-index:1;inset:max(24px,6.2vh) auto auto max(24px,6.4vw);pointer-events:none}
+.e8-overture-caption span{display:block;color:#ebc89c;font:500 clamp(.75rem,1vw,.93rem)/1.4 "Instrument Sans","PingFang SC",system-ui,sans-serif;letter-spacing:.085em}
+.e8-overture-caption h1{margin:.23em 0 0;color:#ffecd2;font:500 clamp(2.35rem,4.9vw,5.2rem)/1.04 "Baskerville","Songti SC","STSong",Georgia,serif;letter-spacing:-.045em}
+html:lang(en) .e8-overture-caption h1{font-style:italic}
+html:lang(zh) .e8-overture-caption,html:lang(zh) .e8-grand-cue span{display:none}
+html[data-college=eighth] button.e8-grand-play,html[data-college=eighth] button.e8-grand-play:hover:not(:disabled) {
+  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:block;
+  width:min(48vw,60vh,590px);aspect-ratio:1084/1024;padding:0;border:0;outline-offset:14px;
+  background:transparent;box-shadow:none;color:#ffedce;border-radius:38%;touch-action:manipulation;
+}
+html[data-college=eighth] button.e8-grand-play:focus:not(:focus-visible){outline:none}
+html[data-college=eighth] button.e8-grand-play:focus-visible {outline:1.5px dashed #f1c581}
+.e8-grand-stage{position:absolute;inset:0;display:block;pointer-events:none}
+.e8-grand-art{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:48% 87%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.e8-grand-shadow{position:absolute;bottom:0;left:14%;width:72%;height:15%;border-radius:50%;background:radial-gradient(ellipse,#160d12bb,transparent 68%);opacity:.56;filter:blur(4px)}
+.e8-grand-cue{position:absolute;top:calc(100% + 26px);left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:.75em;white-space:nowrap;color:#ffebc7;font:520 clamp(.82rem,1.08vw,.99rem)/1.4 "Instrument Sans","PingFang SC",system-ui,sans-serif;letter-spacing:.055em}
+.e8-grand-cue i{display:inline-block;width:.55em;height:.55em;border-radius:60%;background:currentColor;rotate:-22deg;position:relative}
+.e8-grand-cue i:after{content:"";position:absolute;width:1px;height:.75em;background:currentColor;bottom:50%;right:0;rotate:22deg;transform-origin:center bottom}
+html:lang(zh) .e8-grand-cue{width:44px;height:44px;border:1px solid #e4c293aa;border-radius:50%;background:#39191db3;box-sizing:border-box}
+html:lang(zh) .e8-grand-cue i,.e8-overture-skip i{display:block;width:10px;height:13px;rotate:none;border-radius:0;
+  background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(1px)}
+html:lang(zh) .e8-grand-cue i:after{content:none}
+html[data-college=eighth] button.e8-overture-skip{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:3px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:#f2d6ae;cursor:pointer}
+.e8-overture-skip::after{content:"";width:2px;height:13px;background:currentColor}
+html[data-college=eighth] button.e8-overture-skip:hover:not(:disabled){background:#f6dfc21f;color:#ffedce}
+html[data-college=eighth] button.e8-overture-skip:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+html:lang(zh) .e8-grand-play:is(:hover,:focus-visible) .e8-grand-cue{background:#54292a;border-color:#ffebc7}
+.e8-overture-flight{z-index:2;overflow:visible}
+.e8-overture-flight>g{transition:color .13s linear}
+html[data-eighth-arrival=playing] button.e8-grand-play{pointer-events:none;outline:none}
+html[data-eighth-arrival=playing] button.e8-grand-play:focus-visible{outline:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-eighth-arrival=waiting] .e8-grand-art{transition:translate .36s cubic-bezier(.22,.74,.29,1)}
+  html[data-eighth-arrival=waiting] .e8-grand-play:hover .e8-grand-art{translate:0 -4px}
+}
+@media(max-width:640px){
+  .e8-overture-caption{inset:max(31px,6vh) 24px auto}
+  .e8-overture-caption h1{font-size:clamp(2.25rem,8.4vw,3.25rem)}
+  html[data-college=eighth] button.e8-grand-play,html[data-college=eighth] button.e8-grand-play:hover:not(:disabled){width:min(87vw,64vh);aspect-ratio:1084/1024}
+  .e8-grand-cue{top:calc(100% + 19px)}
+}
+@media(max-height:480px) and (min-aspect-ratio:4/3){
+  .e8-overture-caption{inset:18px auto auto 24px}
+  .e8-overture-caption h1{font-size:clamp(1.6rem,5.5vh,2.4rem)}
+  .e8-grand-cue{top:calc(100% + 7px)}
+}
+@media(forced-colors:active){
+  .e8-overture-wash{background:Canvas}
+  .e8-overture-caption :is(span,h1),.e8-grand-cue{color:CanvasText}
+  html:lang(zh) .e8-grand-cue,html[data-college=eighth] button.e8-overture-skip{forced-color-adjust:none;background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  .e8-grand-art{forced-color-adjust:none}
+}

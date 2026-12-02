@@ -1,0 +1,97 @@
+/* Each face is a little piece of the same printed star atlas. The second
+   layer is registered to the original galaxy in document coordinates. */
+html[data-college=muse] [data-muse-film] {
+  --mss-wash:linear-gradient(180deg,#07102115,rgb(8 15 29 / var(--mss-ink,.52)) 27%,rgb(8 15 29 / var(--mss-ink,.52)) 74%,#100e252e);
+  background-color:#1b254d!important;
+  background-image:var(--mss-wash),var(--mss-sky)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-origin:border-box!important;
+  background-size:100% 100%,var(--mss-size)!important;
+  background-position:0 0,var(--mss-position)!important;
+  color:#fffaff!important;
+  text-shadow:0 1px 1px #04091c,0 0 1.7px #070b20d9;
+  border-color:#8798b4!important;
+  box-shadow:inset 0 0 0 1px #c6e4ff25,inset 0 -1px 2px #0e092b52;
+}
+html[data-college=muse] .ms-anchor-caption[data-muse-film] {
+  border:1px solid #9aacbd85;border-radius:99px;padding:2px .55em;
+}
+html[data-college=muse] :is(summary,.gr-ack,.college-follow)[data-muse-film] {
+  padding:.48em .75em;border-radius:7px;
+}
+html[data-college=muse] :is(.gr-metrics,.college-choice-caption small,.college-follow-name) {
+  color:inherit;
+}
+html[data-college=muse] .gr-group>summary[data-muse-film]::before {color:#ffecb5}
+html[data-college=muse] select[data-muse-film] {color-scheme:dark}
+html[data-college=muse] select[data-muse-film] option {background:#fff;color:#14203b;text-shadow:none}
+html[data-college=muse] :is(.primary,.muse-register)[data-muse-film] {
+  box-shadow:inset 0 0 0 1px #d7bc85b8,inset 0 1px 0 #fff2d87a;
+}
+html[data-college=muse] :is([aria-selected=true],[aria-current=page],[aria-pressed=true],details[open]) > [data-muse-film],
+html[data-college=muse] :is([aria-current=page],[aria-pressed=true])[data-muse-film] {
+  border-color:#ffe5a9!important;
+  box-shadow:inset 0 0 0 1.6px #f7db9d,0 0 0 1px #574d69;
+  text-decoration:underline;text-decoration-thickness:1.3px;text-underline-offset:3px;
+}
+@media(hover:hover) {
+  html[data-college=muse] :is(button,a):hover [data-muse-film],
+  html[data-college=muse] [data-muse-film]:is(:hover,:focus-visible) {
+    --mss-wash:linear-gradient(180deg,#e4efff21,rgb(8 15 29 / var(--mss-ink,.52)) 29%,rgb(8 15 29 / var(--mss-ink,.52)) 73%,#16152d21);
+    border-color:#d6eaff!important;
+  }
+}
+html[data-college=muse] :is(button,summary,input,select,.btn,.skip-link,.degree-brand):focus-visible {
+  outline:2px solid #fff4ce!important;outline-offset:1px;
+  box-shadow:0 0 0 4px #31467c!important;
+}
+html[data-college=muse] :is(.muse-pin,.muse-sky-anchor,.mp-choice):focus-visible {outline-offset:3px;}
+
+.mss-dust-layer {
+  position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;
+  margin:0;border:0;padding:0;background:transparent;pointer-events:none;
+  overflow:clip;contain:strict;z-index:100;
+}
+.mss-burst {
+  --mss-star:polygon(50% 0,58% 36%,76% 22%,65% 42%,100% 50%,64% 57%,77% 76%,57% 64%,50% 100%,42% 63%,24% 78%,36% 57%,0 50%,37% 42%,24% 23%,43% 36%);
+  position:absolute;width:0;height:0;pointer-events:none;
+  filter:drop-shadow(0 0 1px hsl(var(--mss-hue) 95% 35%)) drop-shadow(0 0 5px hsl(var(--mss-hue) 97% 79%/.75));
+}
+.mss-burst::before,.mss-burst i {
+  display:block;position:absolute;clip-path:var(--mss-star);pointer-events:none;
+  background:radial-gradient(circle,#fffdec 0 9%,hsl(var(--mss-accent,var(--mss-hue)) 100% 76%) 33%,hsl(var(--mss-accent,var(--mss-hue)) 91% 47%) 79%);
+}
+.mss-burst::before {
+  content:"";left:-14px;top:-15px;width:28px;height:30px;
+  animation:mss-core 515ms ease-out both;
+}
+.mss-burst i {
+  left:calc(var(--mss-span)*-.5);top:calc(var(--mss-span)*-.5);
+  width:var(--mss-span);height:var(--mss-span);
+  animation:mss-escape 635ms var(--mss-delay) cubic-bezier(.15,.54,.35,1) both;
+}
+@keyframes mss-core {
+  0%{transform:scale(.25) rotate(8deg);opacity:.1}
+  17%{transform:scale(1.08) rotate(4deg);opacity:1}
+  65%{transform:scale(.71) rotate(-4deg);opacity:.85}
+  100%{transform:scale(.22) rotate(-7deg);opacity:0}
+}
+@keyframes mss-escape {
+  0%{transform:translate(0,0) scale(.2);opacity:0}
+  17%{opacity:1}
+  70%{opacity:.94}
+  100%{transform:translate(var(--mss-x),var(--mss-y)) rotate(var(--mss-angle)) scale(.4);opacity:0}
+}
+.mss-burst[data-still]::before {animation:none;transform:translateY(-6px) scale(.58);}
+@media(forced-colors:active) {
+  html[data-college=muse] [data-muse-film] {
+    forced-color-adjust:auto!important;background:ButtonFace!important;
+    color:ButtonText!important;text-shadow:none!important;border:1px solid ButtonText!important;box-shadow:none!important;
+  }
+  html[data-college=muse] :is([aria-selected=true],[aria-current=page],[aria-pressed=true]) [data-muse-film],
+  html[data-college=muse] [aria-pressed=true][data-muse-film] {
+    background:Highlight!important;color:HighlightText!important;border:2px solid Highlight!important;
+  }
+  .mss-burst {filter:none;forced-color-adjust:none;}
+  .mss-burst::before {background:Highlight;}
+}

@@ -1,0 +1,248 @@
+/* Shaw's entire journal uses the same three volumetric cloud textures. */
+html[data-college="shaw"] {
+  --shaw-pearl: url("shaw-cloud-pearl.webp");
+  --shaw-lilac: url("shaw-cloud-lilac.webp");
+  --shaw-dusk: url("shaw-cloud-dusk.webp");
+}
+
+/* Keep the control itself as a stable hit area while its painted surface dissolves. */
+html[data-college="shaw"] :where(button, summary, [role="button"], [role="tab"], a.btn, .degree-brand, .skip-link) {
+  --shaw-cloud-surface: 1;
+  --shaw-cloud-texture: var(--shaw-pearl);
+  --shaw-cloud-ink: #302039;
+  --shaw-cloud-glow: #faf4ff;
+  --shaw-cloud-inset: -2px -4px;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 1.25rem;
+  box-shadow: none !important;
+  color: var(--shaw-cloud-ink) !important;
+  text-shadow: 0 0 3px var(--shaw-cloud-glow);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-college="shaw"] :where(button, summary, [role="button"], [role="tab"], a.btn, .degree-brand, .skip-link, [data-shaw-cloud-face], .college-follow, .gr-ack)::before {
+  content: "";
+  position: absolute;
+  inset: var(--shaw-cloud-inset);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--shaw-cloud-texture) center / 100% 100% no-repeat;
+  opacity: calc(var(--shaw-cloud-opacity, 1) * var(--shaw-cloud-visibility, 1));
+  transform: scaleX(var(--shaw-cloud-facing, 1));
+}
+
+/* Relative emphasis survives monochrome displays through the underline. */
+html[data-college="shaw"] :is(.primary, [id="profile-edit"], [aria-pressed="true"], [aria-selected="true"]) {
+  --shaw-cloud-texture: var(--shaw-dusk);
+  --shaw-cloud-ink: #fff;
+  --shaw-cloud-glow: #291337;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #2d163a, 0 0 3px #30193e;
+}
+html[data-college="shaw"] :is(.gr-ledger-stages, .gr-break nav) [aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+}
+html[data-college="shaw"] :is(.sd-cloud, [id="appearance-button"], .sd-flip, .gr-dialog-foot button:not(.primary), .gr-tools button, .college-close, [data-gr-close]) {
+  --shaw-cloud-texture: var(--shaw-lilac);
+}
+html[data-college="shaw"] :is(.gr-break nav, .gr-ledger-stages, .gr-tools) button:nth-child(even) {
+  --shaw-cloud-facing: -1;
+}
+html[data-college="shaw"] .sd-record {
+  --shaw-cloud-texture: var(--shaw-pearl);
+  font-weight: 700;
+}
+html[data-college="shaw"] .sd-actions { gap: 14px; }
+html[data-college="shaw"] .sd-actions button {
+  min-height: 49px;
+  padding: 9px 24px 5px;
+  --shaw-cloud-inset: -4px -7px;
+}
+html[data-college="shaw"] .degree-brand {
+  --shaw-cloud-inset: -7px -12px;
+  --shaw-cloud-opacity: .62;
+  padding-inline: 4px;
+}
+html[data-college="shaw"] .degree-tools { gap: 10px; }
+html[data-college="shaw"] .degree-tools button { padding: 9px 15px 6px; }
+html[data-college="shaw"] .skip-link { position: fixed; }
+html[data-college="shaw"] .degree-tools button, html[data-college="shaw"] .gr-ledger-stages button {
+  white-space: nowrap;
+}
+html[data-college="shaw"] .gr-break nav { column-gap: 8px; row-gap: 5px; }
+html[data-college="shaw"] .gr-break nav button { min-width: 4.8rem; padding-inline: 1rem; }
+html[data-college="shaw"] :is(.gr-break nav, .gr-ledger-stages) button[aria-pressed="false"] {
+  --shaw-cloud-inset: 2px -2px 0;
+  --shaw-cloud-opacity: .8;
+}
+html[data-college="shaw"] .gr-ledger-stages { gap: 7px; }
+html[data-college="shaw"] .gr-ledger-stages button { padding-inline: .86rem; }
+
+html[data-college="shaw"] .sd-flip {
+  /* Leave the stretched photo-face hit target anchored to its postcard. */
+  position: static;
+  isolation: auto;
+  padding: 4px 9px;
+}
+html[data-college="shaw"] .sd-flip::before { content: none; }
+html[data-college="shaw"] .sd-flip-label {
+  position: relative;
+  isolation: isolate;
+  min-height: 35px;
+  padding: 4px 13px 2px;
+  color: var(--shaw-cloud-ink);
+}
+html[data-college="shaw"] .sd-flip-label::before {
+  width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none;
+}
+html[data-college="shaw"] .sd-flip-label::after {
+  content: "↻"; order: -1; font: 700 1.12em/1 system-ui;
+}
+html[data-college="shaw"] .shaw-cover-tools > summary { --shaw-cloud-inset: -4px -6px; }
+html[data-college="shaw"] .shaw-cover-options :is(button,a) { text-align: center; }
+html[data-college="shaw"] .shaw-cover-options a { text-decoration: underline; text-underline-offset: 2px; }
+html[data-college="shaw"] .gr-modal-head button, html[data-college="shaw"] .college-close {
+  min-height: 38px; min-width: 40px;
+}
+html[data-college="shaw"] :is([data-gr-close], .college-close) {
+  --shaw-cloud-texture: url("shaw-cloud.webp");
+  --shaw-cloud-inset: 1px -5px 0;
+}
+html[data-college="shaw"] [data-gr="deleteCourse"] {
+  --shaw-cloud-ink: #741e31;
+}
+
+/* The full disclosure row still opens, even where the wisps end before the metrics. */
+html[data-college="shaw"] summary:not(.gr-group > summary, .shaw-cover-tools > summary) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 14px;
+}
+html[data-college="shaw"] .gr-group > summary { justify-content: start; padding-inline: 8px; }
+html[data-college="shaw"] .gr-group > summary::before {
+  inset: 1px auto 1px 0;
+  width: min(14rem, 70%);
+  transform: none;
+  max-height: 3.2rem;
+  margin-block: auto;
+}
+html[data-college="shaw"] .gr-group > summary::after {
+  content: "";
+  order: -1;
+  width: 7px;
+  height: 7px;
+  margin-inline: 6px 4px;
+  border: solid #583b69;
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(-45deg);
+}
+html[data-college="shaw"] .gr-group[open] > summary::after { transform: rotate(45deg); }
+
+/* Keep each theme's illustrated preview visible above its cloud caption. */
+html[data-college="shaw"] .college-choice {
+  --shaw-cloud-texture: var(--shaw-pearl);
+  --shaw-cloud-inset: 48% -3px 0;
+  outline: none;
+  overflow: visible;
+  padding: 0 4px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+html[data-college="shaw"] .college-choice[aria-pressed="true"] {
+  --shaw-cloud-texture: var(--shaw-lilac);
+  --shaw-cloud-ink: #302039;
+  text-shadow: none;
+}
+html[data-college="shaw"] .college-choice .college-poster {
+  width: 93%;
+  align-self: center;
+  border-radius: 21% 32% 18% 26% / 28% 31% 25% 21%;
+}
+html[data-college="shaw"] .college-choice-caption {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  width: 100%;
+  min-height: 51px;
+  padding: 6px 3px 9px;
+  text-align: center;
+}
+html[data-college="shaw"] .college-choice-caption small { color: #4b3855; }
+html[data-college="shaw"] .college-check { top: 1px; right: 3px; }
+
+/* Preserve native checked, focus and space-key behavior on the tiny cloud switches. */
+html[data-college="shaw"] :is(.college-follow, .gr-ack) {
+  --shaw-cloud-surface: 1;
+  --shaw-cloud-texture: url("shaw-cloud.webp");
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+}
+html[data-college="shaw"] .college-follow {
+  padding-inline-start: 17px;
+  border-color: transparent;
+  background: transparent;
+}
+html[data-college="shaw"] .college-follow::before {
+  inset: 0 auto 0 1px;
+  width: 48px; height: 30px; margin-block: auto;
+}
+html[data-college="shaw"] .gr-ack { padding-inline-start: 9px; }
+html[data-college="shaw"] .gr-ack::before {
+  inset: -.15rem auto auto -3px;
+  width: 44px; height: 27px;
+}
+html[data-college="shaw"] .gr-ack input { margin-inline: 3px 11px; }
+html[data-college="shaw"] :is(.college-follow, .gr-ack) input:focus-visible {
+  outline: 2px solid #673d86; outline-offset: 2px;
+}
+
+html[data-college="shaw"] :is(button, summary, [role="button"], [role="tab"], .degree-brand, .skip-link, a.btn):focus-visible {
+  outline: 2px solid #673d86;
+  outline-offset: 2px;
+}
+html[data-college="shaw"] .sd-actions button:focus-visible { outline-color: #f6d598; }
+html[data-college="shaw"] .sd-actions .shaw-cloud-evaporating {
+  color: #fff !important;
+  text-shadow: 0 1px 2px #382344;
+}
+html[data-college="shaw"] :is(.primary, [id="profile-edit"], [aria-pressed="true"], [aria-selected="true"]).shaw-cloud-evaporating {
+  color: #372241 !important;
+  text-shadow: 0 0 3px white;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-college="shaw"] :is(button, summary, .degree-brand, [role="button"], [role="tab"], [data-shaw-cloud-face])::before {
+    transition: translate .22s ease-out, opacity .2s ease-out;
+  }
+  html[data-college="shaw"] :is(button:enabled, summary, .degree-brand, [role="button"], [role="tab"]):hover::before,
+  html[data-college="shaw"] .sd-flip:hover [data-shaw-cloud-face]::before { translate: 0 -1.5px; }
+}
+@media (max-width: 640px) {
+  html[data-college="shaw"] .degree-header { flex-wrap: wrap; height: auto; min-height: 58px; gap: 4px 9px; padding-block: 8px; }
+  html[data-college="shaw"] .degree-tools { gap: 5px; margin-inline-start: auto; }
+  html[data-college="shaw"] .degree-tools button { padding: 7px 8px 5px; }
+  html[data-college="shaw"] .sd-actions button { min-height: 44px; padding-inline: 18px; }
+  html[data-college="shaw"] .gr-break nav { gap: 5px; }
+  html[data-college="shaw"] .gr-break nav button { padding-inline: .73rem; }
+  html[data-college="shaw"] .gr-ledger-stages { gap: 5px; }
+  html[data-college="shaw"] .gr-ledger-stages button { padding-inline: .64rem; }
+}
+@media (max-width: 440px) {
+  html[data-college="shaw"] .degree-brand em { display: none; }
+  html[data-college="shaw"] .sd-actions { column-gap: 11px; }
+  html[data-college="shaw"] .sd-actions button { font-size: .94rem; padding-inline: 12px; }
+}
+@media (forced-colors: active) {
+  html[data-college="shaw"] :where(button, summary, [role="button"], [role="tab"], a.btn, .degree-brand, .skip-link) {
+    border: 1px solid ButtonText !important; background: ButtonFace !important;
+    color: ButtonText !important; text-shadow: none;
+  }
+  html[data-college="shaw"] :where(button, summary, [role="button"], [role="tab"], a.btn, .degree-brand, .skip-link, [data-shaw-cloud-face], .college-follow, .gr-ack)::before { background: none; }
+  html[data-college="shaw"] :is(button, summary, a, [role="button"], [role="tab"]):focus-visible { outline: 3px solid Highlight; }
+}

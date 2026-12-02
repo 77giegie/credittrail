@@ -1,0 +1,53 @@
+.gr-panels,.gr-start{scroll-margin-block-start:5.5rem}
+.gr-panels:focus,.gr-start:focus{outline:none}
+.gr-completed-count{font-size:.95rem;font-weight:650;color:var(--ink);margin:.18rem 0 .55rem}
+.gr-ledger .row>h2{margin:0}
+.gr-ledger-tools{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:.95rem 0 .75rem}
+.gr-ledger-stages{display:flex;flex-wrap:wrap;gap:.35rem}
+.gr-ledger-stages button{min-height:37px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:8px;padding:.36rem .68rem;font-size:.91rem;font-weight:550;white-space:nowrap}
+.gr-ledger-stages button[aria-pressed=true]{border-color:var(--club-dark,#2b4240);background:var(--club-dark,#2b4240);color:white}
+.gr-ledger-search{display:grid;gap:3px;flex:0 1 16rem;min-width:0;font-size:.86rem;font-weight:600;color:var(--ink)}
+.gr-ledger-search input{width:100%;min-width:0;min-height:38px;background:var(--surface,#fff);border:1px solid var(--line);border-radius:8px;padding:.42rem .65rem;font-size:1rem}
+.gr-ledger-count{font-size:.85rem;color:var(--muted);margin:.08rem 0 .48rem}
+.gr-ledger-table{width:100%;border-collapse:collapse;text-align:left;font-size:.97rem}
+.gr-ledger-table thead th{font-weight:600;color:var(--muted);padding:.4rem .55rem;background:var(--club-mist,#f2f6f5);font-size:.85rem;line-height:1.45}
+.gr-ledger-table tbody th,.gr-ledger-table tbody td{border-bottom:1px solid var(--line);vertical-align:middle;padding:.7rem .55rem}
+.gr-ledger-table tbody tr:last-child>*{border-bottom:0}
+.gr-ledger-table tbody th{font-weight:550;overflow-wrap:anywhere}
+.gr-ledger-table tbody th strong{display:block;line-height:1.45;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.gr-ledger-table tbody th span{display:block;font-size:.92rem;color:var(--muted);font-weight:480}
+.gr-ledger-table .gr-ledger-allocation{font-size:.91rem}
+.gr-ledger-status{display:inline-block;background:#f0f1f2;color:#374349;border-radius:6px;padding:.18rem .55rem;white-space:nowrap;font-size:.87rem;font-weight:600}
+.gr-ledger-status[data-stage=done]{background:#e0f1e8;color:#195139}
+.gr-ledger-status[data-stage=taking]{background:#deebfa;color:#204a77}
+.gr-ledger-status[data-stage=planned]{background:#f1eafa;color:#5e3975}
+.gr-ledger-status[data-stage=exempt]{background:#fbefce;color:#6d4d14}
+.gr-ledger-table .gr-ledger-units{font-variant-numeric:tabular-nums;font-weight:650}
+.gr-ledger-units small{display:block;font-size:.78rem;font-weight:450;color:var(--muted)}
+.gr-ledger-units span{display:none}
+.gr-ledger-table tr>:last-child{text-align:right;width:1%;white-space:nowrap}
+.gr-ledger-table button{min-height:35px;padding:.3rem .7rem;font-size:.9rem}
+.gr-ledger-empty{border-top:1px solid var(--line);padding:1.45rem 0 .65rem}
+.gr-ledger-empty strong{font-size:1.04rem;color:var(--ink)}
+.gr-ledger-empty p{margin:.3rem 0 .65rem;color:var(--muted);font-size:.95rem}
+@media(max-width:620px){
+  .gr-ledger-tools{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:.65rem}
+  .gr-ledger-stages button{padding-inline:.54rem}
+  .gr-ledger-table,.gr-ledger-table tbody{display:block}
+  .gr-ledger-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .gr-ledger-table tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'course course edit' 'stage allocation credits';gap:.35rem .55rem;align-items:center;border-top:1px solid var(--line);padding:.68rem 0}
+  .gr-ledger-table tbody tr>*{padding:0;border:0;min-width:0}
+  .gr-ledger-table tbody th{grid-area:course}
+  .gr-ledger-table td:nth-child(2){grid-area:stage}
+  .gr-ledger-table .gr-ledger-allocation{grid-area:allocation;color:var(--muted)}
+  .gr-ledger-table .gr-ledger-units{grid-area:credits;text-align:right}
+  .gr-ledger-units span{display:inline;font-size:.85rem;font-weight:500}
+  .gr-ledger-table tr>td:last-child{grid-area:edit;width:auto}
+}
+
+.gr-ledger-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.gr-free-summary{border-block:1px solid var(--line);padding:.7rem 0;margin-top:.85rem}
+.gr-free-summary>div{display:flex;gap:.4rem;align-items:baseline;flex-wrap:wrap}
+.gr-free-summary strong{font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.gr-free-summary p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+.gr-free .gr-ledger-allocation{line-height:1.45}

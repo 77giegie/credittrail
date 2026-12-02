@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html:is([data-minerva-boot],[data-muse-boot]){background:white}html[data-eighth-boot]{background:#481e24}html[data-ling-boot]{background:#103936}html[data-shaw-boot]{background:#fdfaf8}html[data-diligentia-boot]{background:#f3efe5}html[data-harmonia-boot]{background:#f2e1c1}html:is([data-minerva-boot],[data-eighth-boot],[data-ling-boot],[data-muse-boot],[data-shaw-boot],[data-diligentia-boot],[data-harmonia-boot]) body{visibility:hidden}</style>
+<script>
+(() => {
+  try {
+    const requested = new URLSearchParams(location.search).get('theme');
+    const theme = requested || localStorage.getItem('campusdesk.college-theme.v1') ||
+      JSON.parse(localStorage.getItem('campusdesk.graduation.v1'))?.profile?.college;
+    if (theme === 'minerva') {
+      document.documentElement.dataset.minervaBoot = '';
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.minervaBoot, {once:true});
+    } else if (theme === 'harmonia' && !location.hash) {
+      document.documentElement.dataset.harmoniaBoot = '';
+      const plate = document.createElement('link');
+      plate.rel='preload';plate.as='image';plate.href='harmonia-shore.webp';
+      document.head.append(plate);
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.harmoniaBoot, {once:true});
+    } else if (theme === 'muse' && !location.hash) {
+      document.documentElement.dataset.museBoot = '';
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.museBoot, {once:true});
+    } else if (theme === 'shaw' && !location.hash) {
+      document.documentElement.dataset.shawBoot = '';
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.shawBoot, {once:true});
+    } else if (theme === 'diligentia' && !location.hash) {
+      document.documentElement.dataset.diligentiaBoot = '';
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.diligentiaBoot, {once:true});
+    } else if (theme === 'ling' && !location.hash) {
+      document.documentElement.dataset.lingBoot = '';
+      for (const [src,media] of [['ling-poem-distance.webp','(orientation:landscape)'],['ling-poem-distance-mobile.webp','(orientation:portrait)'],['ling-baize-actor.webp','all']]) {
+        const link=document.createElement('link');
+        link.rel='preload';link.as='image';link.href=src;link.media=media;
+        document.head.append(link);
+      }
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.lingBoot, {once:true});
+    } else if (theme === 'eighth' && !location.hash) {
+      document.documentElement.dataset.eighthBoot = '';
+      document.addEventListener('DOMContentLoaded', () => delete document.documentElement.dataset.eighthBoot, {once:true});
+    }
+  } catch {}
+})();
+</script>
+<link rel="icon" type="image/png" href="credittrail-icon.png">
+<meta name="theme-color" content="#f6f5ef">
+<title>修迹 CreditTrail · 港中深毕业进度</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="graduation.css"><link rel="stylesheet" href="college-themes.css">
+<link rel="stylesheet" href="degree.css"><link rel="stylesheet" href="degree-ledger.css"><link rel="stylesheet" href="college-desk.css"><link rel="stylesheet" href="college-studios.css"><link rel="stylesheet" href="shaw-cover.css"><link rel="stylesheet" href="degree-shaw.css"><link rel="stylesheet" href="degree-muse.css">
+<link rel="stylesheet" href="muse-planisphere.css"><link rel="stylesheet" href="muse-entry.css"><link rel="stylesheet" href="muse-galaxy.css">
+<link rel="stylesheet" href="degree-eighth.css"><link rel="stylesheet" href="eighth-score.css"><link rel="stylesheet" href="eighth-opening.css"><link rel="stylesheet" href="eighth-notes.css">
+<link rel="stylesheet" href="degree-duan.css"><link rel="stylesheet" href="duan-folio.css"><link rel="stylesheet" href="duan-scroll-model.css"><link rel="stylesheet" href="duan-brush.css">
+<link rel="stylesheet" href="degree-ling.css"><link rel="stylesheet" href="ling-reactions.css"><link rel="stylesheet" href="ling-arrival.css">
+<link rel="stylesheet" href="shaw-controls.css"><link rel="stylesheet" href="shaw-dispersal.css">
+<link rel="stylesheet" href="shaw-postbox.css"><link rel="stylesheet" href="shaw-postbox-model.css"><link rel="stylesheet" href="shaw-postbox-flight.css">
+<link rel="stylesheet" href="minerva-letters.css"><link rel="stylesheet" href="minerva-controls.css"><link rel="stylesheet" href="minerva-weave.css"><link rel="stylesheet" href="minerva-neon.css"><link rel="stylesheet" href="minerva-title.css">
+<link rel="stylesheet" href="degree-harmonia.css"><link rel="stylesheet" href="harmonia-ledger.css">
+<link rel="stylesheet" href="harmonia-surf.css"><link rel="stylesheet" href="harmonia-tide.css">
+<link rel="stylesheet" href="harmonia-opening.css">
+<link rel="stylesheet" href="harmonia-gull-flight.css">
+<link rel="stylesheet" href="degree-diligentia.css"><link rel="stylesheet" href="diligentia-ledger.css"><link rel="stylesheet" href="diligentia-cover.css"><link rel="stylesheet" href="diligentia-stamp.css">
+<link rel="stylesheet" href="muse-starlight.css">
+<link rel="stylesheet" href="college-typography.css">
+<script defer src="harmonia-surf.js"></script><script defer src="harmonia-tide.js"></script>
+<script defer src="harmonia-opening-waves.js"></script><script defer src="harmonia-gull-flight.js"></script>
+<script defer src="harmonia-opening.js"></script>
+<script defer src="i18n.js"></script><script defer src="colleges.js"></script><script defer src="graduation-strings.js"></script><script defer src="rules.js"></script><script defer src="graduation.js"></script>
+<script defer src="shaw-cover.js"></script><script defer src="shaw-cloud.js"></script><script defer src="ling-reactions.js"></script><script defer src="ling-actor-motion.js"></script><script defer src="ling-actor-frames.js"></script><script defer src="ling-painting.js"></script><script defer src="ling-forest-breeze.js"></script><script defer src="ling-forest-life.js"></script><script defer src="ling-companion-marks.js"></script><script defer src="ling-companion.js"></script><script defer src="ling-arrival.js"></script><script defer src="degree-harmonia.js"></script><script defer src="diligentia-cover.js"></script><script defer src="diligentia-stamp.js"></script><script defer src="degree-diligentia.js"></script><script defer src="college-desk.js"></script><script defer src="minerva-letters.js"></script><script defer src="minerva-title.js"></script><script defer src="minerva-controls.js"></script><script defer src="minerva-opening.js"></script><script defer src="college-studios.js"></script><script defer src="notebook.js"></script><script defer src="shaw-postbox-model.js"></script><script defer src="shaw-postbox-flight.js"></script><script defer src="shaw-postbox.js"></script><script defer src="degree-shaw.js"></script><script defer src="muse-planisphere.js"></script><script defer src="muse-galaxy.js"></script><script defer src="muse-starlight.js"></script><script defer src="muse-entry.js"></script><script defer src="degree-muse.js"></script><script defer src="eighth-score.js"></script><script defer src="eighth-notes.js"></script><script defer src="eighth-opening.js"></script><script defer src="degree-eighth.js"></script><script defer src="duan-scroll-model.js"></script><script defer src="duan-brush.js"></script><script defer src="degree-duan.js"></script><script defer src="degree.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace" id="skip-ledger">跳至毕业记录</a>
+<header class="degree-header">
+  <a class="degree-brand" href="#ledger" aria-label="修迹 CreditTrail"><i aria-hidden="true" class="trail-mark"><b></b><b></b><b></b></i><span>修迹</span><em>CreditTrail</em></a>
+  <div class="degree-tools"><button id="locale-toggle" type="button">English</button><button id="appearance-button" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span>书院主题</span></button><button id="profile-edit" type="button">学习档案</button></div>
+</header>
+<main class="degree-main">
+  <div id="college-stage"></div>
+  <div id="workspace" tabindex="-1"></div>
+  <footer class="degree-credits"><details><summary>作品与数据来源</summary>
+    <p id="sources-blurb"></p>
+    <p><a id="catalog-source" href="https://registry.cuhk.edu.cn/page/22" target="_blank" rel="noopener noreferrer">本科生手册</a></p>
+    <p class="diligentia-sources"><a id="diligentia-emblem-source" href="https://diligentia.cuhk.edu.cn/node/327" target="_blank" rel="noopener noreferrer">学勤院徽与院训</a> · <a id="diligentia-lion-source" href="https://diligentia.cuhk.edu.cn/taxonomy/term/300" target="_blank" rel="noopener noreferrer">学勤毕业纪念狮子玩偶</a></p>
+    <p class="harmonia-sources"><a id="harmonia-emblem-source" href="https://harmonia.cuhk.edu.cn/page/253" target="_blank" rel="noopener noreferrer">祥波院徽与金色跑道</a> · <a id="harmonia-anthem-source" href="https://harmonia.cuhk.edu.cn/article/1023" target="_blank" rel="noopener noreferrer">院歌《远翔》的创作</a> · <a id="harmonia-lights-source" href="https://harmonia.cuhk.edu.cn/page/795" target="_blank" rel="noopener noreferrer">书院广场与海鸥灯</a></p>
+    <p class="harmonia-sources"><a id="harmonia-wave-source" href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener noreferrer">版画参考 · 葛饰北斋《神奈川冲浪里》</a></p>
+    <p class="muse-sources"><a id="muse-dial-source" href="https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx" target="_blank" rel="noopener noreferrer">国际天文学联合会星图</a> · <a id="muse-chart-source" href="https://www.amnh.org/content/download/261909/4452716/file/OLogy-Build_The_Big_Dipper.pdf" target="_blank" rel="noopener noreferrer">北斗七星图</a> · <a id="muse-leo-source" href="https://astro4edu.org/media/diagrams/pdf/leo-constellation-map_en.pdf" target="_blank" rel="noopener noreferrer">狮子座星图</a> · <a id="muse-crest-source" href="https://muse.cuhk.edu.cn/page/14" target="_blank" rel="noopener noreferrer">思廷书院院徽与双星</a> · <a id="muse-mascot-source" href="https://muse.cuhk.edu.cn/article/647" target="_blank" rel="noopener noreferrer">思思与廷廷</a></p>
+    <p class="ling-sources"><a id="ling-baize-source" href="https://ling.cuhk.edu.cn/" target="_blank" rel="noopener noreferrer">道扬官网的白泽</a> · <a id="ling-forest-source" href="https://ling.cuhk.edu.cn/page/16" target="_blank" rel="noopener noreferrer">道扬书院的林荫道与命名</a></p>
+    <p class="duan-sources"><a id="duan-campus-source" href="https://duanfamily.cuhk.edu.cn/page/119" target="_blank" rel="noopener noreferrer">永平书院庭院实景</a> · <a id="duan-literary-source" href="https://duanfamily.cuhk.edu.cn/page/172" target="_blank" rel="noopener noreferrer">书院刊物《平芜春山》</a></p>
+  </details>
+    <p lang="zh-CN"><strong>2026 AI Vibe Coding 大赛</strong><br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</p>
+    <p lang="en"><strong>2026 AI Vibe Coding Competition</strong><br>Presented by the Division of Intercultural Communication<br>School of Humanities and Social Science<br>The Chinese University of Hong Kong, Shenzhen</p>
+  </footer>
+</main>
+<div id="toast" role="status" hidden></div>
+</body></html>

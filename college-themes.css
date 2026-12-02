@@ -1,0 +1,110 @@
+/* Palettes are adapted for reading and controls. Each motif is also available in the theme picker. */
+:root,[data-college="campus"] {
+  --club:#44345f;--club-dark:#262137;--club-accent:#715387;--club-bright:#e0c792;--club-mist:#f1edf5;--club-canvas:#f7f6f8;
+}
+[data-college="shaw"] {
+  --club:#633869;--club-dark:#38243f;--club-accent:#733f78;--club-bright:#edce97;--club-mist:#f5eaf0;--club-canvas:#faf6f8;
+}
+[data-college="diligentia"] {
+  --club:#23477e;--club-dark:#152747;--club-accent:#265398;--club-bright:#78ccf1;--club-mist:#eaf1f9;--club-canvas:#f5f7fb;
+}
+[data-college="muse"] {
+  --club:#3059bf;--club-dark:#172e67;--club-accent:#244a9e;--club-bright:#ffcf61;--club-mist:#e8eefb;--club-canvas:#f3f6fb;
+}
+[data-college="harmonia"] {
+  --club:#004080;--club-dark:#082844;--club-accent:#004080;--club-bright:#e6b76d;--club-mist:#eef4fa;--club-canvas:#fbfcfe;
+}
+[data-college="ling"] {
+  --club:#22676a;--club-dark:#17383a;--club-accent:#13696c;--club-bright:#e5d3a9;--club-mist:#dfefed;--club-canvas:#f4f8f7;
+}
+[data-college="minerva"] {
+  --club:#2044c2;--club-dark:#12245e;--club-accent:#2044c2;--club-bright:#c3d5ff;--club-mist:#f1f5ff;--club-canvas:#fff;
+}
+[data-college="duan"] {
+  --club:#446951;--club-dark:#233f34;--club-accent:#3c6351;--club-bright:#e5d5ab;--club-mist:#e9ede0;--club-canvas:#f6f3e9;
+}
+[data-college="eighth"] {
+  --club:#8e3944;--club-dark:#48272e;--club-accent:#953549;--club-bright:#e5b876;--club-mist:#f7ebe8;--club-canvas:#faf6f3;
+}.college-poster{
+  display:block;position:relative;isolation:isolate;overflow:hidden;
+  background:var(--club);color:var(--club-bright);aspect-ratio:2.45;
+}
+.college-picture,.college-picture i{position:absolute;display:block}
+.college-picture{inset:0}
+.college-mascot{display:block;position:absolute;user-select:none;pointer-events:none}
+.college-poster[data-college="campus"]{
+  background:
+    repeating-linear-gradient(125deg,transparent 0 14px,#d7bc8040 14px 15px,transparent 15px 26px),
+    linear-gradient(60deg,#312840 0 23%,#57426b 23% 45%,#775886 45% 64%,#b99a90 64% 72%,#cbb684 72% 85%,#f0dfb2 85%);
+}
+.college-poster[data-college="shaw"]{background:#e5cdb3}
+.college-poster[data-college="shaw"]>.college-picture{inset:0;background:repeating-linear-gradient(115deg,#ffffff14 0 1px,transparent 1px 9px)}
+.college-poster[data-college="shaw"] .college-mascot{height:94%;width:auto;max-width:96%;object-fit:contain;left:50%;bottom:0;transform:translateX(-50%);mix-blend-mode:multiply}
+.college-poster[data-college="diligentia"]{
+  background:repeating-linear-gradient(125deg,transparent 0 16px,#a5d8ff30 16px 17px),
+    linear-gradient(112deg,#153574 0% 40%,#37679c 40% 64%,#244a80 64% 78%,#153574 78%);
+}
+.college-poster[data-college="diligentia"]>.college-picture{
+  inset:auto;height:86%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);
+  border:3px solid #fae5a6;border-radius:50%;overflow:hidden;background:#f5f2ec;box-shadow:0 0 0 4px #ffffff20;
+}
+/* The supplied photo is framed on the torch-bearing lion. The image stays at its original proportions. */
+.college-poster[data-college="diligentia"] .college-mascot{width:310%;height:auto;max-width:none;left:-104%;top:-13%}
+.college-poster[data-college="muse"] {background:#1e3e88}
+.college-poster[data-college="muse"] .college-mascot{inset:0;width:100%;height:100%;object-fit:cover}
+.college-poster[data-college="ling"]{
+  background:radial-gradient(circle at 62% 45%,#f5e6be 0 23%,transparent 23.6%),linear-gradient(150deg,#102f30,#285858);
+}
+.college-poster[data-college="ling"] .college-mascot{inset:2% 5%;width:90%;height:96%;object-fit:contain}
+html:not([data-college="ling"]) .ling-sources{display:none}
+.college-poster[data-college="harmonia"]{background:#05274c url('harmonia-flight.webp') 68% 58%/cover no-repeat}
+.college-poster[data-college="minerva"]{
+  background:#fff;display:grid;place-items:center;
+}
+.college-poster[data-college="minerva"] .mv-letter-sign{width:92%;height:100%;max-height:100%}
+.college-source-status:empty{display:none}
+.college-poster[data-college="duan"]{
+  background:#e1e5d4 url("duan-spring-scroll.webp") 77% 55%/cover;
+  border-block:3px double #748674;
+}
+.college-poster[data-college="eighth"]{
+  background:#2d1915 url("eighth-nocturne.webp") center 57%/cover;
+}
+.college-poster[data-college="eighth"] .college-picture{
+  inset:auto 7% 0;height:28%;border-top:2px solid #702d26;
+  background:repeating-linear-gradient(90deg,#ede6d7 0 calc(20% - 1px),#554538 calc(20% - 1px) 20%);
+}
+.college-poster[data-college="eighth"] i{width:7%;height:57%;top:0;background:#28211d;border-radius:0 0 1px 1px}
+.college-poster[data-college="eighth"] i:nth-child(1){left:16.5%}
+.college-poster[data-college="eighth"] i:nth-child(2){left:36.5%}
+.college-poster[data-college="eighth"] i:nth-child(3){left:76.5%}
+.college-poster[data-college="eighth"] i:nth-child(4){display:none}
+.college-sheet{width:min(740px,95vw);max-width:min(740px,95vw);max-height:min(90dvh,830px);border:1px solid #ddd9dc;border-radius:18px;color:#2c2c32;padding:clamp(15px,3vw,29px);background:#fff;box-shadow:0 20px 85px #1c172942}
+.college-sheet::backdrop{background:#211e2a73}
+.college-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 16px}
+.college-sheet-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0;line-height:1.2;letter-spacing:-.035em}
+.college-close{border:1px solid #dad9df;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;padding:0;font-size:1.5rem;line-height:1;flex:none}
+.college-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.college-choice{position:relative;display:block;text-align:start;overflow:hidden;min-width:0;border:1px solid #d9d8dc;padding:0;border-radius:10px;background:white}
+body .college-choice:hover:not(:disabled),.college-choice[aria-pressed="true"]{background:var(--club-mist);border-color:var(--club-accent)}
+.college-choice[aria-pressed="true"]{outline:2px solid var(--club-accent);outline-offset:1px}
+.college-choice:focus-visible{outline:3px dashed var(--club-accent);outline-offset:2px}
+.college-choice .college-poster{aspect-ratio:1.83}
+.college-choice-caption{display:block;padding:9px 10px 12px}
+.college-choice-caption b,.college-choice-caption small{display:block}
+.college-choice-caption b{font-size:.97rem;line-height:1.25;overflow-wrap:anywhere}
+.college-choice-caption small{font-size:.83rem;color:#60616a;line-height:1.35;margin-top:3px}
+.college-check{display:none;position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--club-dark);color:white;border:1px solid #fff;font:700 .82rem/1 system-ui}
+.college-choice[aria-pressed="true"] .college-check{display:flex}
+.college-follow{display:flex;align-items:center;gap:10px;margin:17px 0 0;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--club-canvas)}
+.college-follow input{width:18px;height:18px;flex:none}
+.college-follow b,.college-follow small{display:block;line-height:1.4}
+.college-follow b{font-size:.93rem}.college-follow small,.college-source-status{font-size:.84rem;color:#62636d}
+.college-source-status{margin:10px 0 0;min-height:1.45em}
+
+@media(max-width:700px){
+  .college-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .college-choice .college-poster{aspect-ratio:2.5}
+  .college-choice-caption{padding:7px 9px 9px}
+  .college-sheet{max-height:92dvh}
+}

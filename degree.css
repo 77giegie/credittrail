@@ -1,0 +1,81 @@
+:root{
+  --line:color-mix(in srgb,var(--club-dark) 21%,white);
+  --pale:var(--club-mist);--accent:var(--club-accent);--teal:var(--club-accent);
+  color:var(--ink);background:var(--club-canvas);font-synthesis:none;
+}
+body{background:var(--club-canvas)}:is(.degree-main,.degree-header){padding-inline:clamp(16px,4.5vw,82px);width:100%;max-width:1600px;margin-inline:auto}
+.degree-header{height:clamp(64px,6vw,83px);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.degree-brand{display:inline-flex;gap:10px;align-items:center;color:var(--club-dark);white-space:nowrap;text-decoration:none}
+.degree-brand span{font-size:1.26rem;font-weight:750;letter-spacing:.02em}
+.degree-brand em{font:italic 1.45rem/1 "Baskerville","Times New Roman",serif;letter-spacing:-.045em}
+.trail-mark{display:inline-grid;grid-template-columns:repeat(3,6px);align-items:center;justify-content:center;gap:1.5px;width:33px;height:33px;background:var(--club-dark);border-radius:10px 4px 10px 4px;transform:rotate(-3deg)}
+.trail-mark b{display:block;height:17px;border-radius:4px 0;background:var(--club-bright);transform:skew(-12deg) translateY(3px)}
+.trail-mark b:nth-child(2){transform:skew(-12deg) translateY(0)}.trail-mark b:nth-child(3){transform:skew(-12deg) translateY(-3px)}
+.degree-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.degree-tools button{font-size:.89rem;font-weight:570;min-height:38px;border-radius:24px;line-height:1.2;padding:7px 13px;color:var(--club-dark)}
+#locale-toggle{background:transparent;border-color:transparent}
+#appearance-button{display:inline-flex;gap:7px;align-items:center;background:#fff}
+#appearance-button i{width:13px;height:13px;display:inline-block;border-radius:50%;background:linear-gradient(125deg,var(--club) 48%,var(--club-bright) 50%);border:1px solid #0003}
+#profile-edit{border-color:var(--club-dark);background:var(--club-dark);color:#fff}
+.degree-main{padding-bottom:35px}#college-stage,#workspace{min-width:0}#workspace{margin-top:clamp(17px,2.1vw,32px);scroll-margin-top:12px}
+#workspace:focus:not(:focus-visible){outline:0}.degree-credits{margin:25px 1px 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.degree-credits details{margin:0}.degree-credits summary{width:fit-content}.degree-credits p{margin:.4rem 0}
+.skip-link{position:fixed;z-index:100;top:0;left:12px;transform:translateY(-120%);background:var(--club-dark);color:#fff;border-radius:0 0 8px 8px;padding:8px 13px}.skip-link:focus{transform:none}
+.gr-overview{background:#fff}.gr-overview h2,.gr-who,.gr-total{color:var(--club-dark)}
+.gr-wrap progress::-webkit-progress-value,.gr-dots .filled,.gr-break nav button[aria-pressed=true]{background:var(--club-accent);color:#fff}
+.gr-dots .filled{border-color:var(--club-accent)}.gr-source{color:var(--club-accent)}.gr-preview{border-color:var(--line);background:var(--club-mist)}
+.gr-break{padding:.55rem .75rem;background:var(--surface);border:1px solid var(--line);border-radius:11px}
+.gr-break label{color:var(--ink)}.gr-break nav button{min-height:40px}.gr-course small,.gr-lectures small,.gr-tag{font-size:.87rem}
+.trail-notebook{background:#eeece2;color:#282831;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;min-height:clamp(265px,28vw,370px);padding:clamp(23px,3.8vw,62px) clamp(23px,5.5vw,88px);border:1px solid #ccc9bc;border-radius:17px;overflow:hidden}
+.notebook-intro{max-width:36rem;min-width:0}
+.notebook-campus{margin:0 0 .6rem;font-size:.88rem;letter-spacing:.06em;color:#56534c;font-weight:650}
+.notebook-intro h1{font:650 clamp(2rem,4vw,4.25rem)/1.16 "Songti SC","STSong","Baskerville","Times New Roman",serif;letter-spacing:-.04em;margin:0}
+.notebook-explain{margin:.8rem 0 1.3rem;max-width:35ch;color:#4e4c48;font-size:1.03rem}
+.notebook-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.notebook-tools button{border:1px solid #686254;border-radius:6px;background:transparent;font-weight:600;padding:8px 13px}
+.notebook-tools .notebook-record,.notebook-tools .notebook-record:hover{background:#343e34;color:#fff;border-color:#343e34}
+.notebook-tools .notebook-themes:hover{background:#fff8}
+.notebook-shelf{position:relative;max-width:490px;width:100%;padding-right:56px;transform:rotate(-2deg);margin:3px auto}
+.notebook-volume{position:relative;padding:33px 25px 36px 42px;border:1px solid #242e26;border-left:13px solid #303b30;border-radius:4px 12px 12px 3px;
+  background:repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px),#455746;
+  box-shadow:4px 4px 0 #d7c9b0,6px 6px 0 #a99e88,8px 9px 0 #d5c4a4,0 12px 19px #302e211a;isolation:isolate}
+.notebook-art{position:absolute;inset:0;overflow:hidden;z-index:-1}.notebook-art i{position:absolute;right:-27%;bottom:-71%;width:75%;height:180%;border:1px solid #d9ca9a66;border-radius:48%;transform:rotate(22deg)}
+.notebook-art i:nth-child(2){right:-20%}.notebook-art i:nth-child(3){right:-13%}
+.notebook-stat{display:grid;justify-items:start;gap:4px;color:#fff4db}
+.notebook-stat span{color:#f0e2bb;font-size:.9rem;font-weight:600}
+.notebook-stat strong{font:400 clamp(3.2rem,6.8vw,6.4rem)/1.05 "Baskerville",Georgia,serif;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
+.notebook-stat small{margin-top:4px;color:#eee6d3;font-size:.9rem}
+.notebook-ribbon{position:absolute;top:-1px;right:20px;width:15px;height:44px;background:#dcb76f;clip-path:polygon(0 0,100% 0,100% 100%,50% 81%,0 100%)}
+.notebook-tabs{position:absolute;right:0;top:13%;bottom:12%;width:57px;display:grid;gap:4px}
+.notebook-tabs button{border-radius:0 8px 8px 0;border:1px solid #b9a788;background:#dfcfa9;color:#302a21;padding:.18rem .27rem;font-size:.8rem;line-height:1.2;font-weight:650}
+.notebook-tabs button:hover,.notebook-tabs button[aria-pressed=true]{background:#fff2cd}
+@media(max-width:720px){
+ .trail-notebook{grid-template-columns:1fr;gap:24px;padding:24px}.notebook-shelf{max-width:420px}
+ .notebook-volume{padding:20px 20px 20px 26px}.notebook-stat strong{font-size:3rem}
+ .notebook-art i{bottom:-76%}.degree-header{height:auto;min-height:63px;flex-wrap:wrap;row-gap:8px;padding-block:9px}
+}
+@media(max-width:520px){
+ :is(.degree-main,.degree-header){padding-inline:12px}
+ .degree-brand{gap:5px}.degree-brand span{font-size:1rem}.degree-brand em{font-size:1.02rem}
+ .trail-mark{width:24px;height:27px;grid-template-columns:repeat(3,4px);border-radius:8px 3px}
+ .trail-mark b{height:13px}.degree-tools{gap:4px}.degree-tools button{font-size:.78rem;padding:6px 8px;min-height:36px}#appearance-button{gap:4px}
+ .gr-break{padding:.4rem}.gr-break nav{gap:2px}
+}
+@media(max-width:375px){.degree-brand em{display:none}.degree-header{gap:5px}.notebook-volume{border-left-width:8px;padding-left:16px}.trail-notebook{padding:18px;gap:16px}}
+@media(prefers-reduced-motion:no-preference){.degree-brand:hover .trail-mark b{animation:trail-rise .55s ease both}.degree-brand:hover .trail-mark b:nth-child(2){animation-delay:.05s}.degree-brand:hover .trail-mark b:nth-child(3){animation-delay:.1s}@keyframes trail-rise{50%{translate:0 -3px}}}
+/* The ledger precedes its credit summary in both reading and keyboard order. */
+.gr-wrap{align-items:start}
+.gr-wrap.gr-unconfigured{grid-template-columns:minmax(0,1fr)}
+.gr-panels{display:block}.gr-panels .card+.card{margin-top:1rem}
+.gr-overview .gr-tools{gap:8px}.gr-overview .gr-tools button{font-size:.9rem}
+.gr-overview>.row:first-child{align-items:flex-start;gap:.45rem}
+.gr-overview>.row:first-child button{font-size:.85rem;line-height:1.35}
+.gr-ledger-search input::placeholder{color:#5f616b;opacity:1}
+@media(min-width:1020px){
+ .gr-wrap{grid-template-columns:minmax(0,1fr) minmax(260px,26%);grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,28px);row-gap:14px}
+ .gr-break{grid-area:1/1}.gr-panels{grid-area:2/1}.gr-overview{grid-area:1/2/3/3}
+ .gr-overview>.row:first-child{display:block}.gr-overview>.row:first-child button{margin-top:4px}
+ .gr-overview .gr-total strong{font-size:clamp(2.7rem,3.6vw,3.4rem)}
+ .gr-overview .gr-tools{align-items:flex-start}.gr-overview .row.between:has(.gr-source){gap:.15rem .5rem}
+}
+@media(max-width:1019px){.gr-wrap{grid-template-columns:minmax(0,1fr)}.gr-overview{max-width:100%}}

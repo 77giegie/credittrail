@@ -1,0 +1,138 @@
+/* The landscape and its title slips form a single, horizontally mounted handscroll. */
+html[data-college=duan] .degree-main[data-duan-rolled] #workspace {display:none}
+.ds-frontispiece {position:relative;min-width:0}
+.duan-scroll{
+  --ds-ink:#203c36;--ds-soft:#43574a;--ds-seal:#9c3728;--ds-paper:#f8f3df;--ds-jade:#385f57;--ds-position:1;
+  --ds-serif:"Baskervville",Baskerville,"Songti SC","STSong","Times New Roman",serif;
+  position:relative;isolation:isolate;margin:0;min-width:0;color:var(--ds-ink);
+  border:1px solid #7e8e76;border-radius:3px;background:#dce0c8;
+  box-shadow:0 2px 0 #d5cbb0,0 4px 0 #b4b39c,0 7px 13px #43534012;
+}
+.ds-view{
+  position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;min-height:clamp(204px,18.2vw,300px);transform-origin:top left;
+  margin:6px 8px 0;background:#e6e7d2;border:1px solid #9caa93;border-bottom:0;
+}
+.ds-panorama{
+  position:absolute;z-index:-3;inset:0 auto 0 0;width:109%;background:#e2e7d1 url('duan-spring-scroll.webp') 84% 53%/cover no-repeat;
+  /* The extra 9% of paper gives the scroll room to move while keeping both wings in view. */
+  transform:translateX(calc(-8.257% * var(--ds-position)));
+}
+.ds-roll-flight {
+  position:fixed;inset:0;z-index:0;overflow:clip;contain:strict;pointer-events:none;
+}
+.ds-roll-flight canvas {position:absolute;display:block;max-width:none;transform-origin:0 0}
+.ds-matched-paint {position:absolute;overflow:clip;transform-origin:0 0}
+.ds-matched-paint>div {position:absolute}
+.degree-main[data-duan-arriving] {position:relative;z-index:1;overflow-x:clip}
+.ds-paper-edge {
+  position:absolute;left:0;z-index:2;pointer-events:none;width:clamp(14px,2.1vw,32px);
+  height:min(100%,100vh);height:min(100%,100dvh);
+  background:linear-gradient(90deg,#6f583d70 0%,#ddd1acda 8%,#fff9dcdf 22%,#f7edcda8 38%,#81795a30 68%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 12px,#000 93%,transparent);
+}
+/* Paper behind the inscription lets the mountain scene keep its natural contrast on the rest of the scroll. */
+.ds-view::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#f7f2e1 0%,#f7f2e1ed 18%,#f8f3e2dc 29%,#f9f6e688 42%,transparent 58%)}
+.ds-view::after{content:"";position:absolute;pointer-events:none;inset:0;border:1px solid #ffffff34;box-shadow:inset 0 2px 5px #4a532717;background:linear-gradient(90deg,#53685655,#d2ceb591 3px,#89957b65 5px,transparent 7px,transparent calc(100% - 7px),#80917760 calc(100% - 5px),#d2ceb591 calc(100% - 3px),#53685655)}
+.ds-caption{position:relative;justify-self:start;margin:clamp(17px,2.1vw,30px) 0 clamp(19px,2.2vw,32px) clamp(19px,4.1vw,76px);min-width:0;max-width:47%}
+.duan-scroll .ds-college{display:flex;align-items:center;gap:.58rem;margin:0 0 .62rem;color:#344e43;font-size:.94rem;font-weight:690;line-height:1.38;letter-spacing:.055em}
+.ds-college::before{content:"";display:block;width:23px;height:6px;border-top:1px solid #597766;border-bottom:1px solid #9daf87}
+.duan-scroll .ds-caption h1{margin:0;color:#193e34;font:660 clamp(2.7rem,4.6vw,5.2rem)/1.12 var(--ds-serif);letter-spacing:-.055em;text-wrap:balance}
+.duan-scroll .ds-motto{max-width:34ch;margin:.75rem 0 0;color:#3e5042;font-size:clamp(.92rem,1.05vw,1.08rem);line-height:1.55;letter-spacing:.025em}
+html:lang(en) .duan-scroll .ds-motto{letter-spacing:0}
+.duan-scroll .ds-reroll {
+  position:absolute;z-index:2;top:12px;right:12px;display:inline-flex;align-items:center;gap:8px;
+  min-height:38px;padding:5px 11px;border:1px solid #8e977d;border-radius:2px;
+  background:#fbf6e7f2;color:#354b3d;box-shadow:0 1px 3px #283c2421;
+  font:630 .83rem/1.3 var(--ds-serif);
+}
+.ds-reroll i {
+  position:relative;display:block;width:18px;height:9px;border:1px solid currentColor;
+  border-radius:3px;background:linear-gradient(0deg,#d9ddc7,#f8f3df 65%,#e1e6d5);
+}
+.ds-reroll i::before,.ds-reroll i::after {
+  content:"";position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#6e6953;
+}
+.ds-reroll i::before {left:1px}.ds-reroll i::after {right:1px}
+.duan-scroll .ds-reroll:hover:not(:disabled) {background:#fffced;border-color:#566d54}
+.duan-scroll .ds-reroll:focus-visible {outline:3px solid #195b70;outline-offset:2px}
+.ds-mount{position:relative;margin:0 8px 7px;background:#e1e2ca;border:1px solid #a6ac92;border-top:2px solid #6d8070}
+.ds-mount::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.56;background:repeating-linear-gradient(0deg,transparent 0 3px,#87998020 3px 4px),repeating-linear-gradient(90deg,transparent 0 2px,#71846a18 2px 3px)}
+.ds-tabs{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:clamp(5px,1vw,16px);padding:clamp(8px,.85vw,13px) clamp(10px,2.8vw,46px)}
+.duan-scroll button.ds-tab{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;min-width:0;min-height:49px;
+  padding:.45rem .42rem;border:1px solid #bcbba1;border-top-color:#d3d0b3;border-bottom-color:#90987e;border-radius:1px 3px 2px 3px;
+  background:#f7f3dd;color:#34483d;box-shadow:1px 2px 0 #58694124;
+  font:640 clamp(.96rem,1.18vw,1.16rem)/1.28 var(--ds-serif);letter-spacing:.015em;text-align:center;
+}
+.duan-scroll button.ds-tab:hover:not(:disabled){background:#fffae7;color:#263d32;border-color:#87967b}
+.duan-scroll button.ds-tab[aria-selected=true]{border-color:#a99a78;border-block-end-color:#963e30;background:#fff9e7;color:#502b21}
+.ds-label{min-width:0;overflow-wrap:anywhere}
+.ds-seal{display:none;flex:none;position:relative;width:18px;height:18px;border:1px solid #8c3529;box-shadow:inset 0 0 0 1px #d69a79;background:#9c3a2b;border-radius:2px 3px 2px 1px;transform:rotate(-4deg)}
+.ds-seal::before{content:"";position:absolute;inset:3px;background:#fff1d1;clip-path:polygon(0 26%,17% 26%,17% 74%,40% 74%,40% 0,58% 0,58% 74%,83% 74%,83% 28%,100% 28%,100% 95%,0 95%)}
+.ds-tab[aria-selected=true] .ds-seal{display:block}
+.duan-scroll button.ds-tab:focus-visible{outline:3px solid #195b70;outline-offset:2px;z-index:1}
+html[data-college=duan] #workspace .gr-break nav,html[data-college=duan] #workspace .gr-break:not(:has(label)){display:none}
+@media(max-width:980px){
+  .ds-tabs{gap:5px;padding-inline:7px}
+  .duan-scroll button.ds-tab{font-size:.97rem;gap:.28rem}
+  .ds-caption{max-width:46%;margin-left:3.1vw}
+  .ds-seal{width:15px;height:15px}
+}
+@media(max-width:720px){
+  .duan-scroll .ds-reroll{min-height:44px;top:6px;right:7px}
+  .ds-view{margin:4px 5px 0;min-height:clamp(168px,30vw,212px)}
+  .ds-caption{margin:15px 0 17px clamp(14px,4.2vw,26px);max-width:57%}
+  .ds-view::before{background:linear-gradient(90deg,#f7f2e1fa 0%,#f7f2e1eb 28%,#f6f1e1bc 48%,#f7f2e153 61%,transparent 76%)}
+  .duan-scroll .ds-caption h1{font-size:clamp(2.12rem,6.7vw,3.05rem)}
+  .duan-scroll .ds-college{font-size:.86rem;margin-bottom:.4rem;gap:.4rem}
+  .ds-college::before{width:16px}
+  .duan-scroll .ds-motto{font-size:.88rem;line-height:1.46;margin-top:.52rem}
+  .ds-mount{margin:0 5px 5px}
+  .ds-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}
+  .duan-scroll button.ds-tab{min-height:43px;padding:.3rem .36rem;font-size:.96rem}
+  .ds-seal{width:14px;height:14px}
+}
+/* On phones the inscription sits above the courtyard. */
+@media(max-width:420px){
+  .duan-scroll .ds-reroll{top:auto;bottom:6px}
+  .ds-tabs{gap:4px;padding:5px}
+  .duan-scroll button.ds-tab{font-size:.9rem;min-height:42px;padding-inline:3px;gap:3px}
+  .ds-seal{width:12px;height:12px}
+  .ds-seal::before{inset:2px}
+  html:lang(en) .ds-tab[aria-selected=true] .ds-seal{position:absolute;right:2px;top:2px;width:9px;height:9px}
+  html:lang(en) .ds-tab[aria-selected=true] .ds-seal::before{inset:1px}
+  .ds-view{display:flex;flex-direction:column;min-height:0;align-items:stretch}
+  .ds-view::before{display:none}
+  .ds-caption{order:-1;max-width:none;margin:0;padding:9px 13px 8px;background:#f8f3e3;display:grid;
+    grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:2px 10px}
+  .duan-scroll .ds-college{grid-column:1/-1;margin:0;font-size:.74rem}
+  .duan-scroll .ds-caption h1{font-size:1.72rem}
+  .duan-scroll .ds-motto{margin:0;font-size:.74rem}
+  html:lang(en) .ds-caption{grid-template-columns:minmax(0,1fr)}
+  html:lang(en) .duan-scroll .ds-motto{line-height:1.25}
+  .ds-panorama{position:relative;inset:auto;height:clamp(103px,30vw,125px);background-position:84% 56%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dsm-entry[data-opening] :is(.dsm-college,.dsm-title),
+  .degree-main[data-duan-rolled]:has(.dsm-entry[data-opening]) .degree-credits {
+    animation:ds-put-away-title .38s .72s ease-in both;
+  }
+  @keyframes ds-put-away-title {from{opacity:1}to{opacity:0}}
+  .dsm-entry[data-closing] :is(.dsm-college,.dsm-title,.dsm-open-label),
+  .degree-main[data-duan-rolled]:has(.dsm-entry[data-closing]) .degree-credits {
+    animation:ds-put-away-title .42s .78s ease-in reverse both;
+  }
+  .ds-reroll{transition:translate .16s ease,background-color .16s ease}
+  .ds-reroll:active{translate:0 1px}
+  .duan-scroll[data-unrolled] .ds-panorama{transition:transform .65s cubic-bezier(.19,.72,.24,1)}
+  .duan-scroll[data-unrolled] .ds-tab[aria-selected=true] .ds-seal{animation:ds-seal-set .26s ease-out}
+  @keyframes ds-seal-set{from{opacity:.25;transform:translateY(-2px) rotate(-8deg) scale(1.18)}to{opacity:1;transform:rotate(-4deg)}}
+}
+@media(prefers-reduced-motion:reduce){.ds-panorama{transform:translateX(-6%)}}
+@media(forced-colors:active){
+  .duan-scroll,.ds-view,.ds-mount,.duan-scroll button.ds-tab{border:1px solid CanvasText;box-shadow:none}
+  .ds-panorama,.ds-view::before,.ds-view::after,.ds-mount::before{display:none}
+  .duan-scroll button.ds-tab[aria-selected=true]{border:3px double Highlight}
+  .ds-tab[aria-selected=true] .ds-seal{display:none}
+  .duan-scroll button.ds-tab:focus-visible{outline:3px solid Highlight}
+}

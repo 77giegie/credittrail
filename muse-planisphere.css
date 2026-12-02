@@ -1,0 +1,109 @@
+/* The brass rim and blue enamel are a single object on the white page.
+   Size and centre the instrument independently of the caption below it. */
+.mp-opening {
+  --mp-diameter:min(calc(100vw - 32px),68vh,604px);
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  width:100%;height:100%;background:#fff;color:#394457;
+}
+@supports(height:100dvh) {
+  .mp-opening {--mp-diameter:min(calc(100vw - 32px),68dvh,604px)}
+}
+.mp-instrument,.mp-dial {position:relative;width:var(--mp-diameter);aspect-ratio:1}
+.mp-instrument {grid-area:1/1}
+.mp-dial {border-radius:50%;touch-action:manipulation}
+.mp-plate {
+  position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 2px 1px #29251f35) drop-shadow(0 9px 12px #22293720);
+}
+.mp-dial::after {
+  content:"";position:absolute;inset:1.65%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from -50deg,transparent 0deg,#fff8d5a1 13deg,transparent 32deg 156deg,#dfcea463 185deg,transparent 219deg 360deg);
+  mask-image:radial-gradient(closest-side,transparent 89.1%,#000 90%,#000 99%,transparent);
+}
+.mp-instructions {
+  position:absolute;top:calc(50% + var(--mp-diameter) / 2 + clamp(12px,2.2vh,26px));
+  margin:0;max-width:calc(100% - 32px);text-align:center;text-wrap:balance;
+  color:#50596a;font:500 clamp(.97rem,1.3vw,1.2rem)/1.5 Baskerville,"Songti SC",STSong,Georgia,serif;
+  letter-spacing:.055em;
+}
+html:lang(en) .mp-instructions {letter-spacing:.012em}
+html[data-college=muse] .mp-skip,
+html[data-college=muse] .mp-skip:hover {
+  position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(44px,9%);min-height:0;height:max(44px,9%);margin:0;padding:0;
+  border:0;border-radius:50%;background:transparent;box-shadow:none;touch-action:manipulation;
+}
+html[data-college=muse] .mp-choice {
+  position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  width:23.5%;min-height:44px;max-width:none;padding:0;transform:translate(-50%,-50%);color:#f2eee7;
+  line-height:1.12;background:transparent;border:0;border-radius:30%;box-shadow:none;
+  text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+/* Keep the six clusters clear of the brass pivot and the engraved rim. */
+.mp-choice[data-constellation=cassiopeia] {left:34%;top:25.5%;}
+.mp-choice[data-constellation=cygnus] {left:66%;top:25.5%;}
+.mp-choice[data-constellation=orion] {left:75%;top:50%;}
+.mp-choice[data-constellation=ursa] {left:66%;top:74.5%;}
+.mp-choice[data-constellation=dipper] {left:34%;top:74.5%;}
+.mp-choice[data-constellation=leo] {left:25%;top:50%;}
+html[data-college=muse] .mp-choice:is(:hover,:focus-visible) {color:#fff;background:radial-gradient(ellipse,#b5cde91e,transparent 69%);border:0;box-shadow:none;}
+html[data-college=muse] .mp-skip:focus-visible,html[data-college=muse] .mp-choice:focus-visible {outline:2px solid #ffe3a6;outline-offset:3px;}
+.mp-figure {display:block;width:100%;height:auto;aspect-ratio:3/2;overflow:visible;pointer-events:none;}
+.mp-choice .mp-figure {width:95%;margin:auto;}
+.mp-line,.mp-trace {fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.mp-line {stroke:var(--mp-star-color,#dcecff);stroke-width:1.45;opacity:.85;}
+.mp-trace {stroke:#fff7d4;stroke-width:2.85;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;}
+.mp-halo {fill:var(--mp-star-color,#e4efff);opacity:.15;}
+.mp-ray {fill:var(--mp-star-color,#e4efff);opacity:.95;}
+.mp-nucleus {fill:#fff9e9;stroke:var(--mp-star-color,#fff9e9);stroke-width:.65;}
+.mp-bowl-flash,.mp-echo,.mp-wing-wake,.mp-belt-flare {opacity:0;pointer-events:none;}
+.mp-bowl-flash {fill:var(--mp-star-color);}
+.mp-echo,.mp-wing-wake,.mp-belt-flare {fill:none;stroke:var(--mp-star-color);stroke-width:1;stroke-linecap:round;}
+.mp-wing-wake {stroke-dasharray:1;stroke-dashoffset:1;}
+@media(prefers-reduced-motion:no-preference){
+  .mp-dial::after {transform:rotate(var(--mp-glint-angle,0deg));transition:transform .28s ease-out;}
+  .mp-choice .mp-line,.mp-choice .mp-halo {transition:stroke-width .16s,opacity .16s;}
+  .mp-choice:is(:hover,:focus-visible) .mp-line {stroke-width:2;opacity:1;}
+  .mp-choice:is(:hover,:focus-visible) .mp-halo {opacity:.27;}
+  .mp-ignited .mp-trace {animation:mp-trace var(--mp-trace-duration) var(--mp-trace-delay) linear both;}
+  .mp-ignited .mp-light {transform-box:fill-box;transform-origin:center;animation:mp-light 220ms var(--mp-star-beat) ease-out both;}
+  .mp-ignited .mp-echo {transform-box:fill-box;transform-origin:center;animation:mp-echo 235ms var(--mp-star-beat) ease-out both;}
+  .mp-ignited .mp-bowl-flash {animation:mp-bowl 320ms 160ms ease-out both;}
+  .mp-ignited .mp-wing-wake {animation:mp-trace 350ms 45ms ease-out both;}
+  .mp-ignited .mp-belt-flare {animation:mp-flare 248ms var(--mp-star-beat) ease-out both;}
+  @keyframes mp-trace {0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes mp-light {0%,100%{transform:scale(1)}38%{transform:scale(1.68)}}
+  @keyframes mp-echo {0%{opacity:0;transform:scale(.34)}20%{opacity:.8}100%{opacity:0;transform:scale(2.1)}}
+  @keyframes mp-bowl {0%,100%{opacity:0}45%{opacity:.32}}
+  @keyframes mp-flare {0%,100%{opacity:0}38%{opacity:.97}}
+}
+@media(max-height:480px) {
+  .mp-instructions {top:calc(50% + var(--mp-diameter) / 2 + 4px);font-size:.9rem}
+}
+@media(forced-colors:active) {
+  .mp-opening {background:Canvas}
+  .mp-instructions {color:CanvasText}
+  .mp-dial, .mp-figure,
+  html[data-college=muse] :is(.mp-choice,.mp-skip) {forced-color-adjust:none}
+  html[data-college=muse] :is(.mp-choice,.mp-skip):focus-visible {outline-color:Highlight}
+}
+
+/* Constellation orbit. The visible stars, focus outline and hit target all
+   travel on one plate. Keeping the animation when paused preserves its angle. */
+.mp-orbit {position:absolute;inset:0;pointer-events:none;transform-origin:center}
+.mp-orbit .mp-choice {pointer-events:auto}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .mp-orbit {animation:mp-sidereal-turn 150s linear infinite paused}
+  [data-muse-sky=choosing] .mp-opening:not([data-selected]) .mp-orbit:not([data-suspended]) {
+    animation-play-state:running;
+  }
+  [data-muse-sky=choosing] .mp-opening:not([data-selected]) .mp-orbit:has(.mp-choice:is(:focus-visible,:active)) {
+    animation-play-state:paused;
+  }
+  @media (hover:hover) {
+    [data-muse-sky=choosing] .mp-opening:not([data-selected]) .mp-orbit:has(.mp-choice:hover) {
+      animation-play-state:paused;
+    }
+  }
+  @keyframes mp-sidereal-turn {to {transform:rotate(1turn)}}
+}
