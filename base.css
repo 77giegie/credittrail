@@ -1,0 +1,23 @@
+:root{font:16px/1.58 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ink:#28282d;--muted:#51555b;--surface:white}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+button,select,summary{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.48rem .85rem}
+button:hover:not(:disabled){border-color:var(--club-accent);background:var(--club-mist)}
+a,summary,.gr-source{color:var(--club-accent)}:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--club-accent);outline-offset:3px}
+input[type=checkbox],input[type=radio]{accent-color:var(--club-accent)}
+.card{min-width:0;background:white;border:1px solid var(--line);border-radius:13px;padding:clamp(1rem,2vw,1.65rem)}
+.card :is(h2,h3,h4){margin:0 0 .65rem;line-height:1.38;color:var(--club-dark)}
+.card h2{font-size:1.3rem}.card h3{font-size:1.1rem}.muted,.empty{color:var(--muted)}.empty{margin:.4rem 0}
+.btn,.primary{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:41px}
+button.primary,button.primary:hover:not(:disabled){background:var(--club-accent);border-color:var(--club-accent);color:white;font-weight:650}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.field{display:grid;gap:5px;margin-bottom:.72rem;font-size:.94rem;font-weight:570}
+.field :is(input,select,textarea),.control{min-width:0;width:100%;padding:.55rem .65rem;border:1px solid #a9adb1;border-radius:7px;background:white}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}.between{justify-content:space-between}.small{font-size:.89rem}
+.hint{padding:.7rem .85rem;border-radius:8px;background:var(--club-mist);font-size:.93rem}.grow{flex:1;min-width:0}
+details{margin:.6rem 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{max-width:min(585px,95vw);max-height:91dvh;border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+dialog::backdrop{background:#22263076}
+#toast{position:fixed;right:1rem;bottom:1rem;z-index:100;max-width:90vw;padding:.75rem 1rem;background:var(--club-dark);color:white;border-radius:8px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}

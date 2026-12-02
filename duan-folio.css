@@ -1,0 +1,58 @@
+/* The active chapter and its credit colophon share the width of the scroll. */
+html[data-college=duan] {
+  --ink:#253a32; --muted:#536054; --line:#c4c6b3; --surface:#fffdf4;
+  --folio-serif:Baskerville,"Songti SC",STSong,"Times New Roman",serif;
+  --seal:#93432e;
+}
+html[data-college=duan] body {
+  background:linear-gradient(100deg,#e9ebde80,transparent 23%,transparent 75%,#e9e9db70),var(--club-canvas);
+}
+html[data-college=duan] .degree-tools button {border-radius:3px}
+html[data-college=duan] #appearance-button {background:#fffdf5}
+html[data-college=duan] .trail-mark {border-radius:4px 3px 5px 3px;background:var(--seal);box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3px #f3e6c6}
+html[data-college=duan] .trail-mark b {background:#fff2d1}
+html[data-college=duan] #workspace {margin-top:clamp(14px,1.5vw,24px)}
+html[data-college=duan] .gr-wrap {display:flex;flex-direction:column;align-items:stretch;gap:12px}
+html[data-college=duan] .gr-break {justify-content:flex-end;background:transparent;border:0;padding:0}
+html[data-college=duan] .gr-break label {width:auto}
+html[data-college=duan] .gr-break select {border-radius:2px;background:var(--surface)}
+html[data-college=duan] .gr-panels>.card {
+  padding:clamp(18px,2vw,29px) clamp(16px,3.5vw,56px);
+  border:1px solid #c5c6b5;border-block-start:3px double #8c9c89;border-radius:2px;
+  background:linear-gradient(90deg,#e4e4d180 0 4px,transparent 4px),var(--surface);
+}
+html[data-college=duan] .gr-panels h2 {
+  font:650 clamp(1.38rem,2.1vw,1.92rem)/1.35 var(--folio-serif);letter-spacing:.015em;
+}
+html[data-college=duan] .gr-panels :is(.hint,.gr-preview) {border-radius:2px;background:#eff0e4}
+html[data-college=duan] #workspace :is(button,input),html[data-college=duan] .gr-modal :is(button,input,select,fieldset) {border-radius:3px}
+html[data-college=duan] :is(.gr-panels,.gr-modal,.gr-overview) button.primary {background:var(--seal);border-color:var(--seal);color:#fffaf1}
+html[data-college=duan] :is(.gr-panels,.gr-modal,.gr-overview) button.primary:hover {background:#793624}
+html[data-college=duan] .gr-overview {
+  display:grid;align-items:start;gap:.35rem 1.6rem;border:0;border-block:1px solid #a3b09d;border-radius:0;
+  background:#e9ecdf;padding:clamp(16px,2vw,26px) clamp(16px,3.5vw,56px);
+}
+html[data-college=duan] .gr-overview>.row:first-child {display:flex;align-items:start}
+html[data-college=duan] .gr-overview h2 {font-family:var(--folio-serif)}
+html[data-college=duan] .gr-overview .gr-total {margin:0}
+html[data-college=duan] .gr-overview .gr-total strong {font-family:var(--folio-serif);line-height:1.1}
+html[data-college=duan] .gr-overview .gr-completed-count {margin:.1rem 0}
+html[data-college=duan] .gr-overview .hint {padding:0;background:transparent}
+html[data-college=duan] .gr-ledger-table thead th {border-block:1px solid #acb8a4;background:#e9eddf;color:#3e5145}
+html[data-college=duan] .gr-ledger-status {border-radius:2px}
+html[data-college=duan] .gr-source {color:#365644;text-underline-offset:.18em}
+html[data-college=duan] .gr-modal {background:var(--surface);border-radius:4px;border-top:3px solid var(--seal)}
+html[data-college=duan] .gr-modal h2 {font-family:var(--folio-serif)}
+@media(min-width:780px){
+  html[data-college=duan] .gr-overview {grid-template-columns:minmax(0,1fr) minmax(15rem,.85fr);column-gap:clamp(30px,7vw,120px)}
+  html[data-college=duan] .gr-overview>.row:first-child {grid-column:1;grid-row:1/5}
+  html[data-college=duan] .gr-overview>.gr-total,html[data-college=duan] .gr-overview>.gr-completed-count,
+  html[data-college=duan] .gr-overview>progress,html[data-college=duan] .gr-overview>.row:not(:first-child) {grid-column:2}
+  html[data-college=duan] .gr-overview>.hint,html[data-college=duan] .gr-overview>.gr-finish {grid-column:1/-1}
+  html[data-college=duan] .gr-overview>.gr-tools {grid-column:1/-1;margin-top:.4rem}
+}
+@media(max-width:620px){
+  html[data-college=duan] .gr-panels>.card,html[data-college=duan] .gr-overview {padding-inline:14px}
+}
+
+html:not([data-college=duan]) .duan-sources {display:none}

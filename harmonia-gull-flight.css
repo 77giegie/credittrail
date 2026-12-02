@@ -1,0 +1,50 @@
+/* Each shoulder carries its arm and its own flexing outer flight feathers. */
+.ha-sea-gull[data-wing-rig] { background-image:none }
+.ha-wing-rig,.ha-wing-arm,.ha-wing-rig img {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:none;pointer-events:none;user-select:none;
+}
+.ha-wing-rear { transform-origin:48% 66% }
+.ha-wing-front { transform-origin:53.5% 56.3% }
+.ha-wing-rear .ha-wing-tip { transform-origin:23.7% 73.9% }
+.ha-wing-front .ha-wing-tip { transform-origin:72.4% 34.4% }
+@media(prefers-reduced-motion:no-preference) {
+  .ha-sea-gull[data-wingbeat] .ha-wing-arm,
+  .ha-sea-gull[data-wingbeat] .ha-wing-tip {
+    animation-duration:var(--ha-beat-time);
+    animation-iteration-count:var(--ha-beat-count);
+    animation-timing-function:cubic-bezier(.43,0,.38,1);
+  }
+  .ha-sea-gull[data-wingbeat] .ha-wing-front {animation-name:ha-front-stroke}
+  .ha-sea-gull[data-wingbeat] .ha-wing-rear {animation-name:ha-rear-stroke}
+  .ha-sea-gull[data-wingbeat] .ha-wing-front .ha-wing-tip {animation-name:ha-front-primaries}
+  .ha-sea-gull[data-wingbeat] .ha-wing-rear .ha-wing-tip {animation-name:ha-rear-primaries}
+}
+/* The bird is banking towards us, so the two shoulders have opposing screen
+   axes. The primaries trail the arm on the power stroke, then open on recovery. */
+@keyframes ha-front-stroke {
+  0%,100% {transform:none}
+  20% {transform:rotate(-5deg) scale(.985,.985)}
+  58% {transform:rotate(12.5deg) scale(.945,.91)}
+  78% {transform:rotate(6deg) scale(.975,.94)}
+}
+@keyframes ha-rear-stroke {
+  0%,100% {transform:none}
+  21% {transform:rotate(8deg) scale(.966,.98)}
+  60% {transform:rotate(-11deg) scale(.93,.91)}
+  81% {transform:rotate(-3.5deg) scale(.966,.98)}
+}
+@keyframes ha-front-primaries {
+  0%,100% {transform:none}
+  26% {transform:rotate(-2.2deg)}
+  47% {transform:rotate(-3.8deg)}
+  70% {transform:rotate(3.4deg)}
+  87% {transform:rotate(1deg)}
+}
+@keyframes ha-rear-primaries {
+  0%,100% {transform:none}
+  27% {transform:rotate(2.8deg)}
+  48% {transform:rotate(4deg)}
+  72% {transform:rotate(-3.6deg)}
+  89% {transform:rotate(-1deg)}
+}

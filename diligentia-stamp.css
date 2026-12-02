@@ -1,0 +1,148 @@
+/* The footprint is the centre of the live visa stamp or the floating paper receipt. */
+.dp-seal-strike {
+  position: absolute;
+  z-index: 8;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.dp-press-body {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: var(--dp-press-width);
+  height: 78px;
+  transform-origin: 50% 94%;
+  filter: drop-shadow(2px 5px 3px #38211852);
+  animation: dp-lower-seal var(--dp-strike-time) both;
+}
+.dp-press-body b { position: absolute; display: block; }
+.dp-press-grip {
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  width: 39px;
+  height: 39px;
+  transform: translateX(-50%);
+  border: 1px solid #4f2b22;
+  border-radius: 49% 48% 42% 43%;
+  background:
+    radial-gradient(ellipse at 32% 22%, #e8bc933e 0 10%, transparent 22%),
+    repeating-linear-gradient(108deg, transparent 0 5px, #37231829 5.5px 6px, transparent 6.5px 12px),
+    radial-gradient(ellipse at 32% 26%, #bd7050, #8b4735 52%, #462721 90%);
+  box-shadow: inset 1px 2px 2px #eea5777a, inset -2px -3px 3px #39241e88;
+}
+.dp-press-neck {
+  left: 50%;
+  top: 27px;
+  width: 26px;
+  height: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #59352a, #a86146 32%, #7e4433 63%, #412822);
+  clip-path: polygon(8% 0, 92% 0, 71% 48%, 76% 77%, 100% 100%, 0 100%, 24% 77%, 29% 48%);
+}
+.dp-press-foot {
+  inset: auto 0 0;
+  height: 22px;
+  border: 1px solid #483520;
+  border-bottom: 5px solid #4a2930;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(#ddc08c 0, #a8824f 18%, #e0c494 25%, #9c663e 39%, #7f472f 68%, #522d24 100%);
+  box-shadow: inset 1px 0 2px #efce9b, inset -2px 0 2px #4e332b;
+}
+.dp-press-foot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 34px;
+  height: 6px;
+  border-radius: 45% 45% 8% 8%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #7e633d, #e4cca2 29%, #bf945b 67%, #6c533a);
+}
+.dp-press-shadow {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--dp-press-width);
+  height: 12px;
+  border-radius: 50%;
+  background: #382e24;
+  animation: dp-seal-shadow var(--dp-strike-time) both;
+}
+.dp-stamp-receipt {
+  pointer-events: none;
+  position: fixed;
+  z-index: 110;
+  inset: auto max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(216px, calc(100vw - 32px));
+  padding: 12px 15px 15px;
+  border: 1px solid #b9a88a;
+  border-top: 3px solid #334857;
+  border-radius: 3px 8px 5px 3px;
+  background: repeating-radial-gradient(ellipse 140% 120% at 0 100%, transparent 0 8px, #ac947c13 8.5px 9.25px, transparent 10px 14px), #fff9e9;
+  color: #263847;
+  box-shadow: 1px 2px 0 #ddcdb1, 0 5px 20px #232d3559;
+}
+.dp-receipt-label {
+  font: 650 .79rem/1.4 system-ui, sans-serif;
+  letter-spacing: .035em;
+  text-align: center;
+}
+.dp-receipt-print {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 3px 12px;
+  max-width: 100%;
+  color: #963f32;
+  border: 3px double currentColor;
+  border-radius: 3px;
+  transform: rotate(-4deg);
+}
+.dp-receipt-print[data-status="taking"] { color: #205775; }
+.dp-receipt-print[data-status="planned"] { color: #615173; }
+.dp-receipt-print[data-status="exempt"] { color: #715311; }
+.dp-receipt-print b {
+  font: 750 .98rem/1.25 ui-monospace, Menlo, monospace;
+  letter-spacing: .055em;
+  overflow-wrap: anywhere;
+}
+.dp-receipt-print small { font: 650 .72rem/1.35 system-ui, sans-serif; }
+.dp-ink-develop { animation: dp-ink-contact var(--dp-strike-time) both; }
+
+@keyframes dp-lower-seal {
+  0% { opacity: 0; transform: translate(-32%, -41px) rotate(16deg); }
+  16% { opacity: 1; transform: translate(-38%, -35px) rotate(10deg); animation-timing-function: ease-in; }
+  42% { transform: translate(-50%, 0) rotate(-3deg); }
+  49%, 58% { opacity: 1; transform: translate(-50%, 3px) rotate(-4deg) scale(1.04, .91); }
+  75% { opacity: 1; transform: translate(-51%, -24px) rotate(-2deg); }
+  100% { opacity: 0; transform: translate(-41%, -58px) rotate(12deg); }
+}
+@keyframes dp-ink-contact {
+  0%, 40% { opacity: 0; }
+  47% { opacity: .68; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes dp-seal-shadow {
+  0% { opacity: 0; transform: translate(-39%, -9px) scale(.72); filter: blur(6px); }
+  35% { opacity: .17; transform: translate(-45%, -5px) scale(.95); filter: blur(3px); }
+  48%, 58% { opacity: .34; transform: translate(-50%, -2px) scale(1); filter: blur(1px); }
+  100% { opacity: 0; transform: translate(-35%, -12px) scale(.76); filter: blur(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-seal-strike { display: none; }
+  .dp-ink-develop { animation: none; }
+}
+@media (forced-colors: active) {
+  .dp-stamp-receipt, .dp-receipt-print { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  .dp-press-grip, .dp-press-foot { background: ButtonFace; border: 2px solid ButtonText; }
+  .dp-press-neck { background: ButtonText; }
+  .dp-press-shadow { display: none; }
+}

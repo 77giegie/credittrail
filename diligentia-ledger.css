@@ -1,0 +1,261 @@
+html:not([data-college="diligentia"]) .diligentia-sources { display: none; }
+
+html[data-college="diligentia"] {
+  --club: #214761;
+  --club-dark: #162f46;
+  --club-accent: #27536a;
+  --club-bright: #00baf2;
+  --club-mist: #eaf0ef;
+  --club-canvas: #f3efe5;
+  --surface: #fffbf2;
+  --ink: #222f38;
+  --muted: #555950;
+  --line: #cfc7b6;
+  --passport-paper: #fff9eb;
+  --passport-seal: #963f32;
+  --passport-serif: "Baskervville", "Baskerville", "Songti SC", "STSong", Georgia, serif;
+}
+
+html[data-college="diligentia"] .degree-brand .trail-mark {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  transform: none;
+  background: transparent url("diligentia-emblem.webp") center / contain no-repeat;
+}
+html[data-college="diligentia"] .degree-brand .trail-mark b { display: none; }
+html[data-college="diligentia"] .degree-brand em { color: var(--club); }
+html[data-college="diligentia"] .degree-tools button { min-height: 40px; border-radius: 5px; }
+html[data-college="diligentia"] #locale-toggle { text-decoration: underline; text-underline-offset: .28em; }
+html[data-college="diligentia"] #appearance-button {
+  background: var(--surface);
+  border-color: #bcb5a4;
+}
+html[data-college="diligentia"] #appearance-button i {
+  border-radius: 50%;
+  border: 1px solid var(--club-dark);
+  background: linear-gradient(130deg, var(--club-dark) 50%, var(--passport-paper) 50%);
+}
+html[data-college="diligentia"] #profile-edit { background: var(--club-dark); color: white; }
+
+html[data-college="diligentia"] #workspace {
+  margin-block-start: clamp(17px, 2.5vw, 36px);
+  border: 1px solid #122c41;
+  border-radius: 6px 15px 13px 5px;
+  padding: 5px clamp(4px, .55vw, 9px) 9px;
+  background:
+    repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(92deg, #00000012 0 1px, transparent 1px 3px),
+    #203d53;
+  box-shadow: 0 4px 0 -2px #d2c4a7, 0 6px 0 -3px #8c816c, 0 10px 20px #262c2e13;
+}
+html[data-college="diligentia"] .gr-wrap {
+  grid-template: "index index" auto "records overview" auto / minmax(0, 2.25fr) minmax(245px, 1fr);
+  gap: 0;
+  align-items: stretch;
+  background: var(--passport-paper);
+  border-radius: 2px 9px 5px 2px;
+}
+html[data-college="diligentia"] .gr-wrap.gr-unconfigured {
+  grid-template: "index" auto "records" auto / minmax(0, 1fr);
+}
+html[data-college="diligentia"] .gr-break {
+  grid-area: index;
+  display: grid;
+  justify-content: stretch;
+  align-content: start;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+html[data-college="diligentia"] .gr-break nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 3px;
+  background: #203d53;
+  border-bottom: 1px solid #9c9585;
+}
+html[data-college="diligentia"] .gr-break nav button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: .55rem .45rem;
+  border: 1px solid #c2b7a0;
+  border-bottom: 0;
+  border-radius: 6px 12px 0 0;
+  background: #e6dfce;
+  color: #394548;
+  font-size: clamp(.82rem, 1.35vw, .98rem);
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+html[data-college="diligentia"] .gr-break nav button:hover:not(:disabled) { background: #f9f2df; }
+html[data-college="diligentia"] .gr-break nav button[aria-pressed="true"] {
+  color: var(--passport-seal);
+  background: var(--passport-paper);
+  box-shadow: inset 0 4px 0 var(--passport-seal);
+}
+html[data-college="diligentia"] .gr-break label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  padding: .7rem clamp(15px, 2.1vw, 36px) 0;
+}
+html[data-college="diligentia"] .gr-panels { grid-area: records; min-width: 0; }
+html[data-college="diligentia"] #workspace .gr-panels > .card {
+  border: 0;
+  border-radius: 0;
+  padding: clamp(20px, 2.25vw, 36px);
+  background: transparent;
+}
+html[data-college="diligentia"] #workspace .gr-panels > .card + .card {
+  margin-block-start: 0;
+  border-block-start: 1px solid var(--line);
+}
+html[data-college="diligentia"] #workspace .gr-overview {
+  grid-area: overview;
+  align-self: stretch;
+  border: 0;
+  border-inline-start: 1px solid #c5baa3;
+  border-radius: 0 0 5px;
+  padding: clamp(20px, 2.25vw, 36px);
+  background: linear-gradient(to right, #ddcfb4 0, #ede3cd 4px, #fbf3e0 18px, #f8eed8);
+}
+html[data-college="diligentia"] :is(.gr-panels, .gr-overview, .gr-modal, .college-sheet) h2 {
+  font-family: var(--passport-serif);
+  color: var(--club-dark);
+  line-height: 1.3;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+html[data-college="diligentia"] .gr-overview h2 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
+html[data-college="diligentia"] .gr-overview .gr-who {
+  font-family: inherit;
+  color: var(--passport-seal);
+  overflow-wrap: anywhere;
+}
+html[data-college="diligentia"] .gr-total { flex-wrap: wrap; }
+html[data-college="diligentia"] .gr-total strong {
+  font-family: var(--passport-serif);
+  color: var(--club-dark);
+  font-size: clamp(2.7rem, 4.6vw, 4.75rem);
+  line-height: 1.12;
+}
+html[data-college="diligentia"] .gr-wrap progress { height: 7px; accent-color: var(--club); }
+html[data-college="diligentia"] .gr-wrap progress::-webkit-progress-bar { background: #d8cdb6; }
+html[data-college="diligentia"] .gr-wrap progress::-webkit-progress-value { background: var(--club); }
+html[data-college="diligentia"] .gr-wrap progress::-moz-progress-bar { background: var(--club); }
+html[data-college="diligentia"] :is(#workspace, .gr-modal) button:not([data-tab]) {
+  min-height: 38px;
+  color: var(--club-dark);
+  background: var(--surface);
+  border-color: #a8a79a;
+  border-radius: 4px;
+}
+html[data-college="diligentia"] :is(#workspace, .gr-modal) button:not([data-tab]):hover:not(:disabled) { background: #eae4d4; }
+html[data-college="diligentia"] :is(#workspace, .gr-modal) button.primary,
+html[data-college="diligentia"] :is(#workspace, .gr-modal) button.primary:hover:not(:disabled) {
+  background: var(--club-dark);
+  border-color: var(--club-dark);
+  color: white;
+}
+html[data-college="diligentia"] #workspace .gr-ledger-stages button[aria-pressed="true"] {
+  background: var(--passport-seal);
+  border-color: var(--passport-seal);
+  color: white;
+}
+html[data-college="diligentia"] .gr-ledger-table thead th {
+  border-block: 1px solid #cec3ae;
+  background: #efe7d5;
+  color: #424c4c;
+}
+html[data-college="diligentia"] .gr-ledger-table tbody th strong { color: var(--club-dark); }
+html[data-college="diligentia"] .gr-ledger-status {
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+html[data-college="diligentia"] :is(.gr-ledger-status[data-stage="done"], .gr-tag.ok, .gr-finish) { background: #f4e4dc; color: #80392e; }
+html[data-college="diligentia"] .gr-ledger-status[data-stage="taking"] { background: #e0edf0; color: #26576b; }
+html[data-college="diligentia"] .gr-ledger-status[data-stage="planned"] { background: #eee9df; color: #58544b; }
+html[data-college="diligentia"] .gr-ledger-status[data-stage="exempt"] { background: #f3e8cb; color: #694f20; }
+html[data-college="diligentia"] :is(.gr-course, .gr-lectures li, .gr-heading) { border-color: var(--line); }
+html[data-college="diligentia"] .gr-group summary:hover { background: #f2ebdb; }
+html[data-college="diligentia"] :is(.gr-break, .gr-ledger-search, .gr-modal) :is(input:not([type="checkbox"]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #a8a79a;
+  border-radius: 4px;
+  background: #fffdf7;
+}
+html[data-college="diligentia"] :is(.gr-modal, .college-sheet) {
+  border: 3px solid var(--club-dark);
+  border-inline-start-width: 8px;
+  border-radius: 4px 13px 13px 4px;
+  background: var(--passport-paper);
+  box-shadow: 2px 3px 0 #d8cab0, 0 24px 70px #0e243944;
+}
+html[data-college="diligentia"] :is(.gr-modal-head, .college-sheet-head) {
+  border-bottom: 1px solid var(--line);
+  padding-block-end: .65rem;
+}
+html[data-college="diligentia"] .gr-modal::backdrop,
+html[data-college="diligentia"] .college-sheet::backdrop { background: #13283c80; }
+html[data-college="diligentia"] .gr-preview { border-color: var(--line); border-radius: 4px; background: #f4efdf; }
+html[data-college="diligentia"] .gr-modal fieldset { border-color: var(--line); }
+html[data-college="diligentia"] .degree-credits { border-block-start: 1px solid #b9b29f; }
+html[data-college="diligentia"] :is(button, a, summary, select, input, textarea):focus-visible {
+  outline: 3px solid var(--club-accent);
+  outline-offset: 3px;
+}
+html[data-college="diligentia"] .gr-break nav button:focus-visible { z-index: 1; outline-offset: -5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-college="diligentia"] button {
+    transition: translate .13s ease-out, box-shadow .13s ease-out, background-color .15s ease;
+  }
+  html[data-college="diligentia"] button:active:not(:disabled) {
+    translate: 0 2px;
+    box-shadow: inset 0 2px 5px #10243b38;
+  }
+}
+@media (max-width: 920px) {
+  html[data-college="diligentia"] .gr-wrap {
+    grid-template: "index" auto "records" auto "overview" auto / minmax(0, 1fr);
+  }
+  html[data-college="diligentia"] #workspace .gr-overview {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    background: #f6ecd6;
+  }
+}
+@media (max-width: 690px) {
+  html[data-college="diligentia"] .gr-break nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  html[data-college="diligentia"] .gr-break nav button { min-height: 44px; padding: 7px 5px; }
+  html[data-college="diligentia"] .gr-break nav button:nth-child(-n+3) { border-radius: 5px 9px 2px 2px; }
+  html[data-college="diligentia"] :is(.gr-break, .gr-modal, .gr-panels, .gr-overview) button:not([data-tab]) { min-height: 42px; }
+}
+@media (max-width: 520px) {
+  html[data-college="diligentia"] .degree-header { gap: 5px; }
+  html[data-college="diligentia"] .degree-brand .trail-mark { width: 25px; height: 25px; }
+  html[data-college="diligentia"] .degree-tools button { min-height: 38px; padding-inline: 7px; }
+  html[data-college="diligentia"] #workspace .gr-panels > .card,
+  html[data-college="diligentia"] #workspace .gr-overview { padding: 17px 11px; }
+  html[data-college="diligentia"] .gr-ledger-stages button { padding-inline: .45rem; }
+  html[data-college="diligentia"] .gr-ledger-search { flex-basis: auto; }
+  html[data-college="diligentia"] .gr-group > summary > span { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (forced-colors: active) {
+  html[data-college="diligentia"] .gr-break nav button[aria-pressed="true"],
+  html[data-college="diligentia"] #workspace .gr-ledger-stages button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  html[data-college="diligentia"] :is(button, a, summary, select, input, textarea):focus-visible { outline: 3px dashed Highlight; }
+}

@@ -1,0 +1,18 @@
+html[data-college="shaw"]:lang(zh) {
+  --college-ui-font: "Yuanti SC", "圆体-简", "幼圆", YouYuan, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html[data-college="duan"] {
+  --college-ui-font: "Duan Spectral", Georgia, STXingkai, "华文行楷", "Xingkai SC", "行楷-简", "Kaiti SC", KaiTi, serif;
+}
+
+/* Individual exhibits and shared forms set their own font shorthands. Keep their
+   sizes, weights and spacing while applying the college's typeface throughout. */
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]),
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]) *,
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]) *::before,
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]) *::after,
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]) input::placeholder,
+:is(html:lang(zh)[data-college="shaw"], html[data-college="duan"]) ::file-selector-button {
+  font-family: var(--college-ui-font) !important;
+}

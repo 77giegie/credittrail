@@ -1,0 +1,50 @@
+/* A real heading names the plaza lettering in either language and supplies
+   the high-contrast and printed forms. */
+.studio-minerva .mv-title-wording {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+.studio-minerva .mv-title-glass {
+  display: block;
+  width: min(100%, clamp(296px, 32vw, 478px));
+}
+.studio-minerva .mv-title-strip {display: block; width: 100%; height: auto; overflow: visible}
+.studio-minerva [data-sign-language=en] .mv-title-glass {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .065em;
+  width: min(100%, clamp(225px, 21.5vw, 322px));
+}
+.studio-minerva [data-sign-language=en] .mv-title-strip + .mv-title-strip {width: 94%}
+@media (max-width: 640px) {
+  .studio-minerva .mv-title-glass {width: min(100%, 323px)}
+  .studio-minerva [data-sign-language=en] .mv-title-glass {
+    width: min(100%, 385px);
+    grid-template-columns: 1fr .94fr;
+    align-items: end;
+    gap: 9px;
+  }
+  .studio-minerva [data-sign-language=en] .mv-title-strip + .mv-title-strip {width: 100%}
+}
+@media (forced-colors: active), print {
+  .studio-minerva .mv-title-glass {display: none !important}
+  .studio-minerva .mv-title-wording {
+    position: static; width: auto; height: auto; clip-path: none; overflow: visible; white-space: normal;
+  }
+}
+
+/* Deliberate separation between the dark running rail and its coloured return
+   keeps the open ends and internal counters crisp against the white page. */
+.studio-minerva .mv-han-outer {
+  stroke: color-mix(in srgb, currentColor 44%, #242437);
+  stroke-width: 2.85;
+}
+.studio-minerva .mv-han-inner {
+  stroke: color-mix(in srgb, currentColor 72%, #342d47);
+  stroke-width: 2.45;
+}
+.studio-minerva #minerva-weave .mv-han-rails {
+  height: clamp(43px, 3.45vw, 52px);
+}
+.studio-minerva .mv-plaque-secondary.mv-han-rails .mv-han-outer { stroke-width: 3.05 }
+.studio-minerva .mv-plaque-secondary.mv-han-rails .mv-han-inner { stroke-width: 2.7 }

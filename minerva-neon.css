@@ -1,0 +1,295 @@
+/* Glass colours are sampled from the plaza letters and reused for course areas. */
+.studio-minerva .mv-scene {
+  min-height: clamp(365px, 31vw, 465px);
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+}
+.studio-minerva .mv-figure {
+  position: relative;
+  isolation: isolate;
+  height: clamp(310px, 27vw, 408px);
+  width: 100%;
+}
+.studio-minerva .mv-sign-slot { z-index: 1; width: 90% }
+.studio-minerva .mv-figure::before,
+.studio-minerva .mv-figure::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  box-sizing: border-box;
+  inset: 20% 1% 19% 13%;
+  border: 2px solid #efccbd;
+  border-left: 0;
+  border-radius: 0 110px 110px 0;
+  box-shadow: inset -1px 0 2px #fff, 1px 0 5px #f5cab54f;
+  mask-image: linear-gradient(90deg, transparent, #000 54%);
+}
+.studio-minerva .mv-figure::after {
+  inset: 23% 3% 22% 23%;
+  border-color: #c6bce5;
+  box-shadow: inset -1px 0 2px white, 1px 0 5px #bda2e254;
+}
+html:is([data-minerva-arrival=waiting],[data-minerva-arrival=returning]) .mv-figure::before,
+html:is([data-minerva-arrival=waiting],[data-minerva-arrival=returning]) .mv-figure::after { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-minerva .mv-figure::before,
+  .studio-minerva .mv-figure::after { transition: opacity 320ms ease }
+  html[data-minerva-arrival=revealing] .mv-figure::before { transition-delay: 500ms }
+  html[data-minerva-arrival=revealing] .mv-figure::after { transition-delay: 640ms }
+}
+.studio-minerva .mv-identity-rule {
+  width: 35px;
+  height: 5px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #e79578, #edc063 35%, #83c3ba 62%, #a28bc4 90%);
+  box-shadow: inset 0 1px 1px #fff9, 0 1px 4px #c1a5b44d;
+}
+.studio-minerva .mv-hero::after {
+  height: 1px;
+  background: linear-gradient(90deg, #e8af98, #e5c792 20%, #99c9c1 45%, #bba8d0 69%, #ede9ef 95%);
+}
+.studio-minerva .mv-degree-total .mv-meter {
+  height: 5px;
+  background: #eeeaf2;
+  box-shadow: inset 0 1px 2px #50435718;
+}
+.studio-minerva .mv-degree-total .mv-meter i {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #695488, #a479ab, #e4a17c);
+}
+/* Keep the original heading available for navigation, high contrast and printing. */
+.studio-minerva #minerva-weave {
+  position: relative;
+  min-height: 1.17em;
+  display: inline-flex;
+  align-items: center;
+}
+.studio-minerva #minerva-weave .mv-matrix-lettering { display: block; width: auto; height: 1.15em; max-width: 100% }
+.studio-minerva #minerva-weave[data-sign-language=en] .mv-matrix-lettering { height: .85em }
+.studio-minerva #minerva-weave .mv-matrix-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Smaller changeable labels have a coloured enamel face, a light-catching bevel
+   and a deeper cut edge. The family still wraps long programme names. */
+html[data-college=minerva] :is(.mv-selection h3, .gr-panels .card h2, .gr-modal-head h2, .college-sheet-head h2) {
+  --mv-letter-face: var(--mv-fiber, #784a72);
+  --mv-letter-wall: color-mix(in srgb, var(--mv-letter-face) 68%, #332938);
+  --mv-letter-glint: color-mix(in srgb, var(--mv-glass, #daafbe) 58%, white);
+  font-family: "Arial Rounded MT Bold", ui-rounded, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 820;
+  letter-spacing: .012em;
+  line-height: 1.32;
+}
+.studio-minerva :is(.mv-total-line, .mv-metric) strong {
+  --mv-letter-face: #684b90;
+  --mv-letter-glint: #e1c7f1;
+  --mv-letter-wall: #4e3a62;
+  font-family: "Arial Rounded MT Bold", ui-rounded, "Arial Black", sans-serif;
+  font-weight: 850;
+}
+.studio-minerva .mv-metric:nth-child(2) strong { --mv-letter-face: #2a6e65; --mv-letter-glint: #b4e0d0; --mv-letter-wall: #245452; --mv-lamp-offset: -1.8s }
+.studio-minerva .mv-metric:nth-child(3) strong { --mv-letter-face: #90506c; --mv-letter-glint: #edc5d7; --mv-letter-wall: #653a52; --mv-lamp-offset: -3s }
+html[data-college=minerva] :is(.mv-selection h3, .gr-panels .card h2, .gr-modal-head h2, .college-sheet-head h2),
+.studio-minerva :is(.mv-total-line, .mv-metric) strong {
+  color: var(--mv-letter-face);
+  -webkit-text-stroke: .016em var(--mv-letter-wall);
+  paint-order: stroke fill;
+  text-shadow: 0 -.028em 0 var(--mv-letter-glint), .025em .045em 0 var(--mv-letter-wall);
+}
+
+/* Light passes through coloured acrylic. The face and reflected light change
+   together; the warm lip, inlays and mounting keep their own materials. */
+@keyframes mv-lamp-spectrum {
+  0%, 100% { color: #ed795e }
+  15% { color: #f6b954 }
+  21% { color: #df9542 }
+  25% { color: #eecc60 }
+  36% { color: #68c3a5 }
+  47% { color: #61b9dc }
+  57% { color: #8796e0 }
+  64% { color: #9e7bbd }
+  70% { color: #c69cd9 }
+  84% { color: #e08eb4 }
+  93% { color: #e8778d }
+}
+@keyframes mv-lamp-edge {
+  0%, 13%, 26%, 45%, 60%, 71%, 88%, 100% { opacity: 1 }
+  21%, 65% { opacity: .52 }
+  35%, 81% { opacity: .84 }
+}
+@keyframes mv-ink-glimmer {
+  0%, 100% { filter: brightness(.84) }
+  38% { filter: brightness(1.15) }
+  52% { filter: brightness(.94) }
+  64% { filter: brightness(1.09) }
+}
+/* Keep small lettering dark enough on white through the entire cycle. */
+@keyframes mv-ink-spectrum {
+  0%, 100% { color: #914935 }
+  16% { color: #9a601c }
+  22% { color: #71491e }
+  28% { color: #766321 }
+  37% { color: #23786e }
+  51% { color: #385d91 }
+  61% { color: #775293 }
+  67% { color: #584269 }
+  75% { color: #8a5191 }
+  88% { color: #934a69 }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .studio-minerva :is(.mv-channel-letter, .mv-sign-acrylic) {
+    animation: mv-lamp-spectrum 10s linear var(--mv-lamp-offset, 0s) infinite;
+    animation-play-state: var(--mv-lamp-play, paused);
+  }
+  .studio-minerva .mv-lens-face stop:first-child { stop-color: color-mix(in srgb, currentColor 60%, #fff4df) }
+  .studio-minerva .mv-lens-face stop:nth-child(2) { stop-color: currentColor }
+  .studio-minerva .mv-lens-face stop:last-child { stop-color: color-mix(in srgb, currentColor 80%, #574553) }
+  .studio-minerva .mv-lens-wall stop { stop-color: color-mix(in srgb, currentColor 48%, #513e50) }
+  .studio-minerva .mv-lens-wall stop:first-child { stop-color: color-mix(in srgb, currentColor 74%, #645563) }
+  .studio-minerva .mv-lens-rim { stroke: color-mix(in srgb, currentColor 38%, #58404c) }
+  .studio-minerva .mv-sign-spill stop { stop-color: currentColor }
+  .studio-minerva :is(.mv-sign-tube,.mv-sign-halo) { stroke: color-mix(in srgb, currentColor 66%, white) }
+  .studio-minerva :is(.mv-plaque-edge, .mv-sign-tube) {
+    animation: mv-lamp-edge 10s ease-in-out var(--mv-lamp-offset, 0s) infinite;
+    animation-play-state: var(--mv-lamp-play, paused);
+  }
+  html[data-college=minerva] :is(.mv-selection h3, .gr-panels .card h2, .gr-modal-head h2, .college-sheet-head h2),
+  .studio-minerva :is(.mv-total-line, .mv-metric) strong {
+    animation: mv-ink-spectrum 10s linear var(--mv-lamp-offset, 0s) infinite,
+               mv-ink-glimmer 3.7s ease-in-out var(--mv-lamp-offset, 0s) infinite;
+    animation-play-state: var(--mv-lamp-play, paused);
+  }
+  html[data-mv-powered]:not([data-minerva-arrival=waiting]) [data-mv-sign-visible],
+  html[data-college=minerva][data-mv-powered] dialog[open],
+  .studio-minerva .mv-letter-sign[data-playing=true] { --mv-lamp-play: running }
+  .studio-minerva .mv-selection h3 { --mv-lamp-offset: -1.1s }
+  html[data-college=minerva] dialog h2 { --mv-lamp-offset: -.7s }
+}
+@media (forced-colors: active), print {
+  .studio-minerva #minerva-weave .mv-matrix-lettering { display: none }
+  .studio-minerva #minerva-weave .mv-matrix-name { position: static; width: auto; height: auto; clip-path: none; white-space: normal }
+  html[data-college=minerva] :is(.mv-selection h3, .gr-panels .card h2, .gr-modal-head h2, .college-sheet-head h2),
+  .studio-minerva :is(.mv-total-line, .mv-metric) strong {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+}
+.studio-minerva .mv-canvas {
+  --mv-fiber: #655080;
+  --mv-glass: #b7a0dd;
+}
+.studio-minerva [data-weave-area=core]  { --mv-fiber: #634e89; --mv-glass: #b7a0e0 }
+.studio-minerva [data-weave-area=major] { --mv-fiber: #246b63; --mv-glass: #6bc9b7 }
+.studio-minerva [data-weave-area=minor] { --mv-fiber: #80561d; --mv-glass: #e7b264 }
+.studio-minerva [data-weave-area=free]  { --mv-fiber: #91496d; --mv-glass: #df9abe }
+.studio-minerva [data-weave-area=cec]   { --mv-fiber: #97523f; --mv-glass: #e5a089 }
+.mv-matrix th[scope=row]::before {
+  width: 8px;
+  height: 5px;
+  border-radius: 6px;
+  background: var(--mv-glass);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mv-fiber) 32%, transparent);
+}
+.mv-matrix .mv-weft-row th[scope=row]::before {
+  background: color-mix(in srgb, var(--mv-glass) 52%, white);
+  box-shadow: 0 0 0 1px var(--mv-glass), 0 0 6px var(--mv-glass);
+}
+.mv-matrix[data-weave-area] { --mv-warp: var(--mv-glass) }
+.mv-matrix td::before { background: var(--mv-glass) }
+.mv-matrix td::before, .mv-matrix td::after { opacity: .85 }
+html[data-college=minerva] .mv-matrix .mv-cell.mv-scroll-control {
+  border-radius: 7px;
+  --mv-gas: color-mix(in srgb, var(--mv-glass) 83%, var(--mv-tone-end));
+  --mv-wash: rgb(255 255 255 / .69);
+  --mv-rim: color-mix(in srgb, var(--mv-gas) 29%, white);
+  --mv-return: color-mix(in srgb, var(--mv-gas) 47%, white);
+  --mv-label: #514b55;
+  --mv-core-width: .65px;
+  --mv-wall-width: 1.45px;
+  --mv-bloom: 2px;
+  --mv-halo: color-mix(in srgb, var(--mv-gas) 13%, transparent);
+}
+html[data-college=minerva] .mv-matrix .mv-cell.mv-filled {
+  font-weight: 650;
+  --mv-wash: rgb(255 255 255 / .53);
+  --mv-rim: color-mix(in srgb, var(--mv-gas) 67%, white);
+  --mv-return: var(--mv-gas);
+  --mv-label: color-mix(in srgb, var(--mv-fiber) 38%, #211a2b);
+}
+html[data-college=minerva] .mv-matrix .mv-cell[aria-pressed=true] {
+  font-weight: 720;
+  --mv-rim: var(--mv-glass);
+  --mv-return: var(--mv-fiber);
+  --mv-core-width: 1px;
+  --mv-wall-width: 2.6px;
+  --mv-bloom: 6px;
+  --mv-label: white;
+  --mv-halo: color-mix(in srgb, var(--mv-glass) 69%, transparent);
+}
+html[data-college=minerva] .mv-matrix .mv-cell:is(:active,:focus-visible) {
+  --mv-return: var(--mv-fiber);
+  --mv-bloom: 8px;
+  --mv-halo: var(--mv-glass);
+}
+@media (hover: hover) {
+  html[data-college=minerva] .mv-matrix .mv-cell:hover {
+    --mv-return: var(--mv-fiber);
+    --mv-bloom: 7px;
+    --mv-halo: color-mix(in srgb, var(--mv-glass) 68%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-college=minerva] .mv-matrix .mv-cell[data-mv-lit] {
+    --mv-return: var(--mv-fiber);
+    --mv-bloom: 10px;
+    --mv-halo: var(--mv-glass);
+  }
+}
+.studio-minerva .mv-selection {
+  position: relative;
+  border-top: 0;
+}
+.studio-minerva .mv-selection::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--mv-fiber), var(--mv-glass) 21%, color-mix(in srgb, var(--mv-glass) 30%, white) 74%, transparent);
+  box-shadow: 0 -1px 5px color-mix(in srgb, var(--mv-glass) 22%, transparent);
+}
+.studio-minerva .mv-selection-light {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--mv-glass) 78%, white 95%, var(--mv-glass));
+  box-shadow: 0 0 5px var(--mv-glass);
+  transform-origin: left;
+  opacity: 0;
+}
+html[data-college=minerva] .gr-overview { background: #f8f7f9 }
+html[data-college=minerva] .gr-ledger-table thead th { background: #f6f4f8 }
+html[data-college=minerva] .gr-wrap progress::-webkit-progress-value { background: linear-gradient(90deg, var(--mv-tone), var(--mv-tone-end)) }
+html[data-college=minerva] .gr-wrap progress::-moz-progress-bar { background: linear-gradient(90deg, var(--mv-tone), var(--mv-tone-end)) }
+@media (max-width: 640px) {
+  .studio-minerva .mv-scene { min-height: 0 }
+  .studio-minerva .mv-figure { height: clamp(156px, 47vw, 268px); margin-block: 8px 5px !important }
+  .studio-minerva .mv-figure::before { inset: 12% 1% 9% 12% }
+  .studio-minerva .mv-figure::after { inset: 16% 3% 13% 24% }
+  .mv-matrix th[scope=row]::before { width: 5px; height: 4px }
+}
+@media (forced-colors: active) {
+  .studio-minerva .mv-figure::before, .studio-minerva .mv-figure::after { display: none }
+  .studio-minerva .mv-selection { border-block-start: 1px solid CanvasText }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .studio-minerva .mv-selection-light { display: none }
+}

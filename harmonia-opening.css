@@ -1,0 +1,77 @@
+html[data-harmonia-opening] {overflow:hidden;overscroll-behavior:none}
+.ha-sea-entry {
+  position:fixed;inset:0;z-index:16;isolation:isolate;overflow:hidden;touch-action:none;
+  --ha-gauge-pull:0px;--ha-guide-ink:1;
+}
+.ha-sea-print,.ha-sea-ocean,.ha-sea-water,.ha-sea-flock {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ha-sea-print {overflow:hidden;background:#f3ddb3;isolation:isolate}
+.ha-sea-ocean {overflow:hidden}
+.ha-sea-ocean::before {
+  content:"";position:absolute;inset:-3% -4%;
+  background:#f3ddb3 url("harmonia-shore.webp") 49% 49% / cover no-repeat;
+}
+.ha-sea-water {z-index:1}
+.ha-sea-water[hidden] {display:none}
+.ha-sea-gull {
+  position:absolute;display:block;aspect-ratio:3/2;
+  background:url("harmonia-white-gull.webp") center / contain no-repeat;
+  transform-origin:54% 55%;
+}
+.ha-gull-near {left:51%;top:41%;width:clamp(110px,15vw,232px);--bank:-8deg;--rise:-10px;--flight:8s;}
+.ha-gull-lead {left:37%;top:44%;width:clamp(48px,6.2vw,100px);--bank:5deg;--rise:-6px;--flight:11s;opacity:.93;}
+.ha-gull-far {left:73%;top:38%;width:clamp(26px,3vw,64px);--bank:-3deg;--rise:-4px;--flight:14s;opacity:.82;}
+@media(prefers-reduced-motion:no-preference){
+  .ha-sea-gull {animation:ha-shore-glide var(--flight) ease-in-out infinite alternate}
+  .ha-gull-lead {animation-delay:-6s}
+  .ha-gull-far {animation-delay:-8s}
+  @keyframes ha-shore-glide {from{transform:translate(-3%,2%) rotate(var(--bank))}to{transform:translate(8%,var(--rise)) rotate(calc(var(--bank) + 4deg))}}
+}
+html[data-college=harmonia] button.ha-sea-grip,
+html[data-college=harmonia] button.ha-sea-grip:is(:hover,:active,:focus-visible) {
+  position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;
+  margin:0;padding:0;border:0;border-radius:0;outline:0;box-shadow:none;
+  background:transparent;color:#153a4c;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;
+}
+html[data-harmonia-opening=dragging] button.ha-sea-grip {cursor:grabbing}
+.ha-sea-guide {
+  position:absolute;top:clamp(40px,17%,190px);inset-inline:0;
+  display:grid;justify-items:center;gap:15px;pointer-events:none;opacity:var(--ha-guide-ink);
+}
+.ha-sea-hint {
+  max-width:min(80%,33em);color:#14384a;text-align:center;text-wrap:balance;
+  font:600 clamp(16px,1.65vw,24px)/1.5 var(--ha-heading,"Songti SC",Baskerville,serif);
+  letter-spacing:.09em;text-shadow:0 1px 4px #fff0c58c;
+}
+html:lang(en) .ha-sea-hint {letter-spacing:.018em;font-weight:500}
+.ha-sea-gauge {
+  display:block;position:relative;width:116px;height:12px;
+  background:linear-gradient(to right,transparent,#876742 15%,#876742 85%,transparent) center/100% 1px no-repeat;
+}
+.ha-sea-gauge::before,.ha-sea-gauge::after {
+  content:"";position:absolute;width:4px;height:4px;top:3.5px;border:solid #695b45;border-width:1px 0 0 1px;
+}
+.ha-sea-gauge::before {left:0;transform:rotate(-45deg)}
+.ha-sea-gauge::after {right:0;transform:rotate(135deg)}
+.ha-sea-gauge i {
+  position:absolute;left:50%;top:50%;width:8px;height:8px;
+  transform:translate(calc(-50% + var(--ha-gauge-pull)),-50%) rotate(45deg);
+  background:#17465a;border:1px solid #f9e8ba;box-shadow:0 0 0 1px #8d7148;
+}
+.ha-sea-grip:focus-visible .ha-sea-hint {outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
+@media(orientation:portrait) {
+  .ha-sea-guide {top:18%;gap:10px}
+  .ha-sea-hint {max-width:83%;font-size:clamp(16px,4.2vw,22px);letter-spacing:.055em}
+  .ha-gull-near {left:44%;top:47%;width:34vw;max-width:240px}
+  .ha-gull-lead {left:20%;top:44%;width:16vw}
+  .ha-gull-far {left:76%;top:39%;width:9vw}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .ha-sea-guide {top:9%;gap:4px}
+  .ha-sea-hint {font-size:15px}
+}
+@media(forced-colors:active) {
+  .ha-sea-hint {color:CanvasText;background:Canvas}
+  .ha-sea-gauge {background:CanvasText;height:1px}
+  .ha-sea-gauge i {background:Highlight}
+}

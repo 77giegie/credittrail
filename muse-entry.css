@@ -1,0 +1,86 @@
+.degree-main:is([data-muse-sky=choosing],[data-muse-sky=igniting]) :is(.muse-atlas,#workspace,.degree-credits) {display:none}
+html:has(main:is([data-muse-sky=choosing],[data-muse-sky=igniting],[data-muse-sky=crossing],[data-muse-sky=returning])) {
+  overflow:hidden;background:#fff;
+}
+body:has(main:is([data-muse-sky=choosing],[data-muse-sky=igniting])) :is(.degree-header,#skip-ledger) {visibility:hidden}
+.ms-observatory {position:fixed;inset:0;z-index:8;overflow:hidden;background:#fff}
+.ms-observatory[hidden] {display:none}
+[data-muse-sky=igniting] .mp-opening[data-selected] .mp-choice:not(:hover) .mp-line {transition:opacity .3s}
+[data-muse-sky=igniting] .mp-choice:not(:has(.mp-ignited)) {opacity:.58;transition:opacity .45s}
+[data-muse-sky=crossing] {position:relative;z-index:1}
+[data-muse-sky=crossing] :is(.muse-atlas,#workspace,.degree-credits) {visibility:hidden}
+[data-muse-sky=crossing][data-muse-docked] .muse-chart-figure {visibility:visible}
+[data-muse-sky=crossing] .ms-observatory {
+  z-index:2;pointer-events:none;animation:ms-leave-dial .52s ease-in-out both;
+}
+[data-muse-sky=returning] .muse-chart-figure {visibility:hidden}
+[data-muse-sky=returning] .ms-observatory {animation:ms-leave-dial .47s ease-in-out reverse both}
+.mp-choice[data-lifted] .mp-figure {visibility:hidden}
+.ms-cross-night {position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ms-cross-night::after {content:"";position:absolute;inset:0;background:#0b1732;animation:ms-night-in .47s ease-out both}
+.ms-cross-night::before {
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 65% 24%,#a4c7f399 0 .8px,transparent 1.3px) 0 0/139px 151px,
+    radial-gradient(circle at 23% 76%,#cbe4fd88 0 .5px,transparent 1px) 0 0/91px 119px;
+  animation:ms-night-stars .7s ease-in-out both;
+}
+.ms-ferry {position:fixed;pointer-events:none;z-index:10;transform-origin:center;will-change:transform}
+.ms-ferry > .mp-figure {width:100%;height:100%}
+.ms-ferry .mp-line {vector-effect:non-scaling-stroke;stroke-width:1.6px;opacity:.95}
+.ms-ferry .mp-halo {opacity:.21}
+.ms-ferry .mp-light {transform-origin:0 0;transform:scale(.52)}
+.ms-incoming .mp-light {animation:ms-resolve-star var(--ms-travel-time) ease-in-out both}
+.ms-homeward .mp-light {animation-direction:reverse}
+@keyframes ms-resolve-star {from{transform:scale(1)}to{transform:scale(.52)}}
+.ms-outgoing {animation:ms-depart .39s cubic-bezier(.3,.04,.55,1) both}
+@keyframes ms-depart {from{opacity:1}to{opacity:0;transform:translateY(9px) scale(.94)}}
+.muse-atlas[data-ms-switch=flight] .muse-chart-figure {opacity:0}
+.muse-atlas[data-ms-switch=flight] :is(.muse-pin,.muse-chart-path) {opacity:0}
+.muse-atlas[data-ms-switch=landed] :is(.muse-pin,.muse-chart-path) {animation:ms-label-rise .28s ease-out backwards}
+@keyframes ms-label-rise {from{opacity:0;translate:0 4px}to{opacity:1;translate:none}}
+@keyframes ms-night-in {from{opacity:0}to{opacity:1}}
+@keyframes ms-leave-dial {from{opacity:1}to{opacity:0}}
+@keyframes ms-night-stars {0%,100%{opacity:0}40%{opacity:.42}}
+
+html[data-college=muse] .muse-return-dial {
+  display:inline-flex;align-items:center;justify-content:center;gap:.48em;min-height:44px;
+  padding:.44em .85em;border:1px solid #9aaec9;border-radius:2em;
+  background:#213754;color:#f5f4ed;font-family:inherit;font-size:.87rem;font-weight:600;line-height:1.25;
+}
+.muse-return-dial::before {
+  content:"";width:1em;height:1em;flex:none;background:currentColor;
+  clip-path:polygon(50% 0,61% 38%,90% 14%,66% 42%,100% 50%,64% 60%,50% 100%,39% 63%,9% 86%,33% 57%,0 50%,38% 39%);
+}
+@media(max-width:440px) {
+  html[data-college=muse] .muse-return-dial {padding:.4em .7em;font-size:.82rem}
+}
+
+html[data-college=muse] .muse-sky-anchor {
+  grid-area:art;align-self:center;justify-self:end;position:relative;z-index:1;
+  display:grid;justify-items:center;align-content:center;gap:1px;width:clamp(110px,12vw,173px);max-width:52%;
+  margin:0 2% 10px 0;padding:5px 5px 7px;min-height:44px;
+  background:transparent;border:1px solid transparent;border-radius:14px;box-shadow:none;color:#f4e7cb;
+}
+.ms-anchor-sky {position:relative;display:grid;place-items:center;width:100%;max-width:137px;aspect-ratio:3/2;}
+.ms-anchor-sky .mp-figure {width:100%;height:100%}
+.ms-anchor-caption {display:flex;align-items:center;justify-content:center;gap:7px;font:600 .86rem/1.24 Baskervville,Baskerville,"Songti SC",STSong,Georgia,serif;letter-spacing:.03em}
+.ms-next-arrow {width:12px;height:10px;position:relative;display:inline-block;flex:none}
+.ms-next-arrow::before,.ms-next-arrow::after {content:"";position:absolute}
+.ms-next-arrow::before {inset:50% 0 auto;border-top:1.4px solid currentColor}
+.ms-next-arrow::after {width:6px;height:6px;right:0;top:50%;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:translateY(-40%) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .muse-sky-anchor:hover .ms-next-arrow {translate:2px 0;transition:translate .2s ease}
+  [data-ms-switch] .ms-anchor-sky .mp-figure {animation:ms-preview-in .31s ease-out both}
+  @keyframes ms-preview-in {from{opacity:0;transform:translateY(4px) scale(.93)}to{opacity:1;transform:none}}
+}
+html[data-college=muse] .muse-sky-anchor:is(:hover,:focus-visible) {background:#b6cdec0d;border-color:#9fb5cd73;color:#fff0c7}
+html[data-college=muse] .muse-sky-anchor:focus-visible {outline:2px solid #ffe2a2;outline-offset:2px}
+.muse-atlas:has(.muse-sky-anchor) .muse-sky-art {width:50%;object-position:center bottom;padding-right:0}
+@media(max-width:760px){
+  html[data-college=muse] .muse-sky-anchor {align-self:start;justify-self:center;max-width:92%;width:clamp(79px,16vw,125px);margin:6px 0 0;padding:1px 3px 5px;gap:0}
+  .ms-anchor-caption {font-size:clamp(.73rem,2.35vw,.85rem);gap:4px;}
+  .ms-next-arrow {width:9px;height:9px}
+  .muse-atlas:has(.muse-sky-anchor) .muse-sky-art {align-self:end;inset:auto 0 0;width:100%;height:38%;object-position:center bottom;padding:0 4px 0 0;}
+  .muse-atlas:has(.muse-sky-anchor) {grid-template-rows:minmax(clamp(120px,25vw,170px),auto) clamp(221px,48vw,320px)}
+}
+@media(forced-colors:active){.muse-sky-anchor {forced-color-adjust:none;background:#102140!important;color:#fff!important}}

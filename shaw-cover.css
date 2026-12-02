@@ -1,0 +1,32 @@
+.shaw-cover-tools {
+  position:absolute; z-index:6; margin:0; inset-block-start:clamp(.7rem,2.2vw,1.35rem); inset-inline-end:clamp(.7rem,2.2vw,1.35rem);
+  color:#372c4b; font:500 .88rem/1.4 "DM Sans","PingFang SC",system-ui,sans-serif; letter-spacing:normal; text-shadow:none;
+}
+.shaw-cover-tools > summary {
+  margin-inline-start:auto; min-height:36px; width:max-content; padding:.32rem .8rem; display:flex; gap:.5rem; align-items:center;
+  border:1px solid #fffc; border-radius:2rem; background:rgb(251 248 255/.91); color:#49375b;
+  box-shadow:0 3px 12px #34244918; list-style:none; cursor:pointer; user-select:none;
+}
+.shaw-cover-tools > summary::-webkit-details-marker {display:none}
+.shaw-cover-tools > summary i {
+  height:.72rem;width:.96rem;position:relative;box-sizing:border-box;border:1.4px solid currentColor;border-radius:3px;
+}
+.shaw-cover-tools > summary i::before {
+  content:"";position:absolute;left:.28rem;top:-.22rem;width:.32rem;height:.15rem;background:currentColor;border-radius:2px 2px 0 0;
+}
+.shaw-cover-tools > summary i::after {
+  content:"";position:absolute;width:.29rem;height:.29rem;inset:0;margin:auto;border:1px solid currentColor;border-radius:50%;
+}
+.shaw-cover-options {
+  margin-block-start:.3rem; margin-inline-start:auto; width:max-content; max-width:min(16rem,75vw);
+  padding:.38rem; display:grid; gap:.12rem; background:#fffcff; border:1px solid #e0d5e9; border-radius:14px; box-shadow:0 6px 24px #2c103626;
+}
+.shaw-cover-options :is(button,a) {
+  display:block;width:100%;box-sizing:border-box;text-align:start;font:inherit;line-height:1.4;border:0;cursor:pointer;
+  background:transparent;color:#3f3154;border-radius:9px;padding:.38rem .65rem;text-decoration:none;box-shadow:none;
+}
+.shaw-cover-options a {font-size:.77rem;color:#655276}
+.shaw-cover-options small {max-width:14rem;font-size:.8rem;color:#653957;padding:.24rem .6rem}
+.shaw-cover-options small:empty,.shaw-cover-tools [hidden] {display:none!important}
+.shaw-cover-options :is(button,a):hover {background:#f1ebf8}
+.shaw-cover-tools :is(summary,button,a):focus-visible {outline:2px solid #704197;outline-offset:2px}

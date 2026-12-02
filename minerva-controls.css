@@ -1,0 +1,212 @@
+html[data-college="minerva"] {
+  --mv-tone: rgb(73 56 115);
+  --mv-tone-end: rgb(157 93 184);
+  --mv-flow-x: 0%;
+  --mv-flow-y: 0%;
+}
+
+/* Keep the white filament between two coloured walls, so the tube is legible
+   on the white page as well as on a lit enamel face. */
+html[data-college="minerva"] .mv-scroll-control {
+  --mv-gas: color-mix(in srgb, var(--mv-glass, var(--mv-tone-end)) 58%, var(--mv-tone-end));
+  --mv-rim: color-mix(in srgb, var(--mv-gas) 68%, white);
+  --mv-return: color-mix(in srgb, var(--mv-gas) 88%, var(--mv-tone));
+  --mv-halo: color-mix(in srgb, var(--mv-gas) 27%, transparent);
+  --mv-wash: rgb(255 253 253 / .50);
+  --mv-label: #27253b;
+  --mv-paint-position: calc(var(--mv-flow-x) + var(--mv-crop-x, 0%)) calc(var(--mv-flow-y) + var(--mv-crop-y, 0%));
+  --mv-paint-window: var(--mv-paint-position) / 212% 185% repeat;
+  --mv-pigments: url("minerva-pigments.webp") var(--mv-paint-window);
+  --mv-coating: linear-gradient(var(--mv-wash), var(--mv-wash));
+  --mv-core-width: 1px;
+  --mv-wall-width: 2px;
+  --mv-bloom: 5px;
+  --mv-push: 0px;
+  --mv-reveal-scale: 1;
+  --mv-reveal-rise: 0px;
+}
+html[data-college="minerva"] :is(#profile-edit,.mv-primary,.gr-dialog-foot .primary) {
+  --mv-glass: #ff8b6a;
+}
+html[data-college="minerva"] #appearance-button { --mv-glass: #56bdaa; }
+html[data-college="minerva"] #locale-toggle { --mv-glass: #a983d9; }
+html[data-college="minerva"] :is(button,summary,[role="button"],[role="tab"],a.btn,.college-follow,.gr-ack).mv-scroll-control {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--mv-label) !important;
+}
+html[data-college="minerva"] :where(button,[role="button"],[role="tab"],a.btn,.college-follow,.gr-ack).mv-scroll-control::before,
+html[data-college="minerva"] summary.mv-scroll-control::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background:
+    var(--mv-coating) padding-box,
+    var(--mv-pigments) border-box;
+  background-color: var(--mv-rim);
+  box-shadow:
+    inset 0 0 0 var(--mv-core-width) #fffcf8,
+    inset 0 0 0 var(--mv-wall-width) var(--mv-rim),
+    0 1px 1px var(--mv-rim),
+    0 0 var(--mv-bloom) var(--mv-halo);
+  scale: var(--mv-reveal-scale);
+  translate: 0 calc(var(--mv-reveal-rise) + var(--mv-push));
+}
+html[data-college="minerva"] :where(.mv-primary,.cs-action,.primary,#profile-edit,[aria-pressed="true"],[aria-selected="true"]).mv-scroll-control {
+  /* Deep enamel carries white lettering. Its bands register with the bright lip. */
+  --mv-coating: url("minerva-pigments-deep.webp") var(--mv-paint-window);
+  --mv-rim: var(--mv-gas);
+  --mv-return: color-mix(in srgb, var(--mv-gas) 85%, #52414d);
+  --mv-halo: color-mix(in srgb, var(--mv-gas) 47%, transparent);
+  --mv-core-width: 1.25px;
+  --mv-wall-width: 2.8px;
+  --mv-bloom: 7px;
+  --mv-label: white;
+}
+/* The short sleeve on the loop leaves a small material detail even at rest. */
+html[data-college="minerva"] .mv-primary.mv-scroll-control::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26%;
+  width: 7px;
+  height: 4px;
+  pointer-events: none;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--mv-return), #fff0db 27%, var(--mv-return) 73%);
+  box-shadow: 0 1px 1px #36233755;
+  scale: var(--mv-reveal-scale);
+  transform-origin: right;
+  translate: 0 calc(var(--mv-reveal-rise) + var(--mv-push));
+}
+html[data-college="minerva"] :is(.gr-ledger-stages,.gr-break nav) [aria-pressed="true"] {
+  font-weight: 670;
+}
+/* Secondary actions use a shallower pane; leave space for their direction arrow. */
+html[data-college="minerva"] :is(.mv-text-action,.mv-all).mv-scroll-control {
+  --mv-wash: rgb(255 255 255 / .61);
+  --mv-wall-width: 1.35px;
+  --mv-core-width: .65px;
+  --mv-bloom: 2px;
+  border-radius: 18px;
+  padding-inline: 13px;
+}
+html[data-college="minerva"] .mv-entry.mv-scroll-control {
+  --mv-wash: rgb(255 255 255 / .64);
+  --mv-core-width: .7px;
+  --mv-wall-width: 1.6px;
+  --mv-bloom: 3px;
+  border-radius: 6px;
+  padding-inline: 10px;
+}
+html[data-college="minerva"] .mv-entry strong { color: color-mix(in srgb, var(--mv-fiber) 55%, #211a2b); }
+html[data-college="minerva"] :is(.gr-group>summary,.gr-ack).mv-scroll-control {
+  --mv-core-width: .7px;
+  --mv-wall-width: 1.6px;
+  --mv-bloom: 3px;
+  border-radius: 6px;
+}
+html[data-college="minerva"] .gr-group>summary { padding-inline: 8px; }
+html[data-college="minerva"] .gr-group>summary::before { color: var(--mv-tone); }
+html[data-college="minerva"] summary.mv-scroll-control:not(.gr-group>summary) {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 6px;
+}
+html[data-college="minerva"] .gr-ack.mv-scroll-control { padding: 4px 8px; }
+html[data-college="minerva"] .gr-modal-head .row { flex: none; flex-wrap: nowrap; gap: 6px; }
+html[data-college="minerva"] .gr-modal-head [data-profile-language] {
+  min-height: 35px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: .84rem;
+  font-weight: 600;
+}
+html[data-college="minerva"] .gr-modal-head [data-gr-close] {
+  width: 35px;
+  height: 35px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+html[data-college="minerva"] .college-choice .college-choice-caption small { color: #424956; }
+html[data-college="minerva"] .college-choice[aria-pressed="true"] .college-choice-caption small { color: white; }
+html[data-college="minerva"] .college-choice[aria-pressed="true"] { outline-color: var(--mv-tone); }
+html[data-college="minerva"] .college-check { background: var(--mv-tone); }
+html[data-college="minerva"] .degree-brand .trail-mark {
+  background: linear-gradient(rgb(35 29 48 / .35),rgb(35 29 48 / .35)), var(--mv-pigments);
+}
+html[data-college="minerva"] .skip-link { background: var(--mv-tone); color: white; }
+html[data-college="minerva"] #appearance-button i {
+  background: linear-gradient(125deg,var(--mv-tone) 48%,#fff 50%);
+}
+html[data-college="minerva"] select.mv-scroll-control {
+  color: var(--mv-label);
+  border: 1px solid var(--mv-return);
+  box-shadow: inset 0 0 0 1px white, inset 0 0 0 2px var(--mv-rim), 0 0 4px var(--mv-halo);
+  background: var(--mv-coating), var(--mv-pigments);
+}
+html[data-college="minerva"] :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--mv-tone); }
+html[data-college="minerva"] :is(.gr-source,.mv-scheme-note a,.degree-credits a,.college-source-status a) {
+  color: var(--mv-tone);
+}
+html[data-college="minerva"] .mv-scroll-control:is(:focus-visible,:active) {
+  --mv-reveal-scale: 1 !important;
+  --mv-reveal-rise: 0px !important;
+}
+html[data-college="minerva"] .mv-scroll-control:focus-visible {
+  outline: 2px solid var(--mv-tone);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  html[data-college="minerva"] .mv-scroll-control:not(:disabled):hover {
+    --mv-bloom: 9px;
+    --mv-halo: color-mix(in srgb, var(--mv-gas) 66%, transparent);
+  }
+}
+html[data-college="minerva"] .mv-scroll-control:is(:active,:focus-visible) {
+  --mv-bloom: 10px;
+  --mv-halo: color-mix(in srgb, var(--mv-gas) 72%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-college="minerva"] .mv-scroll-control:active { --mv-push: 1px; }
+  html[data-college="minerva"] .mv-scroll-control[data-mv-lit] {
+    --mv-bloom: 13px;
+    --mv-halo: var(--mv-gas);
+  }
+  html[data-college="minerva"] :where(button, a.btn, .gr-ack, .college-follow).mv-scroll-control::before,
+  html[data-college="minerva"] summary.mv-scroll-control::after {
+    transition: box-shadow 145ms ease-out;
+  }
+  html[data-college="minerva"] :is(button.mv-scroll-control>.college-poster,
+    .mv-entry>strong,.mv-entry>span,#appearance-button>i,
+    .gr-group>summary>span:first-of-type) {
+    translate: 0 calc(var(--mv-reveal-rise) * .55);
+  }
+}
+@media (forced-colors: active) {
+  html[data-college="minerva"] .mv-scroll-control {
+    --mv-coating: none !important;
+    --mv-pigments: none !important;
+  }
+  html[data-college="minerva"] :is(button,summary,a.btn,.college-follow,.gr-ack).mv-scroll-control {
+    color: ButtonText !important;
+    border: 1px solid ButtonText !important;
+  }
+  html[data-college="minerva"] .mv-scroll-control:is([aria-pressed="true"],[aria-selected="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
+  html[data-college="minerva"] .mv-scroll-control:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

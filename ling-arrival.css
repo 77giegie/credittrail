@@ -1,0 +1,143 @@
+html[data-college=ling] {scrollbar-gutter:stable}
+.la-line-slot {display:grid;width:100%}
+.la-line-slot>.cd-detail {grid-area:1/1}
+.ling-ridge-still,.ling-actor-viewport {opacity:0}
+.cd-intro[data-paint-ready] .ling-atlas-art,main[data-ling-arrival] .ling-atlas-art {opacity:0}
+.cd-intro[data-paint-ready] :is(.ling-ridge-still,.ling-actor-viewport),
+main[data-ling-arrival] :is(.ling-ridge-still,.ling-actor-viewport) {opacity:1}
+.ling-actor-viewport {position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none}
+.ling-actor-plane {width:1080px;height:460.6875px;position:absolute;top:0;left:0;transform-origin:0 0}
+.ling-actor-plane :is(.ling-actor-still,.ling-actor-frames,.ling-painting) {
+  position:absolute;inset:0;z-index:auto;width:100%;height:100%;object-fit:fill;pointer-events:none;
+}
+.ling-painting:not([data-paint-engine=webgl]),.ling-actor-plane [hidden] {display:none}
+@media(max-width:640px) { .ling-actor-viewport {bottom:auto;height:clamp(205px,57vw,335px)} }
+
+/* Expand the live illustration's own viewport. All of the paper, including
+   the foreground flowers, closes around the same stationary drawing surface. */
+html[data-ling-opening] {overflow:hidden}
+main[data-ling-arrival] .cd-ling {position:relative;z-index:3}
+main[data-ling-arrival] .cd-intro {overflow:visible;z-index:1}
+main[data-ling-arrival] .cd-intro::before {opacity:0}
+main[data-ling-arrival] .cd-intro>:is(.cd-college,h1,.la-line-slot,.ling-hero-actions,.ling-summon,.ling-forest-return) {opacity:var(--la-ink,0)}
+main[data-ling-arrival=waiting] .ling-forest-return {visibility:hidden}
+html[data-ling-opening] .degree-header,
+main[data-ling-arrival] :is(.cd-index-panel,#workspace,.degree-credits) {
+  opacity:var(--la-page-ink,0);translate:0 calc((1 - var(--la-page-ink,0)) * 8px);
+}
+.cd-ling .ling-forest-return {
+  position:absolute;z-index:2;right:clamp(12px,2vw,29px);top:clamp(12px,1.65vw,24px);
+  display:inline-flex;align-items:center;justify-content:center;gap:.53em;min-height:44px;
+  padding:6px 15px;border:1px solid #ddc68f9c;border-radius:24px 6px;
+  color:#fff1cf;background:#103c35ed;font:550 .86rem/1.3 "Songti SC",Baskerville,Georgia,serif;
+}
+.cd-ling .ling-forest-return::before {
+  content:'';width:.72em;height:.72em;border:1px solid #e7d193;border-radius:85% 0;
+  background:linear-gradient(-45deg,transparent 46%,#e7d193 48% 52%,transparent 54%);
+}
+.cd-ling .ling-forest-return:hover:not(:disabled) {color:#fff9e7;background:#245848;border-color:#f0d79d}
+@media (max-width:640px) {
+  .cd-ling .ling-forest-return {right:12px;top:12px;min-height:32px;padding:5px 10px;font-size:.75rem}
+}
+.ling-actor-viewport.ling-poem {position:fixed;inset:0;width:auto;height:auto;z-index:-2;isolation:isolate;
+  background:transparent;overflow:hidden;--la-seam:-27%;--la-woods:1;--la-flora:1;--la-drift:0}
+.ling-poem .ling-actor-plane {z-index:2;will-change:transform}
+.ling-poem .ling-actor-plane::after {content:"";position:absolute;left:1077.75px;top:18px;width:19.125px;height:88.3125px;
+  background:url('ling-poem-plume.webp') center/100% 100% no-repeat;pointer-events:none}
+.la-ridge-shade {display:none}
+@media(max-width:640px) {.la-ridge-shade {display:block;position:absolute;z-index:4;background:linear-gradient(to bottom,transparent 67%,#103936 100%);pointer-events:none}}
+.la-scenery {position:absolute;inset:0;display:block;pointer-events:none;will-change:opacity,transform}
+.la-scenery img {display:block;width:100%;height:100%;object-fit:fill}
+.la-next-ridge {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ling-poem .la-next-ridge {background:#103936 url('ling-ridge-still.webp') 50% 8%/cover no-repeat}
+.ling-poem [data-ling-forest-life=forest] {z-index:1}
+.la-distance {z-index:0;background:#163a39;transform:scale(calc(1 + .025 * var(--la-drift)));
+  mask-image:linear-gradient(var(--la-bearing,97deg),transparent calc(var(--la-seam) - 12%),#000 calc(var(--la-seam) + 12%))}
+@media(max-width:640px) {.ling-poem .la-next-ridge {background-position:right 3%}}
+@media(orientation:portrait) {.la-distance {--la-bearing:260deg}}
+.la-woods {z-index:1;opacity:var(--la-woods);transform-origin:50% 69%;transform:translateY(calc(6px * var(--la-drift))) scale(calc(1 + .045 * var(--la-drift)))}
+.la-flowers {z-index:3;opacity:var(--la-flora);transform-origin:50% 100%;transform:translateY(calc(26px * var(--la-drift))) scale(calc(1 + .07 * var(--la-drift)))}
+.la-flowers svg {position:absolute;bottom:0;height:32%;overflow:visible}
+.la-border-left {left:0;width:22%}
+.la-border-right {right:0;width:30%;--meadow-delay:-1.3s;--tip-delay:-.8s}
+@media(orientation:portrait) {
+  .la-flowers svg {height:22.5%}
+  .la-border-left {width:44%}
+  .la-border-right {width:60%}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .la-rooted-grass {animation:la-grass-bends 9.2s ease-in-out var(--meadow-delay,-2.15s) infinite}
+  .la-tender-sprig {animation:la-sprig-yields 9.2s ease-in-out var(--tip-delay,-1.8s) infinite}
+  .la-flowers[data-resting] :is(.la-rooted-grass,.la-tender-sprig) {animation-play-state:paused}
+}
+@keyframes la-grass-bends {
+  0%,78%,100% {transform:skewX(0)}
+  18% {transform:skewX(-.95deg)}
+  33% {transform:skewX(.28deg)}
+  49% {transform:skewX(-.52deg)}
+  61% {transform:skewX(.13deg)}
+}
+@keyframes la-sprig-yields {
+  0%,81%,100% {transform:rotate(0)}
+  19% {transform:rotate(4.5deg)}
+  37% {transform:rotate(-1.5deg)}
+  52% {transform:rotate(2.6deg)}
+  68% {transform:rotate(-.7deg)}
+}
+.la-entry {position:fixed;inset:0;z-index:9;pointer-events:none;isolation:isolate;color:#fff6df}
+.la-inscription {position:absolute;right:12%;top:12%;margin:0;display:flex;flex-direction:row-reverse;gap:.39em;
+  color:#fff0cf;font:normal clamp(29px,2.9vw,51px)/1.5 "STXingkai","Xingkai SC","Songti SC","STSong",serif;
+  letter-spacing:.14em;text-shadow:0 1px 3px #123a35,0 2px 16px #16362dc4;transition:opacity .34s ease,transform .55s ease}
+.la-inscription span {writing-mode:vertical-rl}
+.la-inscription span+span {margin-top:1.35em}
+.la-inscription:lang(en) {flex-direction:column;gap:0;right:5%;top:17%;max-width:23vw;font:italic clamp(22px,2.6vw,39px)/1.20 "Baskerville",Georgia,serif;letter-spacing:0}
+.la-inscription:lang(en) span {writing-mode:horizontal-tb}
+.la-inscription:lang(en) span+span {margin:.28em 0 0}
+html[data-college=ling] .la-entry button {pointer-events:auto;touch-action:manipulation;cursor:pointer}
+html[data-college=ling] .la-entry .la-summon,html[data-college=ling] .la-entry .la-summon:hover {
+  position:absolute;appearance:none;display:block;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff5d7;border-radius:48%;
+}
+.la-summon span {position:absolute;top:99%;left:45%;transform:translateX(-50%);white-space:nowrap;padding:6px 14px 7px;
+  color:#fff4d9;background:#153c36eb;border:1px solid #e8cf96a6;border-radius:22px 6px;
+  font:500 clamp(14px,1.1vw,18px)/1.35 "Songti SC","Baskerville",Georgia,serif;letter-spacing:.09em;
+  transition:background-color .2s ease,opacity .22s ease}
+.la-summon:hover span,.la-summon:focus-visible span {background-color:#0e302d;border-color:#f8dd9c}
+html[data-college=ling] .la-entry .la-skip,html[data-college=ling] .la-entry .la-skip:hover {
+  position:absolute;right:max(4vw,24px);top:max(4vh,env(safe-area-inset-top),16px);padding:7px 13px;min-height:44px;
+  background:#173933c7;color:#fff5d9;border:1px solid #f5d99f80;border-radius:24px;
+  font:500 .88rem/1.2 "Songti SC",Georgia,serif;
+}
+.la-entry button:focus-visible {outline:2px solid #ffe2a3;outline-offset:5px}
+.la-entry[data-running] .la-inscription {opacity:0;transform:translateY(-6px)}
+.la-entry[data-running] :is(.la-summon span,.la-skip) {opacity:0;pointer-events:none}
+@media(orientation:portrait) {
+  .la-inscription {top:9%;left:10%;right:auto;font-size:clamp(26px,6vw,43px)}
+  .la-inscription:lang(en) {top:12%;left:8%;right:auto;max-width:61%;font-size:clamp(23px,5vw,34px)}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .la-inscription {top:13%;font-size:clamp(19px,5vh,27px)}
+}
+@media (forced-colors:active) {
+  html[data-college=ling] .la-entry :is(.la-skip,.la-summon span) {background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  .la-inscription {color:CanvasText;background:Canvas}
+}
+
+ /* The outline sits over the animal only. The course controls keep their normal hit areas. */
+.cd-ling .ling-companion-map {z-index:1;pointer-events:none}
+.ling-companion-shape {fill:transparent;stroke:transparent;stroke-width:14;stroke-linejoin:round;pointer-events:all;cursor:pointer;touch-action:manipulation}
+main[data-ling-arrival] .ling-companion-map {visibility:hidden}
+main[data-ling-arrival] .ling-companion-shape {pointer-events:none}
+.cd-ling .ling-summon {z-index:2}
+.cd-ling .ling-companion-marks {z-index:-1;pointer-events:none}
+.ling-companion-status {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .cd-ling [data-baize-reaction] .la-atlas-line {visibility:hidden}
+  .cd-ling [data-baize-reaction] .ling-companion-status {
+    position:static;clip-path:none;width:auto;height:auto;white-space:normal;overflow:visible;
+    color:#fff1c9;pointer-events:none;
+  }
+}
+@media (forced-colors:active) {
+  .cd-ling [data-baize-reaction] .ling-companion-status {color:CanvasText}
+  .ling-companion-shape {forced-color-adjust:none}
+}

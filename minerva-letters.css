@@ -1,0 +1,50 @@
+.mv-letter-sign {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mv-letter-sign .mv-sign-glyph {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.mv-letter-sign .mv-sign-shadow {
+  opacity: .35;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mv-sign-halo { opacity: .68; }
+.mv-arrival-enter:focus-visible .mv-sign-halo { opacity: 1; }
+@media (hover: hover) {
+  .mv-arrival-enter:hover .mv-sign-halo { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .mv-letter-sign[data-playing] :is(.mv-sign-glyph, .mv-sign-shadow) {
+    animation-duration: 3.8s;
+    animation-delay: var(--mv-sign-delay);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+  .mv-sign-glyph { animation-name: mv-letter-hop; }
+  .mv-sign-shadow { animation-name: mv-letter-shadow; }
+  .mv-letter-sign[data-playing="true"] :is(.mv-sign-glyph, .mv-sign-shadow) {
+    animation-play-state: running;
+  }
+  .mv-arrival-enter .mv-sign-halo {
+    transition: opacity 240ms ease-out;
+  }
+}
+@keyframes mv-letter-hop {
+  0%, 5%, 36%, 100% { transform: none; }
+  8% { transform: scale(1.012, .974); animation-timing-function: cubic-bezier(.18,.7,.26,1); }
+  17.5% { transform: translateY(var(--mv-sign-hop)) rotate(var(--mv-sign-lean)); animation-timing-function: cubic-bezier(.55,.01,.85,.52); }
+  26% { transform: scale(1.018,.964); animation-timing-function: ease-out; }
+  30% { transform: translateY(-2px) scale(.999,1.008); }
+}
+@keyframes mv-letter-shadow {
+  0%, 8%, 26%, 100% { opacity: .35; transform: none; }
+  17.5% { opacity: .11; transform: scaleX(.75); }
+}
+@media (forced-colors: active) {
+  .mv-letter-sign { forced-color-adjust: none; }
+}

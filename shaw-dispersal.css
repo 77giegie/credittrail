@@ -1,0 +1,11 @@
+.shaw-dispersal-layer{
+  position:fixed;inset:0;margin:0;border:0;padding:0;
+  width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;
+  color:inherit;background:transparent;pointer-events:none;user-select:none;z-index:2147483646;
+}
+.shaw-dispersal-layer::backdrop{background:transparent;pointer-events:none}
+html[data-college=shaw] .shaw-dispersal-layer .shaw-cloud-plume{
+  display:block;position:absolute;z-index:auto;border:0;pointer-events:none;max-width:none;max-height:none;
+}
+html[data-college=shaw] .shaw-cloud-evaporating{--shaw-cloud-visibility:0}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.shaw-dispersal-layer{display:none!important}}

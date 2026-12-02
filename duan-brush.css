@@ -1,0 +1,76 @@
+.ds-brush-mark {
+  position: absolute;
+  display: block;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  color: #344337;
+}
+.ds-brush-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ds-brush-mark[data-kind="chapter"] {
+  width: min(72%, 122px);
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+}
+.ds-tab:has(.ds-brush-body) { z-index: 3; }
+.ds-brush-body { pointer-events: none; }
+.ds-brush-note {
+  pointer-events: none;
+  box-sizing: border-box;
+  display: grid;
+  gap: 1px;
+  justify-items: start;
+  width: max-content;
+  min-width: 138px;
+  max-width: min(210px, 85vw);
+  padding: 9px 16px 18px;
+  border-inline-start: 3px solid #8c4636;
+  border-block: 1px solid #c0b69c;
+  background: linear-gradient(115deg, #fdfae9 2%, #f1ead5 100%);
+  color: #293a32;
+  box-shadow: 1px 2px 0 #8d87683b, 0 4px 12px #3a3b3029;
+}
+.ds-brush-note[data-placement="page"] {
+  position: absolute;
+  z-index: 3;
+  right: clamp(15px, 3vw, 45px);
+  bottom: 12px;
+}
+.ds-brush-note[data-placement="viewport"] {
+  position: fixed;
+  z-index: 110;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+.ds-brush-status { font: 560 .77rem/1.35 system-ui, sans-serif; color: #5b5545; }
+.ds-brush-code {
+  font: 650 1.23rem/1.35 "Baskerville", "Songti SC", Georgia, serif;
+  letter-spacing: .045em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ds-brush-mark[data-kind="saved"] {
+  width: min(calc(100% - 26px), 128px);
+  bottom: 2px;
+  left: 12px;
+}
+@media (max-width: 720px) {
+  .ds-brush-mark[data-kind="chapter"] { bottom: -2px; }
+}
+@media (max-width: 420px) {
+  .ds-brush-note[data-placement="page"] { right: auto; left: 9px; bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-brush-body { display: none; }
+}
+@media (forced-colors: active) {
+  .ds-brush-note { color: CanvasText; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  .ds-brush-status, .ds-brush-code { color: CanvasText; }
+  .ds-brush-mark { forced-color-adjust: none; color: CanvasText; }
+}
