@@ -35,6 +35,19 @@
     return next;
   }
   const dataBase = document.currentScript.src;
+  let electiveRequest=null;
+  function electiveCatalogue(){
+    if(window.CampusElectiveCatalogue?.courses)return Promise.resolve(window.CampusElectiveCatalogue.courses);
+    if(!electiveRequest)electiveRequest=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=new URL('elective-catalogue.js',dataBase).href;
+      script.onload=()=>{script.remove();const courses=window.CampusElectiveCatalogue?.courses;
+        if(Array.isArray(courses))resolve(courses);else reject(new Error('Missing elective catalogue'));};
+      script.onerror=()=>{script.remove();reject(new Error('Unavailable elective catalogue'));};
+      document.head.append(script);
+    }).catch(error=>{electiveRequest=null;throw error;});
+    return electiveRequest;
+  }
   // Classic sibling scripts can read bundled data when the browser opens index.html from disk.
   function bundledCatalogue(){
     if(window.CampusBundledCatalogue)return Promise.resolve(window.CampusBundledCatalogue);
@@ -605,6 +618,8 @@
   }
   function recordName(s,r){
     if(!r)return '';
+    if(r.electiveTitles&&Object.values(r.electiveTitles).includes(r.name))
+      return electiveName(r.electiveTitles);
     const titles=courseTitles(s,r.code);
     return r.name&&!Object.values(titles).includes(r.name)?r.name:titles.display;
   }
@@ -620,6 +635,12 @@
     if(isCecCode(r.code))return ledgerCredits.nativeTransfers.has(r.code);
     if(cecSourceForGew[r.code])return !ledgerCredits.nativeTransfers.has(cecSourceForGew[r.code]);
     return r.where==='free';
+  }
+  function compulsoryPe(s,code){
+    return s.p.year>=2025&&s.core.some(g=>['pe1','pe2'].includes(g.id)&&inGroup(g,code));
+  }
+  function canMoveToFree(s,r){
+    return !freeCourse(r)&&!isCecCode(r.code)&&!cecSourceForGew[r.code]&&!compulsoryPe(s,r.code);
   }
   function creditNote(r){
     const target=CEC_TRANSFERS[r.code];
@@ -648,7 +669,7 @@
       if(!q)return true;
       const transfer=ledgerCredits.nativeTransfers.has(r.code)?CEC_TRANSFERS[r.code]:cecSourceForGew[r.code];
       if(codeQuery&&[...courseCodes(s,r.code),transfer||''].some(code=>code.includes(codeQuery)))return true;
-      return [r.name,...Object.values(courseTitles(s,r.code))]
+      return [r.name,...Object.values(data.courses[r.code]?.electiveTitles||{}),...Object.values(courseTitles(s,r.code))]
         .some(name=>name&&name.toLocaleLowerCase().includes(q));
     });
     if(free&&!records.length)return '<div class="gr-ledger-empty"><strong>'+text('还没有自由选修记录','No free electives recorded')+'</strong><p>'+
@@ -701,7 +722,7 @@
     const states={all:text('全部','All'),...stages()};
     const filters=Object.entries(states).map(([key,label])=>btn('ledgerStage',label+' '+(key==='all'?records.length:records.filter(c=>c.status===key).length),
       'data-ledger-stage="'+key+'" aria-pressed="'+(key===view.stage)+'"')).join('');
-    const canMove=free&&all.some(c=>!freeCourse(c)&&!isCecCode(c.code)&&!cecSourceForGew[c.code]);
+    const canMove=free&&all.some(c=>canMoveToFree(s,c));
     let breakdown='';
     if(free && records.some(c=>/^GEW/.test(c.code)||ledgerCredits.nativeTransfers.has(c.code))){
       breakdown=hint(text('已完成并获批的 GEW 在整份账本中合计最多计入 6 学分。','Completed, approved GEW transfers share a 6-credit limit across your entire record.'));
@@ -711,8 +732,11 @@
         breakdown+=hint(text('已登记的转分超过 6 学分。此表按 GEW 课号顺序分配剩余额度，各门实际获批情况请对照 SIS。','Recorded transfers exceed 6 credits. The table allocates the remaining allowance in GEW course-code order. Check individual approvals against SIS.'));
     }
     const heading=free?tr('自由选修'):tr('我的课程记录');
-    const actions=(canMove?btn('selectFree',text('从已有课程选入','Choose an existing course')):'')+
-      btn('course',free?text('登记自由选修','Record a free elective'):tr('登记课程'),free?'data-where="free"':'','primary');
+    const actions=free
+      ?btn('electiveCatalogue',text('从全校目录登记','Find a university course'),'','primary')+
+        btn('course',text('手动添加','Add manually'),'data-where="free"')+
+        (canMove?btn('selectFree',text('从已有课程选入','Choose an existing course')):'')
+      :btn('course',tr('登记课程'),'','primary');
     return '<section class="card gr-ledger'+(free?' gr-free':'')+'"><div class="row between"><h2>'+heading+'</h2><div class="gr-ledger-actions">'+actions+'</div></div>'+
       (free?freeCreditSummary(s)+breakdown:'')+
       '<div class="gr-ledger-tools"><div role="group" class="gr-ledger-stages" aria-label="'+tr('修读状态')+'">'+filters+'</div>'+
@@ -774,7 +798,8 @@
     const ledger=tab==='ledger';
     const title=ledger?tr('先选择你的培养方案'):tabLabels()[tab];
     const prompt=ledger?tr('填写入学年份和主修专业后，可以逐门登记课程，查看通识缺口和讲座进度。'):prompts[tab];
-    const action=tab==='free'?btn('firstCourse',text('填写档案并登记自由选修','Set up profile and record a free elective'),'','primary'):ledger?btn('firstCourse',text('填写档案并登记课程','Set up profile and record a course'),'','primary'):
+    const action=tab==='free'?btn('electiveCatalogue',text('填写档案并从目录登记','Set up profile and browse courses'),'','primary')+
+      btn('firstCourse',text('手动添加','Add manually')):ledger?btn('firstCourse',text('填写档案并登记课程','Set up profile and record a course'),'','primary'):
       btn('profile',text('填写学习档案','Set up my profile'),'','primary');
     return '<section class="card gr-start"><h2>'+esc(title)+'</h2>'+hint(prompt)+action+'</section>';
   }
@@ -848,7 +873,7 @@
     };
   }
   function selectFree(s,selected=''){
-    const entries=courseList(s).filter(c=>!freeCourse(c)&&!isCecCode(c.code)&&!cecSourceForGew[c.code]);
+    const entries=courseList(s).filter(c=>canMoveToFree(s,c));
     if(!entries.length)return;
     const title=text('从已有课程选入','Choose an existing course');
     const d=dialog(title,'<form class="gr-form">'+input(text('选择课程','Select a course'),'<select name="entry">'+
@@ -863,6 +888,77 @@
       else renderIfOpen();
     };
   }
+  function electiveName(course){
+    return (english()?course.en||course.zh:course.zh||course.en)||'';
+  }
+  function browseElectives(s,initialQuery=''){
+    const title=text('全校课程目录','University course catalogue');
+    const d=dialog(title,'<div class="gr-elective-picker">'+
+      input(text('按课号或中英文课名查找','Search by code, Chinese or English title'),
+        '<input type="search" data-elective-query maxlength="160" autocomplete="off" placeholder="'+
+        text('例如 FIN2010、财务管理','e.g. FIN2010 or Financial Management')+'">')+
+      '<p class="muted small">'+text('可登记跨院修读或获批加选的课。开课、先修条件及名额以当期 SIS 和开课学院为准。',
+        'Record courses taken across schools, including approved add requests. Check SIS and the offering school for availability, prerequisites and places.')+
+      ' '+link('https://registry.cuhk.edu.cn/page/24',text('选课与改选','Course add/drop'))+'</p>'+
+      '<p data-elective-status class="small" role="status"></p><div data-elective-results></div>'+
+      '<div class="gr-dialog-foot"><button type="button" data-elective-manual>'+text('手动添加课程','Add a course manually')+'</button></div></div>');
+    const search=d.querySelector('[data-elective-query]'),results=d.querySelector('[data-elective-results]'),statusText=d.querySelector('[data-elective-status]');
+    let courses=[],limit=12;
+    search.value=initialQuery;
+    search.focus();
+    function renderResults(){
+      const query=search.value.trim().toLowerCase(),code=norm(query),words=query.split(/\s+/);
+      const matches=courses.filter(c=>!query||c.code.includes(code)||
+        words.every(word=>(c.zh+' '+c.en).toLowerCase().includes(word)));
+      if(code){
+        const rank=c=>c.code===code?0:c.code.startsWith(code)?1:2;
+        matches.sort((a,b)=>rank(a)-rank(b));
+      }
+      const shown=matches.slice(0,limit);
+      statusText.textContent=matches.length
+        ?text('显示 '+shown.length+' / '+matches.length+' 门课程',shown.length+' of '+matches.length+' courses')
+        :text('没有找到这门课，可以按 SIS 记录手动添加。','No matches. You can add the course manually from your SIS record.');
+      results.innerHTML=shown.map(c=>{
+        const existing=recordFor(s,c.code);
+        const credit=c.units==null?text('学分以 SIS 为准','Check units in SIS'):num(c.units)+text(' 学分',' units');
+        const detail=[english()?c.zh:c.en,c.graduate?text('研究生课程','Postgraduate course'):''].filter(v=>v&&v!==electiveName(c)).join(' · ');
+        return '<button type="button" class="gr-elective-choice" data-elective-code="'+esc(c.code)+'"><span><b>'+esc(c.code)+'</b> '+esc(electiveName(c))+
+          (detail?'<small>'+esc(detail)+'</small>':'')+'</span><span>'+esc(existing?text('已登记 · 编辑','Recorded · Edit'):credit)+'</span></button>';
+      }).join('')+(matches.length>limit?'<button type="button" data-elective-more>'+text('显示更多课程','Show more courses')+'</button>':'');
+    }
+    async function load(){
+      statusText.textContent=text('正在读取课程目录…','Loading the catalogue…');
+      try{courses=await electiveCatalogue();if(d.open)renderResults();}
+      catch{if(!d.open)return;
+        statusText.textContent=text('目录暂时无法载入。可以重试，也可以手动添加。','The catalogue could not load. Retry or add the course manually.');
+        results.innerHTML='<button type="button" data-elective-retry>'+tr('重新载入')+'</button>';
+      }
+    }
+    search.oninput=()=>{limit=12;if(courses.length)renderResults();};
+    search.onkeydown=e=>{
+      if(e.key!=='Enter'||e.isComposing||!search.value.trim())return;
+      const choices=results.querySelectorAll('[data-elective-code]'),first=choices[0];
+      if(first&&(choices.length===1||first.dataset.electiveCode===norm(search.value))){
+        e.preventDefault();first.click();
+      }
+    };
+    d.querySelector('[data-elective-manual]').onclick=()=>{
+      const typed=norm(search.value);d.close();editCourse(s,{code:codeOK(typed)?typed:'',where:'free'});
+    };
+    results.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.hasAttribute('data-elective-retry')){results.replaceChildren();load();return;}
+      if(b.hasAttribute('data-elective-more')){
+        const previous=limit;limit+=12;renderResults();results.querySelectorAll('[data-elective-code]')[previous]?.focus();return;
+      }
+      const course=courses.find(c=>c.code===b.dataset.electiveCode);if(!course)return;
+      data=read();d.close();if(!data.profile){renderIfOpen();return;}
+      const current=effective(s.ds),existing=recordFor(current,course.code);
+      editCourse(current,{code:existing?.code||course.code,elective:course,where:'free'});
+    };
+    d.refreshLanguage=()=>{const query=search.value;d.close();browseElectives(effective(s.ds),query);};
+    load();
+  }
   function editCourse(s,init={}){
     const old=data.courses[norm(init.code)], allChoices=[...s.catalog.values()];
     const defaultStatus=old?.status||init.stage||'done';
@@ -873,6 +969,7 @@
       input(tr('课程代码'),('<input name="code" list="gr-courses" required maxlength="18" placeholder="'+tr('例如 GFH1000')+'" value="')+esc(init.code||init.prefix)+'" '+(old?'readonly':'')+' autocomplete="off">'+
       '<datalist id="gr-courses">'+allChoices.map(c=>'<option value="'+esc(c.code)+'" label="'+esc(c.name)+'">'+esc(c.name)+'</option>').join('')+'</datalist>')+
       input(tr('课程名称（选填）'),'<input name="cname" maxlength="160" value="'+esc(old?recordName(s,old):init.name)+'">')+
+      '<div data-course-source hidden></div>'+
       '<div class="grid2">'+input(tr('课程学分（以 SIS 为准）'),'<input name="units" required type="number" min="0" max="99" step="0.1" value="'+esc(old?.units??init.units)+'">')+
       input(tr('修读状态'),'<select name="stage">'+Object.entries(stages()).map(([k,v])=>option(k,v,defaultStatus)).join('')+'</select>')+'</div>'+
       input(tr('计入项目'),'<select name="allocation"></select>')+('<label class="field" data-subgroup hidden><span>'+tr('计入课程组（只归入一个组）')+'</span><select name="subgroup"></select></label>')+
@@ -924,7 +1021,9 @@
       courses[code]=entry;
     }
     function refresh(changed=false){
-      const code=norm(fields.code.value),m=matching(s,code),existing=data.courses[code],c=s.catalog.get(code)||{},source=cecSourceForGew[code];
+      const code=norm(fields.code.value),m=matching(s,code),existing=data.courses[code],source=cecSourceForGew[code];
+      const elective=init.elective?.code===code?init.elective:null;
+      const c=elective?{name:electiveName(elective),units:elective.units}:s.catalog.get(code)||{};
       if(code!==lastCode||changed){
         if(code!==lastCode){
           if(lastCode!==null){fields.cname.value=existing?recordName(s,existing):c.name||'';fields.units.value=existing?.units??c.units??'';fields.stage.value=existing?.status||'done';}
@@ -935,18 +1034,34 @@
         if(!fields.cname.value&&c.name)fields.cname.value=c.name;
         if(fields.units.value==='')fields.units.value=source||CEC_TRANSFERS[code]?3:(c.units??'');
         fields.units.max=source?'3':'99';
-        const fixed=isCecCode(code)?'cec':source?'free':'';
+        const pe=compulsoryPe(s,code);
+        const fixed=isCecCode(code)?'cec':source?'free':pe?'core':'';
         const allocs=fixed?[fixed]:[...new Set([...m.map(x=>x.where),'free'])];
         const review=geReview(s,existing);
         if(review)allocs.push('ge-review');
         const previous=!fixed&&!review&&existing?.where&&!allocs.includes(existing.where)?existing.where:'';
         if(previous)allocs.push(previous);
         const medicine=m.some(x=>x.key==='clinical-med-ge')&&allocs.includes('major');
-        const requested=init.reallocate?'free':review?'ge-review':existing?.where||(init.where==='free'?'free':medicine?'major':init.where)||'';
+        const legacyCorePe=init.elective&&m.some(x=>x.where==='core'&&x.key==='pe');
+        const requested=init.reallocate?'free':review?'ge-review':existing?.where||(legacyCorePe?'core':init.where==='free'?'free':medicine?'major':init.where)||'';
         const fallback=m.some(x=>x.unlistedGE)?(m.find(x=>!x.unlistedGE)?.where||'free'):allocs[0];
         const select=allocs.includes(requested)?requested:fallback;
         const labels={core:tr('大学核心／通识'),major:tr('主修'),minor:tr('辅修'),free:tr('自由选修／其他已认定学分'),cec:tr('国情教育（学分单列）'),'ge-review':text('待核对现主修的通识限制','Review GE eligibility for this major')};
         fields.allocation.innerHTML=allocs.map(k=>option(k,(labels[k]||k)+(k===previous?text(' · 此前方案',' · Previous scheme'):''),select)).join('');
+        const notes=f.querySelector('[data-course-source]');
+        const sourceUrl=elective?.node?'https://www.cuhk.edu.cn/'+text('zh-hans','en')+'/course/'+elective.node:
+          Number.isInteger(elective?.ref)?window.CampusElectiveCatalogue?.references[elective.ref]:'';
+        notes.innerHTML=link(sourceUrl,elective?.node?text('校方课程页','University course page'):text('培养方案原文','Programme requirements'));
+        if(elective?.graduate)notes.innerHTML+=hint(text('此研究生课程列于部分本科培养方案。请按本人获批的选课及学分归属登记。',
+          'This postgraduate course appears in selected undergraduate schemes. Record your approved enrolment and credit allocation.'));
+        if(pe)notes.innerHTML+=hint(text('本届体育必修课归入大学核心，不计自由选修。','Compulsory PE for your cohort counts towards University Core only.'))+
+          link('https://registry.cuhk.edu.cn/page/367',text('体育修读规则','PE study scheme'));
+        else if((init.where==='free'||existing?.where==='free')&&(elective?.medical||/^MED\d/.test(code)))
+          notes.innerHTML+=hint(code==='BIM2006'
+            ?text('课程简介面向全校各年级本科生。具体开课安排请查看当期 SIS。','The course welcomes undergraduates from all years and schools. Check SIS for this term’s offering.')
+            :text('医学院课程按科目开放，临床实习可能限定专业和先修条件。请按 SIS 实际修读及认定结果登记。',
+              'Access varies by medical course. Clinical placements may require a specific major or prerequisites. Record the enrolment and allocation shown in SIS.'));
+        notes.hidden=!notes.innerHTML;
         lastCode=code;
       }
       lastAllocated=fields.allocation.value;
@@ -1029,7 +1144,8 @@
       const values=Object.fromEntries(['code','units','stage','allocation','subgroup','alsoGroup'].map(k=>[k,fields[k].value]));
       values.approved=fields.approved.checked;values.gewEdited=gewEdited;
       values.cecTransferApproved=fields.cecTransferApproved.checked;values.transferEdited=transferEdited;
-      values.customName=c?.name===fields.cname.value?null:fields.cname.value;
+      const elective=init.elective?.code===norm(fields.code.value)?init.elective:null;
+      values.customName=(elective?electiveName(elective):c?.name)===fields.cname.value?null:fields.cname.value;
       const focus=document.activeElement?.name;
       d.close();editCourse(effective(s.ds),{...init,code:old?.code||init.code,name:'',draft:values,recordBrowser,originControl});
       if(focus)document.querySelector('dialog.gr-modal[open] form')?.elements.namedItem(focus)?.focus();
@@ -1045,7 +1161,11 @@
         item.group=prior.group||'';item.scheme=prior.scheme||'';
       }
       const catalogName=s.catalog.get(code);
-      if(catalogName && item.name===catalogName.name)item.name=catalogName.sourceName||catalogName.name;
+      const elective=init.elective?.code===code?init.elective:prior?.electiveTitles;
+      if(elective&&[elective.zh,elective.en].includes(item.name)){
+        item.electiveTitles={zh:elective.zh,en:elective.en};
+        item.name=elective.zh||elective.en;
+      }else if(catalogName && item.name===catalogName.name)item.name=catalogName.sourceName||catalogName.name;
       item.aliases=[...courseCodes(s,code)].filter(c=>c!==code);
       if(item.status==='exempt')item.recognized=amt;
       try{persist(x=>{
@@ -1098,6 +1218,7 @@
         const b=e.target.closest('[data-gr]');if(!b||!root.contains(b))return;
         const action=b.dataset.gr;
         if(action==='profile'){openProfile();return;}
+        if(action==='electiveCatalogue'){if(!openingRecord)openingRecord=requestRecord(null,'free',true).finally(()=>{openingRecord=null;});return;}
         if(action==='firstCourse'){record();return;}
         if(action==='tab'){go(b.dataset.tab);return;}
         if(!data.profile)return;
@@ -1156,7 +1277,7 @@
     else if(changed)renderIfOpen();
   }
   function openCec(){go('cec');}
-  async function requestRecord(code,where=''){
+  async function requestRecord(code,where='',fromCatalogue=false){
     try{
       if(!read().profile && !await openProfile())return false;
       const ds=await datasets();data=read();
@@ -1168,7 +1289,8 @@
         const existing=recordFor(s,code);
         if(!existing){message(text('这条课程记录已移除。','This course record was removed.'));return false;}
         editCourse(s,{code:existing.code});
-      }else editCourse(s,{where});
+      }else if(fromCatalogue)browseElectives(s);
+      else editCourse(s,{where});
       return true;
     }catch(e){notifyError(e);return false;}
   }
